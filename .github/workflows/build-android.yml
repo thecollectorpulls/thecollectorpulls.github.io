@@ -20,7 +20,7 @@ jobs:
       - name: Make Capacitor project
         run: |
           mkdir -p app/www
-          cp index.html manifest.webmanifest sw.js *.json *.webp *.png app/www/
+          cp index.html manifest.webmanifest *.js *.json *.webp *.png app/www/
           cd app
           npm init -y >/dev/null
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
