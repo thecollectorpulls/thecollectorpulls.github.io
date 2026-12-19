@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Collector Checklist</title>
+<meta name="description" content="Free card checklist app: track every card you own and need in 2026-27 Upper Deck Series 1 Hockey and 2026-27 Topps Flagship Basketball.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Checklist">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0f1012);--card:light-dark(#fff,#1a1b1f);--ink:light-dark(#141416,#f2f2f0);--mute:light-dark(#6b6b70,#9a9aa2);--line:light-dark(#dcdcd8,#2c2d33);--have:light-dark(#0c7a43,#3ddc84);--haveBg:light-dark(#e3f5ea,#123222);--acc:#e4202a;--cond:'Barlow Condensed',Impact,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-weight:800;line-height:1.05;margin:0;letter-spacing:.01em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{min-height:100vh;padding-top:max(28px,env(safe-area-inset-top))!important;background:#111214;color:#f2f2f0;padding:28px 0 40px}
+#home h1{font-size:clamp(36px,6vw,52px);text-transform:none}
+#home .sub{color:#a7a7ad;margin:6px 0 26px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center;text-align:left;border:0;border-radius:18px;padding:18px;background:radial-gradient(120% 90% at 20% 30%,var(--glow),#18191c 70%);color:#f2f2f0;transition:transform .15s}
+.pack:hover{transform:translateY(-3px)}
+.pack img{width:100%;max-height:360px;object-fit:contain;filter:drop-shadow(0 14px 24px rgba(0,0,0,.55))}
+.pack h2{font-size:clamp(26px,3.4vw,36px)}
+.pack .brand{color:#c9c9ce;font-size:14px;margin:4px 0 14px}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fill,#3ddc84);border-radius:5px}
+.stat{font-size:13px;line-height:1.25;margin:12px 0 4px;display:flex;justify-content:space-between;gap:8px}
+.stat b{font-family:var(--cond);font-size:20px;white-space:nowrap}
+.inst{margin-top:20px;background:#1d1f24;border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.inst button{border:0;border-radius:999px;background:#f2f2f0;color:#111;font-family:var(--cond);font-size:20px;padding:8px 20px;min-height:44px}
+.foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#a7a7ad;font-size:13px}
+.foot p{flex-basis:100%;margin:6px 0 0}.foot a{color:#f2f2f0}
+.fbtn{border:1px solid #3a3b42;background:none;color:#f2f2f0;border-radius:999px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;font-size:14px;cursor:pointer}
+.open{white-space:nowrap;display:inline-block;margin-top:16px;font-family:var(--cond);font-size:20px;background:#f2f2f0;color:#111;border-radius:999px;padding:6px 18px}
+</style>
+<section id="home">
+ <div class="wrap">
+  <h1>The Collector Checklist</h1>
+  <p class="sub">Pick a pack to open its checklist. Tap any card to mark it as yours.</p>
+  <div class="packs" id="packs"></div>
+  <div class="inst" id="inst" hidden></div>
+  <div class="foot">
+   <button class="fbtn" id="exp">Back up my checklist</button>
+   <label class="fbtn">Restore a backup<input type="file" id="imp" accept="application/json" hidden></label>
+   <p>Your checklist is saved on this phone. Made by <a href="https://www.instagram.com/thecollectorpulls/">@thecollectorpulls</a> · Checklists from Diamond Cards Online.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+#set{min-height:100vh}
+.top{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.back{white-space:nowrap;flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 16px}
+.top img{height:56px;width:auto}
+@media(max-width:520px){.top img,.top .meta{display:none}.pack{grid-template-columns:38% 1fr;padding:14px;gap:12px}.open{font-size:17px;padding:6px 14px}}
+.top h2{font-size:clamp(22px,3vw,30px)}
+.top .meta{font-size:13px;color:var(--mute)}
+.save{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 6px}
+.tools input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);min-height:44px;padding:0 14px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ghost{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 14px;font-size:14px}
+.summary{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 4px;align-items:baseline}
+.summary b{font-family:var(--cond);font-size:34px}
+.summary span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;padding:8px 0 20px}
+.c{position:relative;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 9px 9px;min-height:74px;display:flex;flex-direction:column;gap:1px}
+.c .n{font-family:var(--cond);font-weight:800;font-size:22px;line-height:1}
+.c .p{font-size:12.5px;font-weight:600;line-height:1.2}
+.c .t{font-size:11px;color:var(--mute);line-height:1.2}
+.c .tag{position:absolute;top:7px;right:7px;font-size:10px;font-weight:700;color:var(--acc)}
+.c[aria-pressed=true]{background:var(--haveBg);border-color:var(--have)}
+.c[aria-pressed=true]::after{content:"✓";position:absolute;bottom:6px;right:8px;color:var(--have);font-weight:800}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 2px;cursor:pointer;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:22px;flex:1}
+summary .cnt{font-size:14px;color:var(--mute);white-space:nowrap}
+summary .mini{width:80px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+summary .mini i{display:block;height:100%;background:var(--have)}
+summary::before{content:"▸";color:var(--mute);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.empty{color:var(--mute);padding:20px 0}
+.plist{display:grid;gap:8px;padding:8px 0 20px}
+.prow{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px}
+.prow div{flex:1}
+.prow small{display:block;color:var(--mute)}
+.prow button{border:0;background:none;color:var(--mute);min-width:44px;min-height:44px}
+.addp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin:12px 0}
+.addp input{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
+.addp button{min-height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:9}
+</style>
+<section id="set" hidden>
+ <div class="top">
+  <div class="wrap">
+   <button class="back" id="back">← Packs</button>
+   <img id="sImg" alt="">
+   <div><h2 id="sTitle"></h2><div class="meta" id="sMeta"></div></div>
+   <div class="save" id="saveState"></div>
+  </div>
+  <div class="wrap"><div class="tabs" id="tabs" role="tablist"></div></div>
+ </div>
+ <div class="wrap">
+  <div class="summary" id="summary"></div>
+  <div class="tools" id="tools">
+   <input id="q" type="search" placeholder="Search a player, team or card number" aria-label="Search cards">
+   <div class="seg" id="filter">
+    <button data-f="all" aria-pressed="true">All</button><button data-f="need" aria-pressed="false">Need</button><button data-f="have" aria-pressed="false">Have</button>
+   </div>
+   <button class="ghost" id="copyNeed">Copy need list</button>
+  </div>
+  <div id="body"></div>
+ </div>
+</section>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const SETS={
+ hockey:{file:'hockey.json',img:'hockey-pack.webp',title:'2026-27 Upper Deck Series 1',brand:'Upper Deck · NHL hockey',glow:'#2b4f8f',fill:'#f28a20',base:['Base','Base Young Guns'],baseLabel:'Base set 1–250'},
+ basketball:{file:'bball.json',img:'bball-pack.webp',title:'2026-27 Topps Flagship',brand:'Topps · NBA basketball',glow:'#8f1d23',fill:'#e4202a',base:['Base'],baseLabel:'Base set 1–300'}
+};
+const TABS=[['base','Base'],['var','Variations'],['ins','Inserts'],['hits','Autos & relics'],['par','My parallels']];
+const HIT=/auto|signature|signed|marks|script|relic|fabric|remnant|own the game|redemption|woven/i;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const data={}, state={}; let cur=null, tab='base', filt='all', q='';
+
+function cat(set,h){ if(SETS[set].base.includes(h)) return 'base'; if(HIT.test(h)) return 'hits'; if(/^Base /.test(h)) return 'var'; return 'ins'; }
+function niceName(h){ return h.replace(/^Base /,'').replace(/ Set$/,''); }
+async function loadSet(set){
+ if(data[set]) return data[set];
+ const raw=await (await fetch(SETS[set].file)).json();
+ const secs=raw.s.map(s=>({h:s.h,cat:cat(set,s.h),cards:s.c.map(([n,pi,rc])=>{const [p,t='']=raw.P[pi].split(' - ');return {k:s.h+'|'+n,n,p,t,rc,yg:s.h==='Base Young Guns'}})}));
+ return data[set]={secs};
+}
+function st(set){ return state[set]||(state[set]={cards:{},parallels:[]}); }
+function counts(set,c){ const S=data[set],o=st(set).cards; let have=0,tot=0; for(const s of S.secs) if(!c||s.cat===c) for(const x of s.cards){tot++; if(o[x.k])have++;} return [have,tot]; }
+
+/* ---------- saving (on this phone) ---------- */
+const LS='collector-checklist-v1';
+function local(){ try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}} }
+function save(){ try{localStorage.setItem(LS,JSON.stringify(state)); $('saveState').textContent='Saved';}catch(e){ $('saveState').textContent='Could not save'; } }
+$('exp').addEventListener('click',()=>{ const b=new Blob([JSON.stringify({app:'collector-checklist',v:1,saved:new Date().toLocaleString(),state},null,0)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='collector-checklist-backup.json'; document.body.appendChild(a); a.click(); a.remove(); });
+$('imp').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f)return; try{ const d=JSON.parse(await f.text()); if(d.app!=='collector-checklist') throw 0; for(const k in state) delete state[k]; Object.assign(state,d.state||{}); save(); renderHome(); toast('Backup restored'); }catch(err){ toast('That file is not a checklist backup'); } e.target.value=''; });
+/* ---------- install ---------- */
+let deferred=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function showInst(html){ const el=$('inst'); el.innerHTML=html; el.hidden=false; }
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; if(!standalone){ showInst('<span>Put the checklist on your home screen.</span><button id="instBtn">Install app</button>'); $('instBtn').onclick=async()=>{ deferred.prompt(); await deferred.userChoice; deferred=null; $('inst').hidden=true; }; } });
+if(ios && !standalone) showInst('<span>To install on iPhone: tap the Share button, then <b>Add to Home Screen</b>.</span>');
+if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ---------- home ---------- */
+function renderHome(){
+ $('packs').innerHTML=Object.entries(SETS).map(([id,s])=>{
+  const [bh,bt]=data[id]?counts(id,'base'):[0,0]; const [ah,at]=data[id]?counts(id):[0,0];
+  return `<button class="pack" data-set="${id}" style="--glow:${s.glow};--fill:${s.fill}">
+   <img src="${s.img}" alt="${esc(s.title)} pack">
+   <div><h2>${esc(s.title)}</h2><div class="brand">${esc(s.brand)}</div>
+   <div class="stat"><span>${s.baseLabel}</span><b>${bh} / ${bt}</b></div><div class="bar"><i style="width:${bt?bh/bt*100:0}%"></i></div>
+   <div class="stat"><span>Whole set</span><b>${ah} / ${at}</b></div><div class="bar"><i style="width:${at?ah/at*100:0}%;opacity:.7"></i></div>
+   <span class="open">Open checklist</span></div></button>`}).join('');
+}
+$('packs').addEventListener('click',e=>{const b=e.target.closest('[data-set]'); if(b) location.hash=b.dataset.set;});
+
+/* ---------- set view ---------- */
+function match(x){ if(filt==='have'&&!st(cur).cards[x.k])return false; if(filt==='need'&&st(cur).cards[x.k])return false; if(!q)return true; return (x.n+' '+x.p+' '+x.t).toLowerCase().includes(q); }
+function tile(x){ const h=!!st(cur).cards[x.k]; return `<button class="c" data-k="${esc(x.k)}" aria-pressed="${h}"><span class="n">${esc(x.n)}</span><span class="p">${esc(x.p)}</span><span class="t">${esc(x.t)}</span>${x.yg?'<span class="tag">YG</span>':x.rc?'<span class="tag">RC</span>':''}</button>`; }
+const openSecs=new Set();
+function renderSet(keepScroll){
+ const S=SETS[cur], D=data[cur]; const y=scrollY;
+ $('sImg').src=S.img; $('sTitle').textContent=S.title; $('sMeta').textContent=S.brand;
+ $('tabs').innerHTML=TABS.map(([id,l])=>`<button role="tab" data-t="${id}" aria-selected="${id===tab}">${l}</button>`).join('');
+ const [h,t]=counts(cur, tab==='par'?null:tab);
+ $('summary').innerHTML = tab==='par' ? `<b>${st(cur).parallels.length}</b><span>parallels logged</span>` : `<b>${h} / ${t}</b><span>${t-h} still needed in ${TABS.find(x=>x[0]===tab)[1].toLowerCase()}</span>`;
+ $('tools').hidden = tab==='par';
+ if(tab==='par'){ renderPar(); return; }
+ const secs=D.secs.filter(s=>s.cat===tab);
+ if(tab==='base'){
+  const cards=secs.flatMap(s=>s.cards).filter(match);
+  $('body').innerHTML=cards.length?`<div class="grid">${cards.map(tile).join('')}</div>`:`<p class="empty">Nothing matches.</p>`;
+ } else {
+  $('body').innerHTML=secs.map((s,i)=>{const o=st(cur).cards; const hv=s.cards.filter(x=>o[x.k]).length; const vis=s.cards.filter(match); if(q&&!vis.length) return '';
+   const open=q||openSecs.has(s.h);
+   return `<details data-h="${esc(s.h)}" ${open?'open':''}><summary><h3>${esc(niceName(s.h))}</h3><span class="mini"><i style="width:${hv/s.cards.length*100}%"></i></span><span class="cnt">${hv} / ${s.cards.length}</span></summary>${open?`<div class="grid">${vis.map(tile).join('')}</div>`:''}</details>`}).join('')||`<p class="empty">Nothing matches.</p>`;
+ }
+ if(keepScroll) scrollTo(0,y);
+}
+$('body').addEventListener('toggle',e=>{const d=e.target; if(d.tagName!=='DETAILS')return; const h=d.dataset.h; if(d.open){openSecs.add(h); if(!d.querySelector('.grid')){const s=data[cur].secs.find(s=>s.h===h); d.insertAdjacentHTML('beforeend',`<div class="grid">${s.cards.filter(match).map(tile).join('')}</div>`);}} else openSecs.delete(h);},true);
+$('body').addEventListener('click',e=>{
+ const b=e.target.closest('.c'); if(b){ const k=b.dataset.k,o=st(cur).cards; if(o[k]) delete o[k]; else o[k]=1; b.setAttribute('aria-pressed',!!o[k]); save(); refreshCounts(b); return; }
+ const r=e.target.closest('[data-del]'); if(r){ const s=st(cur); s.parallels=s.parallels.filter(p=>p.id!==r.dataset.del); save(); renderSet(true); }
+});
+function refreshCounts(b){
+ const [h,t]=counts(cur,tab); $('summary').innerHTML=`<b>${h} / ${t}</b><span>${t-h} still needed in ${TABS.find(x=>x[0]===tab)[1].toLowerCase()}</span>`;
+ const d=b.closest('details'); if(d){ const s=data[cur].secs.find(s=>s.h===d.dataset.h); const hv=s.cards.filter(x=>st(cur).cards[x.k]).length; d.querySelector('.cnt').textContent=`${hv} / ${s.cards.length}`; d.querySelector('.mini i').style.width=hv/s.cards.length*100+'%'; }
+}
+function renderPar(){
+ const P=st(cur).parallels;
+ $('body').innerHTML=`<p class="empty" style="padding:4px 0">Colour parallels and short prints you pull (Storm, Season Tip Off, Golden Mirror, Green Dazzlers, Speckle…). Add one below.</p>
+ <form class="addp" id="addp"><input id="pNum" placeholder="Card # (e.g. 52 or DZ-9)" aria-label="Card number"><input id="pPlayer" placeholder="Player" aria-label="Player" required><input id="pPar" placeholder="Parallel (e.g. Storm)" aria-label="Parallel name" required><button>Add parallel</button></form>
+ <div class="plist">${P.length?P.map(p=>`<div class="prow"><div><b>${esc(p.player)}</b>${p.num?' · #'+esc(p.num):''}<small>${esc(p.parallel)}${p.sec&&p.sec!=='Base'?' · '+esc(niceName(p.sec)):''}</small></div><button data-del="${esc(p.id)}" aria-label="Remove ${esc(p.player)}">✕</button></div>`).join(''):'<p class="empty">No parallels logged yet.</p>'}</div>`;
+ $('addp').addEventListener('submit',e=>{e.preventDefault(); st(cur).parallels.unshift({id:'p'+Date.now(),num:$('pNum').value.trim(),player:$('pPlayer').value.trim(),parallel:$('pPar').value.trim(),sec:''}); save(); renderSet(); toast('Parallel added');});
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]'); if(b){tab=b.dataset.t; renderSet();}});
+$('filter').addEventListener('click',e=>{const b=e.target.closest('[data-f]'); if(!b)return; filt=b.dataset.f; for(const x of $('filter').children) x.setAttribute('aria-pressed',x===b); renderSet();});
+let qt; $('q').addEventListener('input',e=>{clearTimeout(qt); qt=setTimeout(()=>{q=e.target.value.trim().toLowerCase(); renderSet();},150);});
+$('back').addEventListener('click',()=>{location.hash='';});
+$('copyNeed').addEventListener('click',async()=>{
+ const o=st(cur).cards; const secs=data[cur].secs.filter(s=>s.cat===tab);
+ const lines=tab==='base' ? ['Need ('+SETS[cur].title+' base): '+secs.flatMap(s=>s.cards).filter(x=>!o[x.k]).map(x=>x.n).join(', ')]
+  : secs.map(s=>{const m=s.cards.filter(x=>!o[x.k]); return m.length?niceName(s.h)+': '+m.map(x=>x.n).join(', '):''}).filter(Boolean);
+ try{ await navigator.clipboard.writeText(lines.join('\n')); toast('Need list copied'); }catch(e){ toast('Copy was blocked here'); }
+});
+function toast(m){ const t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(t._t); t._t=setTimeout(()=>t.hidden=true,1800); }
+
+async function route(){
+ const h=location.hash.slice(1);
+ if(SETS[h]){ cur=h; await loadSet(h); $('home').hidden=true; $('set').hidden=false; $('saveState').textContent='Saved on this phone'; tab='base'; q=''; $('q').value=''; renderSet(); scrollTo(0,0); }
+ else { cur=null; $('set').hidden=true; $('home').hidden=false; renderHome(); }
+}
+addEventListener('hashchange',route);
+Object.assign(state,local());
+renderHome();
+Promise.all(Object.keys(SETS).map(loadSet)).then(()=>{renderHome(); route();});
+}
+</script>
+</body>
+</html>
