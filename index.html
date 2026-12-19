@@ -64,6 +64,16 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .addset{border-radius:22px;border:1.5px dashed #34343f;min-height:170px;display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px;font-size:14px}
 .addset b{display:block;font-family:var(--head);font-weight:400;font-size:26px;color:var(--ink);letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px}
 .nums .tr{color:var(--gold)}
+.rlist{display:grid;gap:10px}
+.ritem{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;transition:box-shadow .15s;position:relative}
+.ritem img{height:58px;width:64px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));flex:none;pointer-events:none}
+.ritem b{display:block;font-family:var(--head);font-weight:400;font-size:20px;letter-spacing:.03em;text-transform:uppercase;line-height:1.05}
+.ritem small{color:var(--mute);font-size:11.5px}
+.ritem .grip{margin-left:auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--mute);cursor:grab;flex:none}
+.ritem .grip svg{width:22px;height:22px}
+.ritem.drag{z-index:5;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 2px var(--gold);background:var(--panel2)}
+.rhint{color:var(--mute);font-size:13px;margin:0 0 12px}
+#reorderBtn[aria-pressed=true]{background:var(--gold);color:#141414;border-color:var(--gold)}
 .homefoot{margin-top:30px;color:var(--mute);font-size:12.5px;text-align:center}
 .homefoot a{color:var(--ink)}
 .inst{margin-top:18px;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13.5px}
@@ -75,7 +85,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   <button class="acct" id="acctBtn"><i></i><span id="acctTxt">Sign in to save</span></button>
  </div>
  <div class="hero"><h1>Build the <span class="foiltext">whole set.</span></h1><p>Pick your box. Tap a pocket to slide a card in. Every card, numbered, base first.</p></div>
- <div class="mine"><span>My collection</span><button class="pill" id="editMine">Choose sets</button></div>
+ <div class="mine"><span>My collection</span><span style="display:flex;gap:8px"><button class="pill" id="reorderBtn">Reorder</button><button class="pill" id="editMine">Choose sets</button></span></div>
  <div class="sets" id="sets"></div>
  <div class="inst" id="inst" hidden></div>
  <p class="homefoot">Made by <a href="https://www.instagram.com/thecollectorpulls/">@thecollectorpulls</a> · Checklists via Diamond Cards Online &amp; Cardsmiths Breaks · <a id="apkLink" href="https://github.com/thecollectorpulls/thecollectorpulls.github.io/releases/latest/download/collector-checklist.apk">Android app</a></p>
@@ -338,6 +348,18 @@ window.TEAMS = {
   'Portland Trail Blazers':['POR','#e03a3e','#111111'],'Sacramento Kings':['SAC','#5a2d81','#63727a'],'San Antonio Spurs':['SAS','#111111','#c4ced4'],
   'Toronto Raptors':['TOR','#ce1141','#111111'],'Utah Jazz':['UTA','#002b5c','#f9a01b'],'Washington Wizards':['WAS','#002b5c','#e31837'],
   'Seattle Supersonics':['SEA','#00653a','#ffc200'],'Washington Bullets':['WSB','#002b5c','#e31837'],'New Orleans Hornets':['NOH','#00778b','#280071'],
+  // MLB
+  'Arizona Diamondbacks':['ARI','#a71930','#e3d4ad'],'Athletics':['ATH','#003831','#efb21e'],'Oakland Athletics':['OAK','#003831','#efb21e'],
+  'Atlanta Braves':['ATL','#ce1141','#13274f'],'Baltimore Orioles':['BAL','#df4601','#111111'],'Boston Red Sox':['BOS','#bd3039','#0c2340'],
+  'Chicago Cubs':['CHC','#0e3386','#cc3433'],'Chicago White Sox':['CWS','#27251f','#c4ced4'],'Cincinnati Reds':['CIN','#c6011f','#111111'],
+  'Cleveland Guardians':['CLE','#00385d','#e50022'],'Colorado Rockies':['COL','#333366','#c4ced4'],'Detroit Tigers':['DET','#0c2340','#fa4616'],
+  'Houston Astros':['HOU','#002d62','#eb6e1f'],'Kansas City Royals':['KC','#004687','#bd9b60'],'Los Angeles Angels':['LAA','#ba0021','#003263'],
+  'Angels':['LAA','#ba0021','#003263'],'Los Angeles Dodgers':['LAD','#005a9c','#ef3e42'],'Miami Marlins':['MIA','#00a3e0','#ef3340'],
+  'Milwaukee Brewers':['MIL','#12284b','#ffc52f'],'Minnesota Twins':['MIN','#002b5c','#d31145'],'New York Mets':['NYM','#002d72','#ff5910'],
+  'New York Yankees':['NYY','#0c2340','#c4ced3'],'Philadelphia Phillies':['PHI','#e81828','#002d72'],'Pittsburgh Pirates':['PIT','#27251f','#fdb827'],
+  'San Diego Padres':['SD','#2f241d','#ffc425'],'San Francisco Giants':['SF','#fd5a1e','#27251f'],'Seattle Mariners':['SEA','#0c2c56','#005c5c'],
+  'St. Louis Cardinals':['STL','#c41e3a','#0c2340'],'Tampa Bay Rays':['TB','#092c5c','#8fbce6'],'Texas Rangers':['TEX','#003278','#c0111f'],
+  'Toronto Blue Jays':['TOR','#134a8e','#e8291c'],'Washington Nationals':['WSH','#ab0003','#14225a'],
   // Soccer
   'FC Barcelona':['BAR','#a50044','#004d98'],'Real Madrid C.F.':['RMA','#f4f1e6','#febe10'],'Liverpool FC':['LIV','#c8102e','#00b2a9'],
   'Manchester City':['MCI','#6cabdd','#1c2c5b'],'Paris Saint-Germain':['PSG','#004170','#da291c'],'FC Bayern München':['FCB','#dc052d','#0066b2'],
@@ -371,11 +393,14 @@ const SETS={
  mvp:{file:'mvp.json',img:'mvp-box.webp',title:'Upper Deck MVP',lg:'2026-27 · NHL Hockey',sp:'Hockey',c1:'#8fc6cf',c2:'#c9a24a',base:['Base'],baseN:250},
  basketball:{file:'bball.json',img:'bball-box.webp',title:'Topps Flagship',lg:'2026-27 · NBA Basketball',sp:'Basketball',c1:'#e4202a',c2:'#1d72ff',base:['Base'],baseN:300},
  chromebb:{file:'chromebb.json',img:'chromebb-box.webp',title:'Topps Chrome',lg:'2025-26 · NBA Basketball',sp:'Basketball',c1:'#c9d2e0',c2:'#c8102e',base:['Base'],baseN:299},
+ topps1:{file:'topps1.json',img:'topps1-box.webp',title:'Topps Series 1',lg:'2026 · MLB Baseball',sp:'Baseball',c1:'#d4202c',c2:'#1d3a8a',base:['Base'],baseN:350},
+ toppschromebb:{file:'toppschromebb.json',img:'toppschromebb-box.webp',title:'Topps Chrome',lg:'2026 · MLB Baseball',sp:'Baseball',c1:'#e8eef7',c2:'#c8102e',base:['Base'],baseN:300},
+ bowman:{file:'bowman.json',img:'bowman-box.webp',title:'Bowman Chrome',lg:'2026 · MLB Baseball · Prospects',sp:'Baseball',c1:'#4fb3e8',c2:'#f26522',base:['Base'],baseN:200},
  ucc:{file:'ucc.json',img:'ucc-box.webp',title:'Topps Chrome UCC',lg:'2025-26 · UEFA Soccer',sp:'Soccer',c1:'#a9c1ff',c2:'#0b3d91',base:['Base'],baseN:200},
  marvelchrome:{file:'marvelchrome.json',img:'marvelchrome-box.webp',title:'Topps Chrome Marvel',lg:'2026 · Marvel Comics',sp:'Marvel',c1:'#e23636',c2:'#ffcf33',base:['Base'],baseN:199,pal:['#b3171c','#f2c230']},
  neon:{file:'neon.json',img:'neon-box.webp',title:'Topps Neon Marvel',lg:'2026 · Marvel',sp:'Marvel',c1:'#ff3fd2',c2:'#2de2ff',base:['Base'],baseN:200,pal:['#c21aae','#1fc6f0']}
 };
-const SPORTS=['Hockey','Basketball','Soccer','Marvel'];
+const SPORTS=['Hockey','Basketball','Baseball','Soccer','Marvel'];
 const TABS=[['base','Base set'],['var','Variations'],['ins','Inserts'],['hits','Autos & relics'],['par','Parallels']];
 const HIT=/auto|signature|signed|marks|script|relic|fabric|remnant|own the game|redemption|woven|graph|sketch|patch|booklet/i;
 const $=id=>document.getElementById(id);
@@ -454,8 +479,12 @@ $('outBtn').onclick=async()=>{ const f=await window.__fb(); await f.A.signOut(f.
 /* ---------- home ---------- */
 function mine(){ const p=state._p; if(p&&Array.isArray(p.mine)) return p.mine.filter(id=>SETS[id]); return null; }
 function defaultMine(){ return Object.keys(SETS).filter(id=>state[id]&&(Object.keys(state[id].cards||{}).length||(state[id].parallels||[]).length)); }
+let reorder=false;
 function renderHome(){
  const ids=mine()||defaultMine();
+ $('reorderBtn').hidden=ids.length<2; $('reorderBtn').setAttribute('aria-pressed',reorder); $('reorderBtn').textContent=reorder?'Done':'Reorder';
+ if(reorder&&ids.length>1){ $('sets').classList.add('rlist'); $('sets').innerHTML='<p class="rhint">Drag the handle to move a set. Top of the list shows first.</p>'+ids.map(id=>`<div class="ritem" data-rid="${id}"><img src="${SETS[id].img}" alt=""><div><b>${esc(SETS[id].title)}</b><small>${esc(SETS[id].lg)}</small></div><span class="grip" aria-label="Drag to move"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg></span></div>`).join(''); return; }
+ $('sets').classList.remove('rlist');
  $('sets').innerHTML=ids.map(id=>[id,SETS[id]]).map(([id,s])=>{
   const [bh,bt]=data[id]?counts(id,'base'):[0,s.baseN]; const [ah,at]=data[id]?counts(id):[0,0]; const p=bt?Math.round(bh/bt*100):0;
   return `<button class="set" data-set="${id}" style="--c1:${s.c1};--c2:${s.c2}">
@@ -470,10 +499,24 @@ function openPick(){ pkSel=new Set(mine()||defaultMine());
  $('pkList').innerHTML=SPORTS.map(sp=>`<div class="pk-sp">${sp}</div><div class="pk-grid">${Object.entries(SETS).filter(([,s])=>s.sp===sp).map(([id,s])=>`<button class="pk" data-pk="${id}" aria-pressed="${pkSel.has(id)}"><img src="${s.img}" alt=""><b>${esc(s.title)}</b><small>${esc(s.lg)}</small></button>`).join('')}</div>`).join('');
  $('pick').hidden=false; }
 $('pkList').onclick=e=>{ const b=e.target.closest('[data-pk]'); if(!b) return; const id=b.dataset.pk; if(pkSel.has(id)) pkSel.delete(id); else pkSel.add(id); b.setAttribute('aria-pressed',pkSel.has(id)); };
-$('pkDone').onclick=()=>{ state._p={mine:Object.keys(SETS).filter(id=>pkSel.has(id)),t:Date.now()}; save(); $('pick').hidden=true; renderHome(); };
+$('pkDone').onclick=()=>{ const prev=(mine()||defaultMine()).filter(id=>pkSel.has(id)); state._p={mine:[...prev,...Object.keys(SETS).filter(id=>pkSel.has(id)&&!prev.includes(id))],t:Date.now()}; save(); $('pick').hidden=true; renderHome(); };
 $('pick').onclick=e=>{ if(e.target.id==='pick') $('pkDone').click(); };
 $('editMine').onclick=openPick;
-$('sets').onclick=e=>{ if(e.target.closest('#addSet')) return openPick(); const b=e.target.closest('[data-set]'); if(b) location.hash=b.dataset.set;};
+$('reorderBtn').onclick=()=>{ if(reorder){ const order=[...$('sets').querySelectorAll('[data-rid]')].map(e=>e.dataset.rid); state._p={mine:order,t:Date.now()}; save(); toast('Order saved'); } reorder=!reorder; renderHome(); };
+/* drag to reorder (touch + mouse) */
+let drag=null;
+$('sets').addEventListener('pointerdown',e=>{ if(!reorder) return; const it=e.target.closest('.ritem'); if(!it) return; e.preventDefault();
+ it.setPointerCapture(e.pointerId); const r=it.getBoundingClientRect(); drag={it,startY:e.clientY,off:0,h:r.height+10}; it.classList.add('drag'); navigator.vibrate?.(10); });
+$('sets').addEventListener('pointermove',e=>{ if(!drag) return; const {it}=drag; let dy=e.clientY-drag.startY-drag.off;
+ const prev=it.previousElementSibling, next=it.nextElementSibling;
+ if(dy>drag.h/2&&next&&next.classList.contains('ritem')){ next.after(it); drag.off+=drag.h; dy-=drag.h; }
+ else if(dy<-drag.h/2&&prev&&prev.classList.contains('ritem')){ prev.before(it); drag.off-=drag.h; dy+=drag.h; }
+ it.style.transform=`translateY(${dy}px)`;
+ if(e.clientY<70) scrollBy(0,-8); else if(e.clientY>innerHeight-70) scrollBy(0,8); });
+const endDrag=()=>{ if(!drag) return; drag.it.classList.remove('drag'); drag.it.style.transform=''; drag=null;
+ const order=[...$('sets').querySelectorAll('[data-rid]')].map(e=>e.dataset.rid); state._p={mine:order,t:Date.now()}; save(); };
+$('sets').addEventListener('pointerup',endDrag); $('sets').addEventListener('pointercancel',endDrag);
+$('sets').onclick=e=>{ if(reorder) return; if(e.target.closest('#addSet')) return openPick(); const b=e.target.closest('[data-set]'); if(b) location.hash=b.dataset.set;};
 
 /* ---------- binder ---------- */
 const match=x=>{ const h=st(cur).cards[x.k]; if(filt==='have'&&!h) return false; if(filt==='need'&&h) return false; if(filt==='dupe'&&!(h>1)) return false; return !q||(x.n+' '+x.p+' '+x.t).toLowerCase().includes(q); };
