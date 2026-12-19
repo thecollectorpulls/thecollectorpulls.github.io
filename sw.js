@@ -1,4 +1,4 @@
-const V='collector-v2';
+const V='collector-v3';
 const FILES=['./','index.html','teams.js','manifest.webmanifest','hockey.json','bball.json','hockey-box.webp','bball-box.webp','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim();});
