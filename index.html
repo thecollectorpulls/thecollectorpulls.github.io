@@ -152,6 +152,49 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .k .minus{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:rgba(10,10,14,.85);color:#fff;font-size:17px;font-weight:800;display:grid;place-items:center;line-height:1;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
 .icon[aria-pressed=true]{background:var(--gold);color:#141414;border-color:var(--gold)}
 .dbar{margin:8px 0 0;padding:10px 14px;border-radius:12px;border:1px solid rgba(232,198,106,.45);background:rgba(232,198,106,.08);font-size:13px;color:#f1dfab}
+/* photos */
+.k.ph{border:0;background:#0d0d12 var(--img) center/cover no-repeat;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.k.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none}
+.k.ph>*{position:relative;z-index:1}
+.k.ph .n{font-size:13px;color:#fff;background:rgba(0,0,0,.62);padding:3px 6px;border-radius:6px;align-self:flex-start;text-shadow:none}
+.k.ph .p{color:#fff}.k.ph .t{color:rgba(255,255,255,.75)}
+.k.ph .chk,.k.ph .xt,.k.ph .minus,.k.ph .tag{z-index:2}
+.k .cam{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(10,10,14,.85);display:grid;place-items:center;box-shadow:0 0 0 1.5px rgba(255,255,255,.7);z-index:2}
+.k .cam svg{width:14px;height:14px}
+.pbar{margin:8px 0 0;padding:10px 12px 10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:13px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.pbar button{flex:none;background:var(--ink);color:#0b0b0f;border-radius:999px;padding:8px 14px;font-weight:800;font-size:12.5px}
+.cambar{border-color:rgba(122,215,255,.45);background:rgba(122,215,255,.07);color:#cfeeff}
+/* camera */
+.cam-ui{position:fixed;inset:0;z-index:80;background:#000;color:#fff;display:flex;flex-direction:column}
+.cam-ui video,.cam-ui .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam-ui .shot{object-fit:contain;background:#000}
+.cam-frame{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(76vw,calc(64dvh*5/7));aspect-ratio:5/7;border-radius:14px;box-shadow:0 0 0 3000px rgba(0,0,0,.6);pointer-events:none;z-index:1}
+.cam-frame i{position:absolute;width:34px;height:34px;border:4px solid #fff;filter:drop-shadow(0 0 4px rgba(0,0,0,.6))}
+.cam-frame i:nth-of-type(1){top:-3px;left:-3px;border-right:0;border-bottom:0;border-top-left-radius:16px}
+.cam-frame i:nth-of-type(2){top:-3px;right:-3px;border-left:0;border-bottom:0;border-top-right-radius:16px}
+.cam-frame i:nth-of-type(3){bottom:-3px;left:-3px;border-right:0;border-top:0;border-bottom-left-radius:16px}
+.cam-frame i:nth-of-type(4){bottom:-3px;right:-3px;border-left:0;border-top:0;border-bottom-right-radius:16px}
+.cam-frame b{position:absolute;inset:0;border-radius:14px;border:1.5px dashed rgba(255,255,255,.45)}
+.cam-frame em{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);font-style:normal}
+.cam-frame em::before,.cam-frame em::after{content:"";position:absolute;background:rgba(255,255,255,.6)}
+.cam-frame em::before{left:50%;top:0;width:1.5px;height:100%;transform:translateX(-50%)}
+.cam-frame em::after{top:50%;left:0;height:1.5px;width:100%;transform:translateY(-50%)}
+.cam-frame.ok b{border:2px solid #3ddc84}
+.cam-frame.ok em{display:none}
+.cam-top{position:relative;z-index:2;padding:calc(14px + var(--safe-t)) 16px 0;text-align:center}
+.cam-top h3{font-size:22px;text-transform:uppercase}
+.cam-top p{margin:4px auto 0;font-size:13px;color:rgba(255,255,255,.8);max-width:32ch}
+.cam-bot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 22px calc(22px + var(--safe-b));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cam-bot .sm{min-width:74px;height:44px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700;font-size:13px;padding:0 14px}
+.cam-bot .sm[aria-pressed=true]{background:#ffd86b;color:#111}
+.shutter{width:76px;height:76px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(0,0,0,.4),0 0 0 9px #fff}
+.shutter:active{transform:scale(.94)}
+.cam-bot .use{background:var(--ink);color:#0b0b0f;height:52px;border-radius:999px;padding:0 26px;font-weight:800;font-size:15px}
+.cam-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;z-index:1;color:rgba(255,255,255,.85)}
+/* viewer */
+.viewer .box{text-align:center}
+.viewer img{width:min(78vw,320px);aspect-ratio:5/7;object-fit:cover;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.6);margin:6px auto 14px;display:block}
+.viewer small{display:block;color:var(--mute);font-size:12px;margin-top:8px}
 /* picker */
 .pick .box{max-width:760px;max-height:92dvh;overflow:auto}
 .pk-sp{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
@@ -181,8 +224,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
    <input id="q" type="search" placeholder="Search player, team or #" aria-label="Search cards">
    <div class="seg" id="filter"><button data-f="all" aria-pressed="true">All</button><button data-f="need" aria-pressed="false">Need</button><button data-f="have" aria-pressed="false">Have</button><button data-f="dupe" aria-pressed="false">Extras</button></div>
    <button class="icon" id="dupeBtn" aria-pressed="false">Mark extras</button>
+   <button class="icon" id="photoBtn" aria-pressed="false">Add photos</button>
    <button class="icon" id="copyNeed">Copy list</button>
   </div>
+  <div class="dbar cambar" id="cbar" hidden><b>Adding photos.</b> Tap a card to snap it. Tap a card that has a photo to see it bigger, retake or remove it.</div>
+  <div class="pbar" id="pbar" hidden><span id="pbarTxt"></span><button id="pbarBtn"></button></div>
   <div class="dbar" id="dbar" hidden><b>Marking extras.</b> Tap a card to add a copy you own. Tap <b>−</b> to take one away. Cards with a gold <b>+1</b> are ones you can trade.</div>
   <div id="body"></div>
  </div>
@@ -242,6 +288,25 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   <button class="btn sec" data-cp="need" id="cpNeed">What I need</button>
   <button class="btn sec" data-cp="have">What I have for trade</button>
   <button class="link" id="cpClose">Close</button>
+ </div>
+</div>
+<div class="cam-ui" id="cam" hidden>
+ <video id="camV" playsinline muted autoplay></video>
+ <img class="shot" id="camShot" alt="" hidden>
+ <div class="cam-msg" id="camMsg" hidden></div>
+ <div class="cam-frame" id="camFrame"><b></b><i></i><i></i><i></i><i></i><em></em></div>
+ <div class="cam-top"><h3 id="camT"></h3><p id="camP">Line the card's edges up with the corners. Lay it flat and tilt away from lights to avoid glare.</p></div>
+ <div class="cam-bot" id="camLive"><button class="sm" id="camX">Cancel</button><button class="shutter" id="camSnap" aria-label="Take photo"></button><button class="sm" id="camTorch" aria-pressed="false" hidden>Light</button><label class="sm" id="camPick" style="display:grid;place-items:center">Photos<input type="file" accept="image/*" id="camFile" hidden></label></div>
+ <div class="cam-bot" id="camDone" hidden><button class="sm" id="camRe">Retake</button><button class="use" id="camUse">Use photo</button></div>
+</div>
+<div class="sheet viewer" id="viewer" hidden>
+ <div class="box" role="dialog" aria-labelledby="vwT">
+  <h3 id="vwT"></h3>
+  <img id="vwImg" alt="">
+  <button class="btn pri" id="vwRe">Retake photo</button>
+  <button class="btn sec" id="vwDel">Remove photo</button>
+  <small id="vwNote"></small>
+  <button class="link" id="vwClose">Close</button>
  </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -315,7 +380,7 @@ const TABS=[['base','Base set'],['var','Variations'],['ins','Inserts'],['hits','
 const HIT=/auto|signature|signed|marks|script|relic|fabric|remnant|own the game|redemption|woven|graph|sketch|patch|booklet/i;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const data={}; let state={}; let cur=null,tab='base',filt='all',q='',user=null,unsub=null,dupe=false;
+const data={}; let state={}; let cur=null,tab='base',filt='all',q='',user=null,unsub=null,dupe=false,photoMode=false;
 const native=!!window.Capacitor;
 const WEB_CLIENT_ID='970989035956-5nqtilvrf53lefocnb86eehjag4se060.apps.googleusercontent.com';
 const nativeG=native&&window.__SIGNED&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SocialLogin;
@@ -346,10 +411,13 @@ function save(){
 async function pushCloud(){ const f=await window.__fb(); if(!f||!user) return; try{ await f.F.setDoc(f.F.doc(f.db,'users',user.uid),{state:JSON.stringify(state),updated:Date.now()}); }catch(e){ toast('Could not save online — will retry'); } }
 function merge(a,b){ // union of both, so nothing is ever lost
  const out={}; const pa=(a||{})._p, pb=(b||{})._p; if(pa||pb) out._p=((pa&&pa.t)||0)>=((pb&&pb.t)||0)?(pa||pb):pb;
- for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])){ if(k==='_t'||k==='_p') continue;
+ for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])){ if(k==='_t'||k==='_p'||k==='_drive') continue;
   const x=(a||{})[k]||{cards:{},parallels:[]}, y=(b||{})[k]||{cards:{},parallels:[]};
   const ids=new Set(); const pars=[...(x.parallels||[]),...(y.parallels||[])].filter(p=>!ids.has(p.id)&&ids.add(p.id));
-  const cards={...x.cards}; for(const [c,v] of Object.entries(y.cards||{})) cards[c]=Math.max(cards[c]||0,v); out[k]={cards,parallels:pars}; }
+  const cards={...x.cards}; for(const [c,v] of Object.entries(y.cards||{})) cards[c]=Math.max(cards[c]||0,v);
+  const photos={...(x.photos||{})}; for(const [c,v] of Object.entries(y.photos||{})){ const a=photos[c]; if(!a||(v.t||0)>(a.t||0)||(!a.id&&v.id&&(v.t||0)>=(a.t||0))) photos[c]=v; }
+  out[k]={cards,parallels:pars,photos}; }
+ const da=(a||{})._drive, db2=(b||{})._drive; if(da||db2) out._drive=da||db2;
  return out;
 }
 async function initAuth(){
@@ -409,10 +477,10 @@ $('sets').onclick=e=>{ if(e.target.closest('#addSet')) return openPick(); const 
 
 /* ---------- binder ---------- */
 const match=x=>{ const h=st(cur).cards[x.k]; if(filt==='have'&&!h) return false; if(filt==='need'&&h) return false; if(filt==='dupe'&&!(h>1)) return false; return !q||(x.n+' '+x.p+' '+x.t).toLowerCase().includes(q); };
-function pocket(x){ const cnt=st(cur).cards[x.k]||0; const on=cnt>0;
- return `<button class="k${on?' on':''}${light(x.a)?' light':''}" data-k="${esc(x.k)}" style="--a:${x.a};--b:${x.b}" aria-pressed="${on}" aria-label="${esc(x.n+' '+x.p)}">
+function pocket(x){ const cnt=st(cur).cards[x.k]||0; const on=cnt>0; const img=PURL.get(cur+'::'+x.k);
+ return `<button class="k${on?' on':''}${light(x.a)?' light':''}${img?' ph':''}" data-k="${esc(x.k)}" style="--a:${x.a};--b:${x.b}${img?`;--img:url(${img})`:''}" aria-pressed="${on}" aria-label="${esc(x.n+' '+x.p)}">
   <span class="n">${esc(x.n)}</span>${x.yg?'<span class="tag">YG</span>':x.rc?'<span class="tag">RC</span>':''}
-  <span><span class="p">${esc(x.p)}</span><span class="t" style="display:block">${esc(x.ab)}</span></span>${on?'<span class="chk">✓</span>':''}${cnt>1?`<span class="xt">+${cnt-1}</span>`:''}${dupe&&on?'<span class="minus" data-minus aria-label="Remove a copy">−</span>':''}</button>`; }
+  <span><span class="p">${esc(x.p)}</span><span class="t" style="display:block">${esc(x.ab)}</span></span>${on?'<span class="chk">✓</span>':''}${cnt>1?`<span class="xt">+${cnt-1}</span>`:''}${dupe&&on?'<span class="minus" data-minus aria-label="Remove a copy">−</span>':''}${photoMode&&!dupe&&!img?'<span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>':''}</button>`; }
 function header(){
  const S=SETS[cur]; $('sImg').src=S.img; $('sTitle').textContent=S.title; const ex=extras(cur); $('sSub').textContent=S.lg+(ex?` · ${ex} to trade`:'');
  const [h,t]=counts(cur,'base'); $('sPct').textContent=Math.round(h/t*100)+'%'; $('sCnt').textContent=`${h}/${t} base`;
@@ -442,6 +510,7 @@ $('body').addEventListener('toggle',e=>{ const d=e.target; if(!d.classList?.cont
  if(d.open){ open.add(h); if(!d.querySelector('.grid')){ const s=data[cur].secs.find(s=>s.h===h); d.insertAdjacentHTML('beforeend',`<div class="grid">${s.cards.filter(match).map(pocket).join('')}</div>`); } } else open.delete(h); },true);
 $('body').addEventListener('click',e=>{
  const b=e.target.closest('.k');
+ if(b&&photoMode&&!dupe){ const k=b.dataset.k; if(PURL.get(cur+'::'+k)) openViewer(k); else openCam(k); return; }
  if(b){ const k=b.dataset.k,o=st(cur).cards; const before=o[k]||0;
   if(dupe){ if(e.target.closest('[data-minus]')){ if(before>1) o[k]=before-1; else delete o[k]; } else o[k]=before+1; }
   else { if(before>1){ toast('This card has extras. Tap Mark extras to change it.'); return; } if(before) delete o[k]; else o[k]=1; }
@@ -462,7 +531,9 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-t]'); if(b){tab=b.dataset.
 $('filter').onclick=e=>{const b=e.target.closest('[data-f]'); if(!b)return; filt=b.dataset.f; for(const x of $('filter').children) x.setAttribute('aria-pressed',x===b); copyLabel(); renderSet();};
 let qt; $('q').oninput=e=>{clearTimeout(qt); qt=setTimeout(()=>{q=e.target.value.trim().toLowerCase(); renderSet();},150);};
 $('back').onclick=()=>{ location.hash=''; };
-function setDupe(v){ dupe=v; $('dupeBtn').setAttribute('aria-pressed',v); $('dbar').hidden=!v; }
+function setDupe(v){ dupe=v; $('dupeBtn').setAttribute('aria-pressed',v); $('dbar').hidden=!v; if(v) setPhoto(false); }
+function setPhoto(v){ photoMode=v; $('photoBtn').setAttribute('aria-pressed',v); $('cbar').hidden=!v; if(v&&dupe){ dupe=false; $('dupeBtn').setAttribute('aria-pressed',false); $('dbar').hidden=true; } }
+$('photoBtn').onclick=()=>{ setPhoto(!photoMode); renderSet(true); };
 $('dupeBtn').onclick=()=>{ setDupe(!dupe); renderSet(true); };
 const copyLabel=()=>{};
 const tabName=()=>(TABS.find(t=>t[0]===tab)||['','Base set'])[1];
@@ -479,7 +550,97 @@ $('copySh').onclick=async e=>{ if(e.target.id==='copySh'){ $('copySh').hidden=tr
  else { if(!n&&!h){ toast('Nothing to copy yet'); return; } txt=`${head}\n\nNEED:\n${n||'Nothing — complete!'}\n\nFOR TRADE:\n${h||'No extras yet'}`; msg='Need + trade list copied'; }
  try{ await navigator.clipboard.writeText(txt); $('copySh').hidden=true; toast(msg); }catch(err){ toast('Copy not allowed here'); } };
 function toast(m){ const t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(t._t); t._t=setTimeout(()=>t.hidden=true,2000); }
-function refresh(){ if(cur) renderSet(true); else renderHome(); }
+function refresh(){ if(cur){ renderSet(true); photoBar(); } else renderHome(); }
+
+/* ---------- card photos ---------- */
+const PURL=new Map(); const DRIVE='https://www.googleapis.com/auth/drive.file';
+let idbP=null; const idb=()=>idbP||(idbP=new Promise((res,rej)=>{ const r=indexedDB.open('collector-photos',1); r.onupgradeneeded=()=>r.result.createObjectStore('p'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
+async function idbDo(mode,fn){ const db=await idb(); return new Promise((res,rej)=>{ const tx=db.transaction('p',mode); const r=fn(tx.objectStore('p')); tx.oncomplete=()=>res(r&&r.result); tx.onerror=()=>rej(tx.error); }); }
+const pGet=k=>idbDo('readonly',s=>s.get(k)), pPut=(k,v)=>idbDo('readwrite',s=>s.put(v,k)), pDel=k=>idbDo('readwrite',s=>s.delete(k));
+async function loadPhotos(set){ try{ const keys=await idbDo('readonly',s=>s.getAllKeys()); for(const key of keys){ if(!String(key).startsWith(set+'::')||PURL.has(key)) continue; const b=await pGet(key); if(b) PURL.set(key,URL.createObjectURL(b)); } }catch(e){ console.warn('photos',e); } }
+const phs=set=>st(set).photos||(st(set).photos={});
+const googleUser=()=>!!(user&&(user.providerData||[]).some(p=>p.providerId==='google.com'));
+const cardOf=(set,k)=>data[set].secs.flatMap(s=>s.cards.map(c=>({...c,sec:s.h}))).find(c=>c.k===k);
+/* --- Drive access token --- */
+let tok=null,tokExp=0,gisP=null;
+const loadGis=()=>gisP||(gisP=new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src='https://accounts.google.com/gsi/client'; sc.onload=res; sc.onerror=rej; document.head.appendChild(sc); }));
+async function driveToken(){ if(tok&&Date.now()<tokExp) return tok;
+ if(nativeG){ await nativeG.initialize({google:{webClientId:WEB_CLIENT_ID}}); const r=await nativeG.login({provider:'google',options:{scopes:[DRIVE]}}); const t=r&&r.result&&r.result.accessToken&&r.result.accessToken.token; if(!t) throw new Error('no token'); tok=t; tokExp=Date.now()+50*60e3; return tok; }
+ await loadGis(); return new Promise((res,rej)=>{ const c=google.accounts.oauth2.initTokenClient({client_id:WEB_CLIENT_ID,scope:DRIVE,hint:user&&user.email||undefined,callback:r=>{ if(r&&r.access_token){ tok=r.access_token; tokExp=Date.now()+((r.expires_in||3600)-300)*1e3; res(tok); } else rej(r); },error_callback:rej}); c.requestAccessToken({prompt:''}); }); }
+async function gapi(url,opt={}){ const t=await driveToken(); const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+t}}); if(r.status===401){ tok=null; throw new Error('expired'); } return r; }
+async function driveFolder(){ if(state._drive&&state._drive.folder) return state._drive.folder;
+ const q=encodeURIComponent("name='Collector Checklist' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+ const l=await (await gapi(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&spaces=drive`)).json();
+ let id=l.files&&l.files[0]&&l.files[0].id;
+ if(!id){ const c=await (await gapi('https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Collector Checklist',mimeType:'application/vnd.google-apps.folder'})})).json(); id=c.id; }
+ state._drive={folder:id}; save(); return id; }
+function fname(set,k){ const c=cardOf(set,k)||{n:k,p:'',sec:''}; return `${SETS[set].title} – ${nice(c.sec)} #${c.n}${c.p?' '+c.p:''}.jpg`.replace(/[\/\\]/g,'-'); }
+async function uploadPhoto(set,k){ const blob=await pGet(set+'::'+k); if(!blob) return; const P=phs(set), cur0=P[k]||{}; const folder=await driveFolder();
+ const meta={name:fname(set,k),appProperties:{ck:set+'::'+k},mimeType:'image/jpeg'};
+ const body=new FormData(); const mk=m=>new Blob([JSON.stringify(m)],{type:'application/json'});
+ let r;
+ if(cur0.id){ body.append('metadata',mk(meta)); body.append('file',blob); r=await gapi(`https://www.googleapis.com/upload/drive/v3/files/${cur0.id}?uploadType=multipart&fields=id`,{method:'PATCH',body}); if(r.status===404){ cur0.id=null; } }
+ if(!cur0.id){ const b2=new FormData(); b2.append('metadata',mk({...meta,parents:[folder]})); b2.append('file',blob); r=await gapi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',body:b2}); }
+ if(!r.ok) throw new Error('upload '+r.status); const j=await r.json(); P[k]={id:j.id,t:cur0.t||Date.now()}; save(); }
+async function deleteRemote(set,k){ const P=phs(set), v=P[k]; if(!v||!v.id){ delete P[k]; save(); return; } try{ const r=await gapi(`https://www.googleapis.com/drive/v3/files/${v.id}`,{method:'DELETE'}); if(r.ok||r.status===404){ delete P[k]; save(); } }catch(e){} }
+/* --- sync: back up pending, pull missing --- */
+function photoWork(set){ const P=phs(set); let up=0,down=0,del=0; for(const [k,v] of Object.entries(P)){ if(v.del) del++; else if(v.pending){ if(PURL.has(set+'::'+k)) up++; } else if(v.id&&!PURL.has(set+'::'+k)) down++; } return {up,down,del}; }
+function photoBar(){ if(!cur) return; const w=photoWork(cur); const bar=$('pbar');
+ if(!googleUser()){ bar.hidden=true; return; }
+ if(w.up+w.del){ $('pbarTxt').textContent=`${w.up} card photo${w.up===1?'':'s'} not backed up to your Google Drive yet.`; $('pbarBtn').textContent='Back up now'; bar.hidden=false; }
+ else if(w.down){ $('pbarTxt').textContent=`${w.down} of your card photos are in Google Drive.`; $('pbarBtn').textContent='Load them'; bar.hidden=false; }
+ else bar.hidden=true; }
+let syncing=false;
+async function syncPhotos(set){ if(syncing||!googleUser()) return; syncing=true; $('pbarBtn').textContent='Working…';
+ try{ await driveToken(); const P=phs(set);
+  // rebuild missing links from Drive (photos on a new phone, or an old checklist)
+  try{ const folder=await driveFolder(); let pt='',n=0; do{ const q=encodeURIComponent(`'${folder}' in parents and trashed=false`); const l=await (await gapi(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=nextPageToken,files(id,appProperties,modifiedTime)&pageSize=1000${pt?'&pageToken='+pt:''}`)).json();
+    for(const f of l.files||[]){ const ck=f.appProperties&&f.appProperties.ck; if(!ck||!ck.startsWith(set+'::')) continue; const k=ck.slice(set.length+2); if(!P[k]){ P[k]={id:f.id,t:Date.parse(f.modifiedTime)||1}; n++; } }
+    pt=l.nextPageToken; }while(pt); if(n) save(); }catch(e){ console.warn(e); }
+  for(const [k,v] of Object.entries({...P})){
+   if(v.del){ await deleteRemote(set,k); continue; }
+   if(v.pending){ if(PURL.has(set+'::'+k)) await uploadPhoto(set,k); continue; }
+   if(v.id&&!PURL.has(set+'::'+k)){ const r=await gapi(`https://www.googleapis.com/drive/v3/files/${v.id}?alt=media`); if(r.ok){ const b=await r.blob(); await pPut(set+'::'+k,b); PURL.set(set+'::'+k,URL.createObjectURL(b)); } else if(r.status===404){ delete P[k]; save(); } }
+  }
+  toast('Card photos synced with Google Drive'); }
+ catch(e){ console.warn(e); toast('Google Drive didn\'t allow it. Try again.'); }
+ syncing=false; if(cur===set){ renderSet(true); photoBar(); } }
+$('pbarBtn').onclick=()=>syncPhotos(cur);
+/* --- camera --- */
+let camKey=null,stream=null,shotBlob=null;
+async function openCam(k){ camKey=k; shotBlob=null; const c=cardOf(cur,k); $('camT').textContent=`#${c.n} ${c.p}`; $('cam').hidden=false; camLive(true);
+ $('camMsg').hidden=true; $('camV').hidden=false;
+ try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false}); $('camV').srcObject=stream; await $('camV').play().catch(()=>{});
+  const tr=stream.getVideoTracks()[0]; const cap=tr.getCapabilities?tr.getCapabilities():{}; $('camTorch').hidden=!cap.torch; $('camTorch').setAttribute('aria-pressed','false');
+ }catch(e){ $('camV').hidden=true; $('camMsg').textContent='Camera not available. Allow camera access in your settings, or tap Photos to pick a picture.'; $('camMsg').hidden=false; } }
+function camLive(v){ $('camLive').hidden=!v; $('camDone').hidden=v; $('camShot').hidden=v; $('camFrame').classList.toggle('ok',!v); $('camP').textContent=v?'Line the card\'s edges up with the corners. Lay it flat and tilt away from lights to avoid glare.':'Looks good? The photo fills this card\'s pocket.'; }
+function stopCam(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } $('camV').srcObject=null; }
+function closeCam(){ stopCam(); $('cam').hidden=true; camKey=null; }
+const OUTW=600,OUTH=840;
+function cropTo(src,sx,sy,sw,sh){ const cv=document.createElement('canvas'); cv.width=OUTW; cv.height=OUTH; const g=cv.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(src,sx,sy,sw,sh,0,0,OUTW,OUTH); return new Promise(r=>cv.toBlob(r,'image/jpeg',0.82)); }
+function showShot(b){ shotBlob=b; const u=URL.createObjectURL(b); const im=$('camShot'); im.src=u; const fr=$('camFrame').getBoundingClientRect(); im.style.cssText=`inset:auto;left:${fr.left}px;top:${fr.top}px;width:${fr.width}px;height:${fr.height}px;border-radius:14px;object-fit:cover;z-index:1`; camLive(false); stopCam(); }
+$('camSnap').onclick=async()=>{ const v=$('camV'); if(!v.videoWidth) return; const vr=v.getBoundingClientRect(), fr=$('camFrame').getBoundingClientRect();
+ const sc=Math.max(vr.width/v.videoWidth,vr.height/v.videoHeight); const ox=(v.videoWidth*sc-vr.width)/2, oy=(v.videoHeight*sc-vr.height)/2;
+ const sx=(fr.left-vr.left+ox)/sc, sy=(fr.top-vr.top+oy)/sc, sw=fr.width/sc, sh=fr.height/sc; navigator.vibrate?.(15); showShot(await cropTo(v,sx,sy,sw,sh)); };
+$('camFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; const im=new Image(); im.src=URL.createObjectURL(f); await im.decode();
+ const r=5/7; let sw=im.naturalWidth, sh=im.naturalHeight; if(sw/sh>r) sw=sh*r; else sh=sw/r; showShot(await cropTo(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh)); };
+$('camRe').onclick=()=>openCam(camKey);
+$('camX').onclick=closeCam;
+$('camTorch').onclick=async()=>{ const tr=stream&&stream.getVideoTracks()[0]; if(!tr) return; const on=$('camTorch').getAttribute('aria-pressed')!=='true'; try{ await tr.applyConstraints({advanced:[{torch:on}]}); $('camTorch').setAttribute('aria-pressed',on); }catch(e){} };
+$('camUse').onclick=async()=>{ const k=camKey, set=cur, b=shotBlob; if(!k||!b) return; closeCam();
+ await pPut(set+'::'+k,b); const old=PURL.get(set+'::'+k); if(old) URL.revokeObjectURL(old); PURL.set(set+'::'+k,URL.createObjectURL(b));
+ const P=phs(set); P[k]={...(P[k]||{}),t:Date.now(),pending:1}; delete P[k].del; const o=st(set).cards; if(!o[k]) o[k]=1; save(); renderSet(true);
+ if(googleUser()){ try{ await uploadPhoto(set,k); toast('Photo saved to your Google Drive'); }catch(e){ console.warn(e); toast('Saved on this phone. Tap Back up now to send it to Drive.'); } }
+ else toast('Photo saved on this phone'); photoBar(); };
+/* --- viewer --- */
+let vwKey=null;
+function openViewer(k){ vwKey=k; const c=cardOf(cur,k); $('vwT').textContent=`#${c.n} ${c.p}`; $('vwImg').src=PURL.get(cur+'::'+k); const v=phs(cur)[k]||{};
+ $('vwNote').textContent=googleUser()?(v.id&&!v.pending?'Backed up to your Google Drive, in the Collector Checklist folder.':'Saved on this phone, not backed up to Drive yet.'):'Saved on this phone only. Sign in with Google to back up your photos to your own Google Drive.'; $('viewer').hidden=false; }
+$('vwClose').onclick=()=>$('viewer').hidden=true;
+$('viewer').onclick=e=>{ if(e.target.id==='viewer') $('viewer').hidden=true; };
+$('vwRe').onclick=()=>{ $('viewer').hidden=true; openCam(vwKey); };
+$('vwDel').onclick=async()=>{ const k=vwKey,set=cur; $('viewer').hidden=true; await pDel(set+'::'+k); const u=PURL.get(set+'::'+k); if(u) URL.revokeObjectURL(u); PURL.delete(set+'::'+k);
+ const P=phs(set); if(P[k]&&P[k].id){ P[k]={id:P[k].id,del:1,t:Date.now()}; save(); if(googleUser()&&tok) await deleteRemote(set,k); } else { delete P[k]; save(); } renderSet(true); photoBar(); toast('Photo removed'); };
 
 /* ---------- install ---------- */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -492,7 +653,7 @@ if('serviceWorker' in navigator && !native) addEventListener('load',()=>navigato
 
 async function route(){
  const h=location.hash.slice(1);
- if(SETS[h]){ cur=h; await loadSet(h); $('home').hidden=true; $('set').hidden=false; tab='base'; q=''; $('q').value=''; filt='all'; for(const x of $('filter').children) x.setAttribute('aria-pressed',x.dataset.f==='all'); copyLabel(); setDupe(false); renderSet(); scrollTo(0,0); }
+ if(SETS[h]){ cur=h; await loadSet(h); await loadPhotos(h); setPhoto(false); $('home').hidden=true; $('set').hidden=false; tab='base'; q=''; $('q').value=''; filt='all'; for(const x of $('filter').children) x.setAttribute('aria-pressed',x.dataset.f==='all'); copyLabel(); setDupe(false); renderSet(); photoBar(); scrollTo(0,0); }
  else { cur=null; $('set').hidden=true; $('home').hidden=false; renderHome(); }
 }
 addEventListener('hashchange',route);
