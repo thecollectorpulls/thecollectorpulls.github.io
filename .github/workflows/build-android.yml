@@ -18,14 +18,19 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Make Capacitor project
+        env:
+          ANDROID_SIGNING: ${{ secrets.ANDROID_SIGNING }}
         run: |
           mkdir -p app/www
           cp index.html manifest.webmanifest *.js *.json *.webp *.png app/www/
+          if [ -n "$ANDROID_SIGNING" ]; then sed -i 's#<head>#<head><script>window.__SIGNED=1</script>#' app/www/index.html; fi
           cd app
           npm init -y >/dev/null
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capgo/capacitor-social-login@7
           npx cap init "Collector Checklist" com.thecollectorpulls.checklist --web-dir www
           npx cap add android
+          echo "socialLogin.facebook.dependencyType=compileOnly" >> android/gradle.properties
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle
           npx cap sync android
       - name: App icon
         run: |
@@ -37,11 +42,23 @@ jobs:
             rm -f $d/ic_launcher_foreground.png
           done
       - name: Build APK
+        env:
+          ANDROID_SIGNING: ${{ secrets.ANDROID_SIGNING }}
         run: |
           cd app/android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../../collector-checklist.apk
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          if [ -n "$ANDROID_SIGNING" ]; then
+            PW="${ANDROID_SIGNING%%:*}"
+            echo "${ANDROID_SIGNING#*:}" | base64 -d > /tmp/key.jks
+            BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+            $BT/apksigner sign --ks /tmp/key.jks --ks-pass "pass:$PW" --key-pass "pass:$PW" --ks-key-alias collector --out ../../collector-checklist.apk $APK
+            rm /tmp/key.jks
+            echo "Signed with the permanent key"
+          else
+            cp $APK ../../collector-checklist.apk
+          fi
       - name: Publish download
         uses: softprops/action-gh-release@v2
         with:
