@@ -207,6 +207,12 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .viewer small{display:block;color:var(--mute);font-size:12px;margin-top:8px}
 /* picker */
 .pick .box{max-width:760px;max-height:92dvh;overflow:auto}
+.pk-top{position:sticky;top:-22px;z-index:2;background:#131319;margin:0 -20px;padding:10px 20px 8px;border-bottom:1px solid var(--line)}
+.pk-top input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:11px 14px}
+.pk-cats{display:flex;gap:8px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.pk-cats::-webkit-scrollbar{display:none}
+.pk-cats button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600}
+.pk-cat{scroll-margin-top:110px}.pk-cat h4{font-family:var(--head);font-weight:400;font-size:24px;letter-spacing:.03em;text-transform:uppercase;margin:22px 0 2px}
+.pk-none{color:var(--mute);text-align:center;margin:24px 0}
 .pk-sp{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
 .pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .pk{position:relative;border-radius:16px;background:var(--panel);border:1.5px solid var(--line);padding:12px 10px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -286,6 +292,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
  <div class="box" role="dialog" aria-labelledby="pkT">
   <h3 id="pkT">What are you collecting?</h3>
   <p>Pick the sets you collect. Only those show on your home screen. You can change this any time.</p>
+  <div class="pk-top"><input id="pkQ" type="search" placeholder="Search sets, games, sports" aria-label="Search sets" autocomplete="off"><div class="pk-cats" id="pkCats"></div></div>
   <div id="pkList"></div>
   <button class="btn pri" id="pkDone">Done</button>
  </div>
@@ -399,10 +406,22 @@ const SETS={
  bowman:{file:'bowman.json',img:'bowman-box.webp',title:'Bowman Chrome',lg:'2026 · MLB Baseball · Prospects',sp:'Baseball',c1:'#4fb3e8',c2:'#f26522',base:['Base'],baseN:200},
  ucc:{file:'ucc.json',img:'ucc-box.webp',title:'Topps Chrome UCC',lg:'2025-26 · UEFA Soccer',sp:'Soccer',c1:'#a9c1ff',c2:'#0b3d91',base:['Base'],baseN:200},
  marvelchrome:{file:'marvelchrome.json',img:'marvelchrome-box.webp',title:'Topps Chrome Marvel',lg:'2026 · Marvel Comics',sp:'Marvel',c1:'#e23636',c2:'#ffcf33',base:['Base'],baseN:199,pal:['#b3171c','#f2c230']},
- neon:{file:'neon.json',img:'neon-box.webp',title:'Topps Neon Marvel',lg:'2026 · Marvel',sp:'Marvel',c1:'#ff3fd2',c2:'#2de2ff',base:['Base'],baseN:200,pal:['#c21aae','#1fc6f0']}
+ neon:{file:'neon.json',img:'neon-box.webp',title:'Topps Neon Marvel',lg:'2026 · Marvel',sp:'Marvel',c1:'#ff3fd2',c2:'#2de2ff',base:['Base'],baseN:200,pal:['#c21aae','#1fc6f0']},
+ chromefb:{file:'chromefb.json',img:'chromefb-box.webp',title:'Topps Chrome',lg:'2026 · NFL Football',sp:'Football',c1:'#c9d2e0',c2:'#013369',base:['Base'],baseN:400},
+ deltareign:{file:'deltareign.json',img:'deltareign-box.webp',title:'Delta Reign',lg:'Nov 2026 · Mega Evolution',sp:'Pokémon',c1:'#ffcb05',c2:'#3b4cca',tcg:1,baseN:103},
+ pk30:{file:'pk30.json',img:'pk30-box.webp',title:'30th Celebration',lg:'Sep 2026 · Mega Evolution',sp:'Pokémon',c1:'#ffd24a',c2:'#c9302c',tcg:1,baseN:128},
+ trk:{file:'trk.json',img:'trk-box.webp',title:'Star Trek',lg:'Nov 2026 · Universes Beyond',sp:'Magic: The Gathering',c1:'#f2c94c',c2:'#6a4cff',tcg:1,baseN:326},
+ fra:{file:'fra.json',img:'fra-box.webp',title:'Reality Fracture',lg:'Oct 2026 · Standard set',sp:'Magic: The Gathering',c1:'#5fc3ff',c2:'#1b3d8f',tcg:1,baseN:290},
+ op18:{file:'op18.json',img:'op18-box.webp',title:'The Dominance of God',lg:'OP-18 · 2026',sp:'One Piece',c1:'#e9e9ee',c2:'#c8102e',tcg:1,baseN:119},
+ ygo:{file:'ygo.json',img:'ygo-box.webp',title:'Beyond the Brave',lg:'Oct 2026 · Core booster',sp:'Yu-Gi-Oh!',c1:'#c9a24a',c2:'#8b1a1a',tcg:1,baseN:100},
+ lor:{file:'lor.json',img:'lor-box.webp',title:'Hyperia City',lg:'Set 14 · Oct 2026',sp:'Disney Lorcana',c1:'#f4c542',c2:'#6b3fa0',tcg:1,baseN:204}
 };
-const SPORTS=['Hockey','Basketball','Baseball','Soccer','Marvel'];
+const CATS=[{id:'sports',name:'Sports',subs:['Hockey','Basketball','Baseball','Football','Soccer']},{id:'tcg',name:'Trading card games',subs:['Pokémon','Magic: The Gathering','One Piece','Yu-Gi-Oh!','Disney Lorcana']},{id:'ent',name:'Entertainment',subs:['Marvel']}];
+const RAR={C:['Common','#5b5f6b','#2c2e36'],U:['Uncommon','#3f8f6a','#1d3d30'],UC:['Uncommon','#3f8f6a','#1d3d30'],R:['Rare','#2f6fd6','#16305e'],M:['Mythic Rare','#e0602a','#6b1f0c'],RR:['Double Rare','#d9a521','#5a3d05'],IR:['Illustration Rare','#2bb3a6','#0f4a45'],UR:['Ultra Rare','#c7ccd6','#555b68'],SIR:['Special Illustration Rare','#e85aa8','#5a1840'],MHR:['Mega Hyper Rare','#f2c94c','#7a2bd6'],FR:['Futuristic Rare','#8a5cff','#1e1450'],RGB:['RGB Rare','#ff4d4d','#2f6fd6'],PR:['Pikachu Rare','#ffd400','#a87b00'],SR:['Super Rare','#9b59d6','#3a1b5a'],SEC:['Secret Rare','#f2c94c','#8a1a1a'],L:['Leader','#e23b3b','#4a0d0d'],ScR:['Secret Rare','#d0d5de','#7a2bd6'],StR:['Starlight Rare','#fff2b3','#b08b2a'],EP:['Epic','#ff8a3d','#5a1f00'],E:['Enchanted','#b07cff','#2a6ad6'],IC:['Iconic','#ffd86b','#e85aa8']};
+const TCGTABS=[['base','Main set'],['var','Special art'],['ins','Secret rares'],['par','Other pulls']];
 const TABS=[['base','Base set'],['var','Variations'],['ins','Inserts'],['hits','Autos & relics'],['par','Parallels']];
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'');
+function tabsFor(set){ if(!SETS[set].tcg) return TABS; return TCGTABS.filter(([id])=>id==='base'||id==='par'||(data[set]&&data[set].secs.some(s=>s.cat===id))); }
 const HIT=/auto|signature|signed|marks|script|relic|fabric|remnant|own the game|redemption|woven|graph|sketch|patch|booklet/i;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -411,14 +430,14 @@ const native=!!window.Capacitor;
 const WEB_CLIENT_ID='970989035956-5nqtilvrf53lefocnb86eehjag4se060.apps.googleusercontent.com';
 const nativeG=native&&window.__SIGNED&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SocialLogin;
 
-function cat(set,h){ if(SETS[set].base.includes(h)) return 'base'; if(HIT.test(h)) return 'hits'; if(/^Base |variation/i.test(h)) return 'var'; return 'ins'; }
+function cat(set,h,k){ if(k) return k; if(SETS[set].base.includes(h)) return 'base'; if(HIT.test(h)) return 'hits'; if(/^Base |variation/i.test(h)) return 'var'; return 'ins'; }
 const nice=h=>h.replace(/^Base /,'').replace(/ Set Checklist$/i,'');
 function teamInfo(t){ if(!t) return null; const T=window.TEAMS||{}; const k=Object.keys(T).find(n=>t.startsWith(n)); return k?T[k]:null; }
 function light(hex){ const n=parseInt(hex.slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>170; }
 async function loadSet(set){
  if(data[set]) return data[set];
  const raw=await (await fetch(SETS[set].file)).json();
- const secs=raw.s.map(s=>({h:s.h,cat:cat(set,s.h),cards:s.c.map(([n,pi,rc])=>{const parts=raw.P[pi].split(' - ');const p=parts[0],t=parts[1]||'';const pal=SETS[set].pal; const ti=teamInfo(t)||teamInfo(t.split('/')[0])||(pal?['',pal[0],pal[1]]:['', '#3a3a46','#22222b']);return {k:s.h+'|'+n,n,p,t,ab:ti[0]||(t?t.slice(0,3).toUpperCase():''),a:ti[1],b:ti[2],rc,yg:s.h==='Base Young Guns'}})}));
+ const T=SETS[set].tcg; const secs=raw.s.map(s=>({h:s.h,cat:cat(set,s.h,s.k),cards:s.c.map(([n,pi,rc])=>{ if(T){ const [p,code]=raw.P[pi].split(' | '); const r=RAR[code]||[code||'','#3a3a46','#22222b']; return {k:s.h+'|'+n,n,p,t:r[0],ab:code||'',a:r[1],b:r[2],rc:0}; } const parts=raw.P[pi].split(' - ');const p=parts[0],t=parts[1]||'';const pal=SETS[set].pal; const ti=teamInfo(t)||teamInfo(t.split('/')[0])||(pal?['',pal[0],pal[1]]:['', '#3a3a46','#22222b']);return {k:s.h+'|'+n,n,p,t,ab:ti[0]||(t?t.slice(0,3).toUpperCase():''),a:ti[1],b:ti[2],rc,yg:s.h==='Base Young Guns'}})}));
  return data[set]={secs};
 }
 const st=set=>state[set]||(state[set]={cards:{},parallels:[]});
@@ -497,8 +516,12 @@ function renderHome(){
 }
 let pkSel=null;
 function openPick(){ pkSel=new Set(mine()||defaultMine());
- $('pkList').innerHTML=SPORTS.map(sp=>`<div class="pk-sp">${sp}</div><div class="pk-grid">${Object.entries(SETS).filter(([,s])=>s.sp===sp).map(([id,s])=>`<button class="pk" data-pk="${id}" aria-pressed="${pkSel.has(id)}"><img src="${s.img}" alt=""><b>${esc(s.title)}</b><small>${esc(s.lg)}</small></button>`).join('')}</div>`).join('');
+ const card=([id,s])=>`<button class="pk" data-pk="${id}" aria-pressed="${pkSel.has(id)}" data-q="${esc(fold(s.title+' '+s.sp+' '+s.lg))}"><img src="${s.img}" alt=""><b>${esc(s.title)}</b><small>${esc(s.lg)}</small></button>`;
+ $('pkCats').innerHTML=CATS.map(c=>`<button data-jump="${c.id}">${esc(c.name)}</button>`).join(''); $('pkQ').value='';
+ $('pkList').innerHTML=CATS.map(c=>`<section class="pk-cat" id="pkc-${c.id}"><h4>${esc(c.name)}</h4>${c.subs.map(sp=>{ const L=Object.entries(SETS).filter(([,s])=>s.sp===sp); return L.length?`<div class="pk-sub"><div class="pk-sp">${esc(sp)}</div><div class="pk-grid">${L.map(card).join('')}</div></div>`:''; }).join('')}</section>`).join('')+'<p class="pk-none" hidden>No set by that name yet. Ask for it on the channel and it can be added.</p>';
  $('pick').hidden=false; }
+$('pkCats').onclick=e=>{ const b=e.target.closest('[data-jump]'); if(b) $('pkc-'+b.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'}); };
+$('pkQ').oninput=()=>{ const v=fold($('pkQ').value.trim()); let any=0; document.querySelectorAll('#pkList .pk').forEach(p=>{ const ok=!v||p.dataset.q.includes(v); p.hidden=!ok; if(ok) any=1; }); document.querySelectorAll('#pkList .pk-sub').forEach(d=>d.hidden=![...d.querySelectorAll('.pk')].some(p=>!p.hidden)); document.querySelectorAll('#pkList .pk-cat').forEach(d=>d.hidden=![...d.querySelectorAll('.pk')].some(p=>!p.hidden)); document.querySelector('#pkList .pk-none').hidden=!!any; };
 $('pkList').onclick=e=>{ const b=e.target.closest('[data-pk]'); if(!b) return; const id=b.dataset.pk; if(pkSel.has(id)) pkSel.delete(id); else pkSel.add(id); b.setAttribute('aria-pressed',pkSel.has(id)); };
 $('pkDone').onclick=()=>{ const prev=(mine()||defaultMine()).filter(id=>pkSel.has(id)); state._p={mine:[...prev,...Object.keys(SETS).filter(id=>pkSel.has(id)&&!prev.includes(id))],t:Date.now()}; save(); $('pick').hidden=true; renderHome(); };
 $('pick').onclick=e=>{ if(e.target.id==='pick') $('pkDone').click(); };
@@ -526,9 +549,9 @@ function pocket(x){ const cnt=st(cur).cards[x.k]||0; const on=cnt>0; const img=P
   <span class="n">${esc(x.n)}</span>${x.yg?'<span class="tag">YG</span>':x.rc?'<span class="tag">RC</span>':''}
   <span><span class="p">${esc(x.p)}</span><span class="t" style="display:block">${esc(x.ab)}</span></span>${on?'<span class="chk">✓</span>':''}${cnt>1?`<span class="xt">+${cnt-1}</span>`:''}${dupe&&on?'<span class="minus" data-minus aria-label="Remove a copy">−</span>':''}${photoMode&&!dupe&&!img?'<span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>':''}</button>`; }
 function header(){
- const S=SETS[cur]; $('sImg').src=S.img; $('sTitle').textContent=S.title; const ex=extras(cur); $('sSub').textContent=S.lg+(ex?` · ${ex} to trade`:'');
+ const S=SETS[cur]; $('q').placeholder=S.tcg?'Search card name, rarity or #':'Search player, team or #'; $('sImg').src=S.img; $('sTitle').textContent=S.title; const ex=extras(cur); $('sSub').textContent=S.lg+(ex?` · ${ex} to trade`:'');
  const [h,t]=counts(cur,'base'); $('sPct').textContent=Math.round(h/t*100)+'%'; $('sCnt').textContent=`${h}/${t} base`;
- $('tabs').innerHTML=TABS.map(([id,l])=>{ let c=''; if(id==='par') c=st(cur).parallels.length; else { const [a,b]=counts(cur,id); c=b?`${a}/${b}`:''; } return `<button role="tab" data-t="${id}" aria-selected="${id===tab}">${l}<em>${c}</em></button>`; }).join('');
+ $('tabs').innerHTML=tabsFor(cur).map(([id,l])=>{ let c=''; if(id==='par') c=st(cur).parallels.length; else { const [a,b]=counts(cur,id); c=b?`${a}/${b}`:''; } return `<button role="tab" data-t="${id}" aria-selected="${id===tab}">${l}<em>${c}</em></button>`; }).join('');
 }
 const open=new Set();
 function renderSet(keep){
@@ -567,8 +590,8 @@ $('body').addEventListener('click',e=>{
 });
 function renderPar(){
  const P=st(cur).parallels;
- $('body').innerHTML=`<form class="addp" id="addp"><input id="pNum" placeholder="Card # (e.g. 52)" aria-label="Card number"><input id="pPl" placeholder="Player" required aria-label="Player"><input id="pPa" placeholder="Parallel (e.g. Storm)" required aria-label="Parallel"><button>Add parallel</button></form>
- ${P.length?P.map(p=>`<div class="prow"><span class="sw"></span><div><b>${esc(p.player)}</b>${p.num?' · #'+esc(p.num):''}<small>${esc(p.parallel)}</small></div><button data-del="${esc(p.id)}" aria-label="Remove">✕</button></div>`).join(''):'<p class="empty">Pulled a refractor, a coloured border or a numbered parallel? Log it here.</p>'}`;
+ $('body').innerHTML=`<form class="addp" id="addp"><input id="pNum" placeholder="Card # (e.g. 52)" aria-label="Card number"><input id="pPl" placeholder="${SETS[cur].tcg?'Card name':'Player'}" required aria-label="Player"><input id="pPa" placeholder="${SETS[cur].tcg?'Version (e.g. Reverse holo, Foil)':'Parallel (e.g. Storm)'}" required aria-label="Parallel"><button>Add parallel</button></form>
+ ${P.length?P.map(p=>`<div class="prow"><span class="sw"></span><div><b>${esc(p.player)}</b>${p.num?' · #'+esc(p.num):''}<small>${esc(p.parallel)}</small></div><button data-del="${esc(p.id)}" aria-label="Remove">✕</button></div>`).join(''):`<p class="empty">${SETS[cur].tcg?'Pulled a reverse holo, a foil or a promo? Log it here.':'Pulled a refractor, a coloured border or a numbered parallel? Log it here.'}</p>`}`;
  $('addp').onsubmit=e=>{ e.preventDefault(); st(cur).parallels.unshift({id:'p'+Date.now(),num:$('pNum').value.trim(),player:$('pPl').value.trim(),parallel:$('pPa').value.trim()}); save(); renderSet(); toast('Parallel added'); };
 }
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]'); if(b){tab=b.dataset.t; renderSet(); scrollTo(0,0);}};
@@ -580,7 +603,7 @@ function setPhoto(v){ photoMode=v; $('photoBtn').setAttribute('aria-pressed',v);
 $('photoBtn').onclick=()=>{ setPhoto(!photoMode); renderSet(true); };
 $('dupeBtn').onclick=()=>{ setDupe(!dupe); renderSet(true); };
 const copyLabel=()=>{};
-const tabName=()=>(TABS.find(t=>t[0]===tab)||['','Base set'])[1];
+const tabName=()=>(tabsFor(cur).find(t=>t[0]===tab)||['','Base set'])[1];
 function needText(){ const o=st(cur).cards; const t=tab==='par'?'base':tab; const secs=data[cur].secs.filter(s=>s.cat===t);
  if(t==='base'){ const m=secs.flatMap(s=>s.cards).filter(x=>!o[x.k]).map(x=>x.n); return m.length?'Base #'+m.join(', '):''; }
  return secs.map(s=>{const m=s.cards.filter(x=>!o[x.k]); return m.length?nice(s.h)+': '+m.map(x=>x.n).join(', '):''}).filter(Boolean).join('\n'); }
