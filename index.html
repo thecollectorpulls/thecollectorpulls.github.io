@@ -307,6 +307,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const data={}; let state={}; let cur=null,tab='base',filt='all',q='',user=null,unsub=null,dupe=false;
 const native=!!window.Capacitor;
+const WEB_CLIENT_ID='970989035956-5nqtilvrf53lefocnb86eehjag4se060.apps.googleusercontent.com';
+const nativeG=native&&window.__SIGNED&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SocialLogin;
 
 function cat(set,h){ if(SETS[set].base.includes(h)) return 'base'; if(HIT.test(h)) return 'hits'; if(/^Base |variation/i.test(h)) return 'var'; return 'ins'; }
 const nice=h=>h.replace(/^Base /,'').replace(/ Set Checklist$/i,'');
@@ -361,7 +363,9 @@ $('closeSheet').onclick=()=>$('sheet').hidden=true;
 $('sheet').onclick=e=>{ if(e.target.id==='sheet') $('sheet').hidden=true; };
 const authErr=e=>{ const c=(e&&e.code)||''; $('err').textContent= c.includes('invalid-credential')||c.includes('wrong-password')?'Email or password is wrong.':c.includes('email-already')?'That email already has an account — tap Sign in.':c.includes('weak-password')?'Password needs 6+ characters.':c.includes('invalid-email')?'That email doesn\'t look right.':c.includes('popup')?'The Google window was closed. Try again.':'Something went wrong. Try again.'; };
 const done=()=>{ $('sheet').hidden=true; toast('Signed in — your collection is saved'); };
-$('gBtn').onclick=async()=>{ const f=await window.__fb(); if(!f) return; const p=new f.A.GoogleAuthProvider();
+$('gBtn').onclick=async()=>{ const f=await window.__fb(); if(!f) return;
+ if(nativeG){ try{ await nativeG.initialize({google:{webClientId:WEB_CLIENT_ID}}); const r=await nativeG.login({provider:'google',options:{scopes:['email','profile']}}); const tok=r&&r.result&&r.result.idToken; if(!tok) throw {code:'popup'}; await f.A.signInWithCredential(f.auth,f.A.GoogleAuthProvider.credential(tok)); done(); }catch(e){ console.warn(e); authErr(e&&e.code?e:{code:'popup'}); } return; }
+ const p=new f.A.GoogleAuthProvider();
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  try{ if(standalone||native) await f.A.signInWithRedirect(f.auth,p); else { await f.A.signInWithPopup(f.auth,p); done(); } }catch(e){ authErr(e); } };
 $('inBtn').onclick=async()=>{ const f=await window.__fb(); if(!f) return; try{ await f.A.signInWithEmailAndPassword(f.auth,$('em').value.trim(),$('pw').value); done(); }catch(e){ authErr(e); } };
@@ -464,7 +468,7 @@ function refresh(){ if(cur) renderSet(true); else renderHome(); }
 
 /* ---------- install ---------- */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(native){ $('apkLink').hidden=true; $('gBtn').hidden=true; document.querySelector('.or').textContent='Sign in with email'; }
+if(native){ $('apkLink').hidden=true; if(!nativeG){ $('gBtn').hidden=true; document.querySelector('.or').textContent='Sign in with email'; } }
 else if(!standalone){
  if(/iphone|ipad|ipod/i.test(navigator.userAgent)){ $('inst').innerHTML='<span><b>Install on iPhone:</b> tap Share, then <b>Add to Home Screen</b>.</span>'; $('inst').hidden=false; }
  addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); $('inst').innerHTML='<span>Put the checklist on your home screen.</span><button id="instBtn">Install</button>'; $('inst').hidden=false; $('instBtn').onclick=async()=>{ e.prompt(); await e.userChoice; $('inst').hidden=true; }; });
