@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Collector Checklist</title>
-<meta name="description" content="Free card checklist app: track every card you own and need in 2026-27 Upper Deck Series 1 Hockey and 2026-27 Topps Flagship Basketball.">
+<meta name="description" content="Free card checklist app from The Collector Pulls: track every card you own and need in 2026-27 Upper Deck Series 1 Hockey and 2026-27 Topps Flagship Basketball.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#08080b">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,244 +14,368 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Checklist">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0f1012);--card:light-dark(#fff,#1a1b1f);--ink:light-dark(#141416,#f2f2f0);--mute:light-dark(#6b6b70,#9a9aa2);--line:light-dark(#dcdcd8,#2c2d33);--have:light-dark(#0c7a43,#3ddc84);--haveBg:light-dark(#e3f5ea,#123222);--acc:#e4202a;--cond:'Barlow Condensed',Impact,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--cond);font-weight:800;line-height:1.05;margin:0;letter-spacing:.01em}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+:root{--bg:#08080b;--panel:#121218;--panel2:#1a1a22;--line:#26262f;--ink:#f4f3ef;--mute:#8d8c96;--gold:#e8c66a;
+--foil:linear-gradient(115deg,#ffd86b 0%,#ff7ad9 22%,#7ad7ff 44%,#9dff8a 62%,#ffd86b 80%,#ff7ad9 100%);
+--head:'Anton',Impact,'Arial Narrow',sans-serif;--safe-t:env(safe-area-inset-top);--safe-b:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;letter-spacing:.02em;margin:0;line-height:1}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 [hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.foiltext{background:var(--foil);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite}
+@keyframes sheen{to{background-position:300% 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
+<!-- ============ HOME ============ -->
 <style>
-#home{min-height:100vh;padding-top:max(28px,env(safe-area-inset-top))!important;background:#111214;color:#f2f2f0;padding:28px 0 40px}
-#home h1{font-size:clamp(36px,6vw,52px);text-transform:none}
-#home .sub{color:#a7a7ad;margin:6px 0 26px}
-.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center;text-align:left;border:0;border-radius:18px;padding:18px;background:radial-gradient(120% 90% at 20% 30%,var(--glow),#18191c 70%);color:#f2f2f0;transition:transform .15s}
-.pack:hover{transform:translateY(-3px)}
-.pack img{width:100%;max-height:360px;object-fit:contain;filter:drop-shadow(0 14px 24px rgba(0,0,0,.55))}
-.pack h2{font-size:clamp(26px,3.4vw,36px)}
-.pack .brand{color:#c9c9ce;font-size:14px;margin:4px 0 14px}
-.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--fill,#3ddc84);border-radius:5px}
-.stat{font-size:13px;line-height:1.25;margin:12px 0 4px;display:flex;justify-content:space-between;gap:8px}
-.stat b{font-family:var(--cond);font-size:20px;white-space:nowrap}
-.inst{margin-top:20px;background:#1d1f24;border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.inst button{border:0;border-radius:999px;background:#f2f2f0;color:#111;font-family:var(--cond);font-size:20px;padding:8px 20px;min-height:44px}
-.foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:#a7a7ad;font-size:13px}
-.foot p{flex-basis:100%;margin:6px 0 0}.foot a{color:#f2f2f0}
-.fbtn{border:1px solid #3a3b42;background:none;color:#f2f2f0;border-radius:999px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;font-size:14px;cursor:pointer}
-.open{white-space:nowrap;display:inline-block;margin-top:16px;font-family:var(--cond);font-size:20px;background:#f2f2f0;color:#111;border-radius:999px;padding:6px 18px}
+#home{min-height:100dvh;padding:calc(18px + var(--safe-t)) 18px calc(30px + var(--safe-b));max-width:1100px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--foil);background-size:300% 100%;animation:sheen 8s linear infinite;color:#0b0b0f;font-family:var(--head);font-size:15px}
+.brand small{display:block;color:var(--mute);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.brand b{font-family:var(--head);font-weight:400;font-size:20px;letter-spacing:.03em}
+.acct{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;background:var(--panel);display:flex;align-items:center;gap:8px;min-height:40px}
+.acct i{width:8px;height:8px;border-radius:50%;background:#5f5f6a}.acct.on i{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+.hero h1{font-size:clamp(42px,11vw,76px);text-transform:uppercase}
+.hero p{color:var(--mute);margin:10px 0 26px;max-width:34ch}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.set{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 20px;text-align:left;background:var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center;isolation:isolate;transition:transform .2s}
+.set:active{transform:scale(.985)}
+.set::before{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(closest-side,var(--c1),transparent 70%) 10% 40%/70% 80% no-repeat,radial-gradient(closest-side,var(--c2),transparent 70%) 100% 100%/60% 70% no-repeat;opacity:.55;filter:blur(10px)}
+.set img{width:100%;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6));transform:rotate(-4deg)}
+.set .lg{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d8d7df}
+.set h2{font-size:clamp(26px,6.4vw,34px);margin:6px 0 14px;text-transform:uppercase}
+.ring{--p:0;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.1) 0);position:relative}
+.ring::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#0d0d12}
+.ring span{position:relative;z-index:1;text-align:center;font-family:var(--head);font-size:20px;line-height:1}
+.ring span small{display:block;font-family:Inter;font-size:9px;letter-spacing:.12em;color:var(--mute);margin-top:3px}
+.meta{display:flex;gap:14px;align-items:center}
+.meta .nums{font-size:12.5px;color:#cfcdd6;line-height:1.6}.meta .nums b{font-family:var(--head);font-weight:400;font-size:17px;color:var(--ink);letter-spacing:.03em}
+.go{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-size:17px;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#0b0b0f;padding:10px 18px;border-radius:999px}
+.homefoot{margin-top:30px;color:var(--mute);font-size:12.5px;text-align:center}
+.homefoot a{color:var(--ink)}
+.inst{margin-top:18px;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13.5px}
+.inst button{background:var(--ink);color:#0b0b0f;border-radius:999px;padding:9px 18px;font-weight:800}
 </style>
 <section id="home">
- <div class="wrap">
-  <h1>The Collector Checklist</h1>
-  <p class="sub">Pick a pack to open its checklist. Tap any card to mark it as yours.</p>
-  <div class="packs" id="packs"></div>
-  <div class="inst" id="inst" hidden></div>
-  <div class="foot">
-   <button class="fbtn" id="exp">Back up my checklist</button>
-   <label class="fbtn">Restore a backup<input type="file" id="imp" accept="application/json" hidden></label>
-   <p>Your checklist is saved on this phone. Get the Android app: <a href="https://github.com/thecollectorpulls/thecollectorpulls.github.io/releases/latest/download/collector-checklist.apk">download</a>. Made by <a href="https://www.instagram.com/thecollectorpulls/">@thecollectorpulls</a> · Checklists from Diamond Cards Online.</p>
-  </div>
+ <div class="topbar">
+  <div class="brand"><div class="mark">TC</div><div><small>The Collector Pulls</small><b>CHECKLIST</b></div></div>
+  <button class="acct" id="acctBtn"><i></i><span id="acctTxt">Sign in to save</span></button>
  </div>
+ <div class="hero"><h1>Build the <span class="foiltext">whole set.</span></h1><p>Pick your box. Tap a pocket to slide a card in. Every card, numbered, base first.</p></div>
+ <div class="sets" id="sets"></div>
+ <div class="inst" id="inst" hidden></div>
+ <p class="homefoot">Made by <a href="https://www.instagram.com/thecollectorpulls/">@thecollectorpulls</a> · Checklists via Diamond Cards Online · <a id="apkLink" href="https://github.com/thecollectorpulls/thecollectorpulls.github.io/releases/latest/download/collector-checklist.apk">Android app</a></p>
 </section>
 
+<!-- ============ SET / BINDER ============ -->
 <style>
-#set{min-height:100vh}
-.top{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
-.back{white-space:nowrap;flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 16px}
-.top img{height:56px;width:auto}
-@media(max-width:520px){.top img,.top .meta{display:none}.pack{grid-template-columns:38% 1fr;padding:14px;gap:12px}.open{font-size:17px;padding:6px 14px}}
-.top h2{font-size:clamp(22px,3vw,30px)}
-.top .meta{font-size:13px;color:var(--mute)}
-.save{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
-.tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;font-size:14px}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 6px}
-.tools input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;background:var(--card);min-height:44px;padding:0 14px;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.ghost{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 14px;font-size:14px}
-.summary{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 4px;align-items:baseline}
-.summary b{font-family:var(--cond);font-size:34px}
-.summary span{color:var(--mute);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;padding:8px 0 20px}
-.c{position:relative;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 9px 9px;min-height:74px;display:flex;flex-direction:column;gap:1px}
-.c .n{font-family:var(--cond);font-weight:800;font-size:22px;line-height:1}
-.c .p{font-size:12.5px;font-weight:600;line-height:1.2}
-.c .t{font-size:11px;color:var(--mute);line-height:1.2}
-.c .tag{position:absolute;top:7px;right:7px;font-size:10px;font-weight:700;color:var(--acc)}
-.c[aria-pressed=true]{background:var(--haveBg);border-color:var(--have)}
-.c[aria-pressed=true]::after{content:"✓";position:absolute;bottom:6px;right:8px;color:var(--have);font-weight:800}
-details{border-top:1px solid var(--line)}
-summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 2px;cursor:pointer;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary h3{font-size:22px;flex:1}
-summary .cnt{font-size:14px;color:var(--mute);white-space:nowrap}
-summary .mini{width:80px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-summary .mini i{display:block;height:100%;background:var(--have)}
-summary::before{content:"▸";color:var(--mute);transition:transform .15s}
-details[open] summary::before{transform:rotate(90deg)}
-.empty{color:var(--mute);padding:20px 0}
-.plist{display:grid;gap:8px;padding:8px 0 20px}
-.prow{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px}
-.prow div{flex:1}
-.prow small{display:block;color:var(--mute)}
-.prow button{border:0;background:none;color:var(--mute);min-width:44px;min-height:44px}
-.addp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin:12px 0}
-.addp input{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
-.addp button{min-height:44px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:9}
+#set{min-height:100dvh;padding-bottom:calc(40px + var(--safe-b))}
+.shead{position:sticky;top:0;z-index:20;background:rgba(8,8,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:var(--safe-t)}
+.shead .row{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.back{width:40px;height:40px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:18px;flex:none}
+.shead img{height:46px;flex:none}
+.shead h2{font-size:20px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shead .sub{font-size:11.5px;color:var(--mute)}
+.shead .pct{margin-left:auto;text-align:right;flex:none}
+.shead .pct b{font-family:var(--head);font-weight:400;font-size:22px;display:block;line-height:1}
+.shead .pct small{font-size:10.5px;color:var(--mute)}
+.tabs{max-width:1100px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:8px 14px;border-radius:999px;background:var(--panel2);color:#c9c8d0;font-size:13px;font-weight:600;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:#0b0b0f}
+.tabs button em{font-style:normal;opacity:.6;margin-left:6px;font-weight:400}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.tools{display:flex;gap:8px;padding:14px 0 4px;flex-wrap:wrap}
+.tools input{flex:1 1 220px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-size:16px}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{padding:0 14px;height:36px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--panel2);color:var(--ink)}
+.icon{height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:600}
+/* binder pages */
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;padding:12px 0 10px}
+.page{background:linear-gradient(#17171e,#111117);border:1px solid var(--line);border-radius:18px;padding:12px 12px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.page header{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 9px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.page header b{color:var(--ink);font-weight:800}
+.page header .full{color:var(--gold)}
+.pockets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sec{margin:22px 0 6px}
+.sec summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;padding:10px 2px}
+.sec summary::-webkit-details-marker{display:none}
+.sec summary h3{font-size:24px;text-transform:uppercase;flex:1}
+.sec summary .c{font-family:var(--head);font-size:17px;color:#cfcdd6}
+.sec summary .bar{width:70px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.sec summary .bar i{display:block;height:100%;background:var(--foil);background-size:200% 100%}
+.sec summary::after{content:"+";font-size:22px;color:var(--mute);width:20px;text-align:center}
+.sec[open] summary::after{content:"–"}
+.sec .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:8px;padding:6px 0 8px}
+/* the card pocket */
+.k{position:relative;aspect-ratio:5/7;border-radius:9px;border:1.5px dashed #34343f;background:rgba(255,255,255,.015);display:flex;flex-direction:column;justify-content:space-between;padding:7px;text-align:left;overflow:hidden;transition:transform .18s}
+.k:active{transform:scale(.95)}
+.k .n{font-family:var(--head);font-size:clamp(20px,5.5vw,28px);line-height:1;color:#4a4a57}
+.k .p{font-size:10.5px;font-weight:600;line-height:1.15;color:#6e6d79}
+.k .t{font-size:9px;letter-spacing:.1em;color:#55545f;margin-top:2px}
+.k .tag{position:absolute;top:7px;right:7px;font-size:8.5px;font-weight:800;letter-spacing:.06em;padding:2px 5px;border-radius:4px;border:1px solid #3a3a46;color:#6e6d79}
+.k.on{border:0;background:linear-gradient(160deg,var(--a) 0%,var(--a) 48%,var(--b) 140%);box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.85),inset 0 0 0 4px var(--a)}
+.k.on::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 45%,transparent 60%);background-size:250% 100%;background-position:120% 0;mix-blend-mode:overlay;pointer-events:none}
+.k.on.pop::before{animation:shine .9s ease-out}
+@keyframes shine{from{background-position:120% 0}to{background-position:-60% 0}}
+.k.on .n,.k.on .p{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.k.on .t{color:rgba(255,255,255,.75)}
+.k.on .tag{background:var(--foil);background-size:200% 100%;color:#111;border:0}
+.k.light.on .n,.k.light.on .p{color:#111;text-shadow:none}.k.light.on .t{color:rgba(0,0,0,.6)}
+.k.on .chk{position:absolute;bottom:6px;right:6px;width:16px;height:16px;border-radius:50%;background:#fff;color:#0a0a0a;font-size:10px;font-weight:800;display:grid;place-items:center}
+.empty{color:var(--mute);text-align:center;padding:40px 10px}
+/* parallels */
+.addp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin:14px 0}
+.addp input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 12px;font-size:16px}
+.addp button{height:44px;border-radius:12px;background:var(--ink);color:#0b0b0f;font-weight:800}
+.prow{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:8px}
+.prow .sw{width:34px;height:46px;border-radius:6px;background:var(--foil);background-size:200% 100%;flex:none}
+.prow div{flex:1}.prow small{display:block;color:var(--mute)}
+.prow button{width:40px;height:40px;color:var(--mute);font-size:16px}
 </style>
 <section id="set" hidden>
- <div class="top">
-  <div class="wrap">
-   <button class="back" id="back">← Packs</button>
+ <div class="shead">
+  <div class="row">
+   <button class="back" id="back" aria-label="Back to boxes">←</button>
    <img id="sImg" alt="">
-   <div><h2 id="sTitle"></h2><div class="meta" id="sMeta"></div></div>
-   <div class="save" id="saveState"></div>
+   <div style="min-width:0"><h2 id="sTitle"></h2><div class="sub" id="sSub"></div></div>
+   <div class="pct"><b id="sPct"></b><small id="sCnt"></small></div>
   </div>
-  <div class="wrap"><div class="tabs" id="tabs" role="tablist"></div></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
  </div>
  <div class="wrap">
-  <div class="summary" id="summary"></div>
   <div class="tools" id="tools">
-   <input id="q" type="search" placeholder="Search a player, team or card number" aria-label="Search cards">
-   <div class="seg" id="filter">
-    <button data-f="all" aria-pressed="true">All</button><button data-f="need" aria-pressed="false">Need</button><button data-f="have" aria-pressed="false">Have</button>
-   </div>
-   <button class="ghost" id="copyNeed">Copy need list</button>
+   <input id="q" type="search" placeholder="Search player, team or #" aria-label="Search cards">
+   <div class="seg" id="filter"><button data-f="all" aria-pressed="true">All</button><button data-f="need" aria-pressed="false">Need</button><button data-f="have" aria-pressed="false">Have</button></div>
+   <button class="icon" id="copyNeed">Copy need list</button>
   </div>
   <div id="body"></div>
  </div>
 </section>
+
+<!-- ============ ACCOUNT SHEET ============ -->
+<style>
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{width:100%;max-width:440px;background:#131319;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:22px 20px calc(24px + var(--safe-b))}
+@media(min-width:600px){.sheet{align-items:center}.sheet .box{border-radius:24px}}
+.sheet h3{font-size:28px;text-transform:uppercase}
+.sheet p{color:var(--mute);font-size:13.5px;margin:6px 0 16px}
+.sheet input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-size:16px;margin-bottom:8px}
+.btn{width:100%;height:48px;border-radius:12px;font-weight:800;margin-top:6px}
+.btn.pri{background:var(--ink);color:#0b0b0f}.btn.sec{background:var(--panel2)}
+.btn.g{background:#fff;color:#1f1f1f;display:flex;align-items:center;justify-content:center;gap:10px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin:14px 0 10px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.err{color:#ff7a7a;font-size:13px;min-height:18px;margin-top:6px}
+.link{color:var(--mute);font-size:13px;text-decoration:underline;margin-top:12px;display:block;text-align:center;width:100%}
+.toast{position:fixed;left:50%;bottom:calc(22px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:#0b0b0f;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:60}
+</style>
+<div class="sheet" id="sheet" hidden>
+ <div class="box" role="dialog" aria-labelledby="shT">
+  <div id="sOut">
+   <h3 id="shT">Save your collection</h3>
+   <p>Sign in so your checklist is saved online. Lose your phone, get a new one, sign in, and every card is still there.</p>
+   <button class="btn g" id="gBtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1C42.6 36.8 45 31.2 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.2 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.8 4.5 14l7.3 5.7c1.7-5.2 6.5-8.9 12.2-8.9z"/></svg>Continue with Google</button>
+   <div class="or">or use email</div>
+   <input id="em" type="email" autocomplete="email" placeholder="Email" aria-label="Email">
+   <input id="pw" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" aria-label="Password">
+   <button class="btn pri" id="inBtn">Sign in</button>
+   <button class="btn sec" id="upBtn">Create account</button>
+   <div class="err" id="err"></div>
+   <button class="link" id="forgot">Forgot password?</button>
+  </div>
+  <div id="sIn" hidden>
+   <h3>You're saved</h3>
+   <p>Signed in as <b id="who"></b>. Every card you tick is backed up online and syncs to any phone you sign in on.</p>
+   <button class="btn sec" id="outBtn">Sign out</button>
+  </div>
+  <button class="link" id="closeSheet">Close</button>
+ </div>
+</div>
 <div class="toast" id="toast" hidden></div>
 
+<script src="teams.js"></script>
+<script type="module">
+/* ---------- Firebase ---------- */
+const FIREBASE_CONFIG = {apiKey:"AIzaSyBUJBno-BHRtKAsdVbdvNXWH6J-Ib2-U58",authDomain:"collector-checklist.firebaseapp.com",projectId:"collector-checklist",storageBucket:"collector-checklist.firebasestorage.app",messagingSenderId:"970989035956",appId:"1:970989035956:web:64e842cc130ee9cee392e1"};
+const FB='https://www.gstatic.com/firebasejs/10.12.2/';
+let fb=null;
+async function loadFb(){ if(fb) return fb; try{
+ const [{initializeApp},A,F]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
+ const app=initializeApp(FIREBASE_CONFIG); const auth=A.getAuth(app); const db=F.getFirestore(app);
+ fb={A,F,auth,db}; return fb; }catch(e){ console.warn('firebase',e); return null; } }
+window.__fb=loadFb;
+</script>
 <script>
 {
 const SETS={
- hockey:{file:'hockey.json',img:'hockey-pack.webp',title:'2026-27 Upper Deck Series 1',brand:'Upper Deck · NHL hockey',glow:'#2b4f8f',fill:'#f28a20',base:['Base','Base Young Guns'],baseLabel:'Base set 1–250'},
- basketball:{file:'bball.json',img:'bball-pack.webp',title:'2026-27 Topps Flagship',brand:'Topps · NBA basketball',glow:'#8f1d23',fill:'#e4202a',base:['Base'],baseLabel:'Base set 1–300'}
+ hockey:{file:'hockey.json',img:'hockey-box.webp',title:'Upper Deck Series 1',lg:'2026-27 · NHL Hockey',c1:'#5fd1c3',c2:'#ff4c00',base:['Base','Base Young Guns'],baseN:250},
+ basketball:{file:'bball.json',img:'bball-box.webp',title:'Topps Flagship',lg:'2026-27 · NBA Basketball',c1:'#e4202a',c2:'#1d72ff',base:['Base'],baseN:300}
 };
-const TABS=[['base','Base'],['var','Variations'],['ins','Inserts'],['hits','Autos & relics'],['par','My parallels']];
+const TABS=[['base','Base set'],['var','Variations'],['ins','Inserts'],['hits','Autos & relics'],['par','Parallels']];
 const HIT=/auto|signature|signed|marks|script|relic|fabric|remnant|own the game|redemption|woven/i;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const data={}, state={}; let cur=null, tab='base', filt='all', q='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const data={}; let state={}; let cur=null,tab='base',filt='all',q='',user=null,unsub=null;
+const native=!!window.Capacitor;
 
 function cat(set,h){ if(SETS[set].base.includes(h)) return 'base'; if(HIT.test(h)) return 'hits'; if(/^Base /.test(h)) return 'var'; return 'ins'; }
-function niceName(h){ return h.replace(/^Base /,'').replace(/ Set$/,''); }
+const nice=h=>h.replace(/^Base /,'');
+function teamInfo(t){ const k=Object.keys(TEAMS).find(n=>t.startsWith(n)); return k?TEAMS[k]:null; }
+function light(hex){ const n=parseInt(hex.slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>170; }
 async function loadSet(set){
  if(data[set]) return data[set];
  const raw=await (await fetch(SETS[set].file)).json();
- const secs=raw.s.map(s=>({h:s.h,cat:cat(set,s.h),cards:s.c.map(([n,pi,rc])=>{const [p,t='']=raw.P[pi].split(' - ');return {k:s.h+'|'+n,n,p,t,rc,yg:s.h==='Base Young Guns'}})}));
+ const secs=raw.s.map(s=>({h:s.h,cat:cat(set,s.h),cards:s.c.map(([n,pi,rc])=>{const parts=raw.P[pi].split(' - ');const p=parts[0],t=parts[1]||'';const ti=teamInfo(t)||teamInfo(t.split('/')[0])||['', '#3a3a46','#22222b'];return {k:s.h+'|'+n,n,p,t,ab:ti[0]||t.slice(0,3).toUpperCase(),a:ti[1],b:ti[2],rc,yg:s.h==='Base Young Guns'}})}));
  return data[set]={secs};
 }
-function st(set){ return state[set]||(state[set]={cards:{},parallels:[]}); }
-function counts(set,c){ const S=data[set],o=st(set).cards; let have=0,tot=0; for(const s of S.secs) if(!c||s.cat===c) for(const x of s.cards){tot++; if(o[x.k])have++;} return [have,tot]; }
+const st=set=>state[set]||(state[set]={cards:{},parallels:[]});
+function counts(set,c){ const o=st(set).cards; let h=0,t=0; for(const s of data[set].secs) if(!c||s.cat===c) for(const x of s.cards){t++; if(o[x.k])h++;} return [h,t]; }
 
-/* ---------- saving (on this phone) ---------- */
+/* ---------- storage + cloud ---------- */
 const LS='collector-checklist-v1';
-function local(){ try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return {}} }
-function save(){ try{localStorage.setItem(LS,JSON.stringify(state)); $('saveState').textContent='Saved';}catch(e){ $('saveState').textContent='Could not save'; } }
-$('exp').addEventListener('click',()=>{ const b=new Blob([JSON.stringify({app:'collector-checklist',v:1,saved:new Date().toLocaleString(),state},null,0)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='collector-checklist-backup.json'; document.body.appendChild(a); a.click(); a.remove(); });
-$('imp').addEventListener('change',async e=>{ const f=e.target.files[0]; if(!f)return; try{ const d=JSON.parse(await f.text()); if(d.app!=='collector-checklist') throw 0; for(const k in state) delete state[k]; Object.assign(state,d.state||{}); save(); renderHome(); toast('Backup restored'); }catch(err){ toast('That file is not a checklist backup'); } e.target.value=''; });
-/* ---------- install ---------- */
-let deferred=null;
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-function showInst(html){ const el=$('inst'); el.innerHTML=html; el.hidden=false; }
-addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; if(!standalone){ showInst('<span>Put the checklist on your home screen.</span><button id="instBtn">Install app</button>'); $('instBtn').onclick=async()=>{ deferred.prompt(); await deferred.userChoice; deferred=null; $('inst').hidden=true; }; } });
-if(ios && !standalone) showInst('<span>To install on iPhone: tap the Share button, then <b>Add to Home Screen</b>.</span>');
-if(window.Capacitor){document.querySelectorAll('.fbtn').forEach(b=>b.hidden=true);$('inst').hidden=true;}
-if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+try{ state=JSON.parse(localStorage.getItem(LS)||'{}')||{}; }catch(e){ state={}; }
+let saveT;
+function save(){
+ state._t=Date.now();
+ try{ localStorage.setItem(LS,JSON.stringify(state)); }catch(e){}
+ if(user){ clearTimeout(saveT); saveT=setTimeout(pushCloud,1200); }
+}
+async function pushCloud(){ const f=await window.__fb(); if(!f||!user) return; try{ await f.F.setDoc(f.F.doc(f.db,'users',user.uid),{state:JSON.stringify(state),updated:Date.now()}); }catch(e){ toast('Could not save online — will retry'); } }
+function merge(a,b){ // union of both, so nothing is ever lost
+ const out={};
+ for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])){ if(k==='_t') continue;
+  const x=(a||{})[k]||{cards:{},parallels:[]}, y=(b||{})[k]||{cards:{},parallels:[]};
+  const ids=new Set(); const pars=[...(x.parallels||[]),...(y.parallels||[])].filter(p=>!ids.has(p.id)&&ids.add(p.id));
+  out[k]={cards:{...x.cards,...y.cards},parallels:pars}; }
+ return out;
+}
+async function initAuth(){
+ const f=await window.__fb(); if(!f) return;
+ try{ await f.A.getRedirectResult(f.auth); }catch(e){}
+ f.A.onAuthStateChanged(f.auth, async u=>{
+  user=u; renderAcct();
+  if(unsub){unsub();unsub=null;}
+  if(!u) return;
+  try{
+   const ref=f.F.doc(f.db,'users',u.uid); const snap=await f.F.getDoc(ref);
+   if(snap.exists()){ const remote=JSON.parse(snap.data().state||'{}'); state=merge(remote,state); }
+   save(); await pushCloud(); refresh();
+   unsub=f.F.onSnapshot(ref,s=>{ if(s.metadata.hasPendingWrites||!s.exists()) return; const r=JSON.parse(s.data().state||'{}'); if((r._t||0)>(state._t||0)){ state=r; try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){} refresh(); } });
+  }catch(e){ console.warn(e); }
+ });
+}
+function renderAcct(){ $('acctBtn').classList.toggle('on',!!user); $('acctTxt').textContent=user?'Saved online':'Sign in to save'; $('sOut').hidden=!!user; $('sIn').hidden=!user; if(user) $('who').textContent=user.email||'your account'; }
+$('acctBtn').onclick=()=>{$('err').textContent='';$('sheet').hidden=false;};
+$('closeSheet').onclick=()=>$('sheet').hidden=true;
+$('sheet').onclick=e=>{ if(e.target.id==='sheet') $('sheet').hidden=true; };
+const authErr=e=>{ const c=(e&&e.code)||''; $('err').textContent= c.includes('invalid-credential')||c.includes('wrong-password')?'Email or password is wrong.':c.includes('email-already')?'That email already has an account — tap Sign in.':c.includes('weak-password')?'Password needs 6+ characters.':c.includes('invalid-email')?'That email doesn\'t look right.':c.includes('popup')?'The Google window was closed. Try again.':'Something went wrong. Try again.'; };
+const done=()=>{ $('sheet').hidden=true; toast('Signed in — your collection is saved'); };
+$('gBtn').onclick=async()=>{ const f=await window.__fb(); if(!f) return; const p=new f.A.GoogleAuthProvider();
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ try{ if(standalone||native) await f.A.signInWithRedirect(f.auth,p); else { await f.A.signInWithPopup(f.auth,p); done(); } }catch(e){ authErr(e); } };
+$('inBtn').onclick=async()=>{ const f=await window.__fb(); if(!f) return; try{ await f.A.signInWithEmailAndPassword(f.auth,$('em').value.trim(),$('pw').value); done(); }catch(e){ authErr(e); } };
+$('upBtn').onclick=async()=>{ const f=await window.__fb(); if(!f) return; try{ await f.A.createUserWithEmailAndPassword(f.auth,$('em').value.trim(),$('pw').value); done(); }catch(e){ authErr(e); } };
+$('forgot').onclick=async()=>{ const f=await window.__fb(); const em=$('em').value.trim(); if(!em){ $('err').textContent='Type your email first.'; return; } try{ await f.A.sendPasswordResetEmail(f.auth,em); $('err').textContent='Reset link sent — check your email.'; }catch(e){ authErr(e); } };
+$('outBtn').onclick=async()=>{ const f=await window.__fb(); await f.A.signOut(f.auth); $('sheet').hidden=true; toast('Signed out'); };
 
 /* ---------- home ---------- */
 function renderHome(){
- $('packs').innerHTML=Object.entries(SETS).map(([id,s])=>{
-  const [bh,bt]=data[id]?counts(id,'base'):[0,0]; const [ah,at]=data[id]?counts(id):[0,0];
-  return `<button class="pack" data-set="${id}" style="--glow:${s.glow};--fill:${s.fill}">
-   <img src="${s.img}" alt="${esc(s.title)} pack">
-   <div><h2>${esc(s.title)}</h2><div class="brand">${esc(s.brand)}</div>
-   <div class="stat"><span>${s.baseLabel}</span><b>${bh} / ${bt}</b></div><div class="bar"><i style="width:${bt?bh/bt*100:0}%"></i></div>
-   <div class="stat"><span>Whole set</span><b>${ah} / ${at}</b></div><div class="bar"><i style="width:${at?ah/at*100:0}%;opacity:.7"></i></div>
-   <span class="open">Open checklist</span></div></button>`}).join('');
+ $('sets').innerHTML=Object.entries(SETS).map(([id,s])=>{
+  const [bh,bt]=data[id]?counts(id,'base'):[0,s.baseN]; const [ah,at]=data[id]?counts(id):[0,0]; const p=bt?Math.round(bh/bt*100):0;
+  return `<button class="set" data-set="${id}" style="--c1:${s.c1};--c2:${s.c2}">
+   <img src="${s.img}" alt="${esc(s.title)} box">
+   <div><div class="lg">${esc(s.lg)}</div><h2>${esc(s.title)}</h2>
+    <div class="meta"><div class="ring" style="--p:${p}"><span>${p}%<small>BASE</small></span></div>
+    <div class="nums"><b>${bh}</b> / ${bt} base<br><b>${ah}</b> / ${at} total</div></div>
+    <span class="go">Open binder →</span></div></button>`}).join('');
 }
-$('packs').addEventListener('click',e=>{const b=e.target.closest('[data-set]'); if(b) location.hash=b.dataset.set;});
+$('sets').onclick=e=>{const b=e.target.closest('[data-set]'); if(b) location.hash=b.dataset.set;};
 
-/* ---------- set view ---------- */
-function match(x){ if(filt==='have'&&!st(cur).cards[x.k])return false; if(filt==='need'&&st(cur).cards[x.k])return false; if(!q)return true; return (x.n+' '+x.p+' '+x.t).toLowerCase().includes(q); }
-function tile(x){ const h=!!st(cur).cards[x.k]; return `<button class="c" data-k="${esc(x.k)}" aria-pressed="${h}"><span class="n">${esc(x.n)}</span><span class="p">${esc(x.p)}</span><span class="t">${esc(x.t)}</span>${x.yg?'<span class="tag">YG</span>':x.rc?'<span class="tag">RC</span>':''}</button>`; }
-const openSecs=new Set();
-function renderSet(keepScroll){
- const S=SETS[cur], D=data[cur]; const y=scrollY;
- $('sImg').src=S.img; $('sTitle').textContent=S.title; $('sMeta').textContent=S.brand;
- $('tabs').innerHTML=TABS.map(([id,l])=>`<button role="tab" data-t="${id}" aria-selected="${id===tab}">${l}</button>`).join('');
- const [h,t]=counts(cur, tab==='par'?null:tab);
- $('summary').innerHTML = tab==='par' ? `<b>${st(cur).parallels.length}</b><span>parallels logged</span>` : `<b>${h} / ${t}</b><span>${t-h} still needed in ${TABS.find(x=>x[0]===tab)[1].toLowerCase()}</span>`;
- $('tools').hidden = tab==='par';
- if(tab==='par'){ renderPar(); return; }
- const secs=D.secs.filter(s=>s.cat===tab);
- if(tab==='base'){
-  const cards=secs.flatMap(s=>s.cards).filter(match);
-  $('body').innerHTML=cards.length?`<div class="grid">${cards.map(tile).join('')}</div>`:`<p class="empty">Nothing matches.</p>`;
- } else {
-  $('body').innerHTML=secs.map((s,i)=>{const o=st(cur).cards; const hv=s.cards.filter(x=>o[x.k]).length; const vis=s.cards.filter(match); if(q&&!vis.length) return '';
-   const open=q||openSecs.has(s.h);
-   return `<details data-h="${esc(s.h)}" ${open?'open':''}><summary><h3>${esc(niceName(s.h))}</h3><span class="mini"><i style="width:${hv/s.cards.length*100}%"></i></span><span class="cnt">${hv} / ${s.cards.length}</span></summary>${open?`<div class="grid">${vis.map(tile).join('')}</div>`:''}</details>`}).join('')||`<p class="empty">Nothing matches.</p>`;
- }
- if(keepScroll) scrollTo(0,y);
+/* ---------- binder ---------- */
+const match=x=>{ const h=st(cur).cards[x.k]; if(filt==='have'&&!h) return false; if(filt==='need'&&h) return false; return !q||(x.n+' '+x.p+' '+x.t).toLowerCase().includes(q); };
+function pocket(x){ const on=!!st(cur).cards[x.k];
+ return `<button class="k${on?' on':''}${light(x.a)?' light':''}" data-k="${esc(x.k)}" style="--a:${x.a};--b:${x.b}" aria-pressed="${on}" aria-label="${esc(x.n+' '+x.p)}">
+  <span class="n">${esc(x.n)}</span>${x.yg?'<span class="tag">YG</span>':x.rc?'<span class="tag">RC</span>':''}
+  <span><span class="p">${esc(x.p)}</span><span class="t" style="display:block">${esc(x.ab)}</span></span>${on?'<span class="chk">✓</span>':''}</button>`; }
+function header(){
+ const S=SETS[cur]; $('sImg').src=S.img; $('sTitle').textContent=S.title; $('sSub').textContent=S.lg;
+ const [h,t]=counts(cur,'base'); $('sPct').textContent=Math.round(h/t*100)+'%'; $('sCnt').textContent=`${h}/${t} base`;
+ $('tabs').innerHTML=TABS.map(([id,l])=>{ let c=''; if(id==='par') c=st(cur).parallels.length; else { const [a,b]=counts(cur,id); c=b?`${a}/${b}`:''; } return `<button role="tab" data-t="${id}" aria-selected="${id===tab}">${l}<em>${c}</em></button>`; }).join('');
 }
-$('body').addEventListener('toggle',e=>{const d=e.target; if(d.tagName!=='DETAILS')return; const h=d.dataset.h; if(d.open){openSecs.add(h); if(!d.querySelector('.grid')){const s=data[cur].secs.find(s=>s.h===h); d.insertAdjacentHTML('beforeend',`<div class="grid">${s.cards.filter(match).map(tile).join('')}</div>`);}} else openSecs.delete(h);},true);
+const open=new Set();
+function renderSet(keep){
+ const y=scrollY; header(); $('tools').hidden=tab==='par';
+ if(tab==='par') return renderPar();
+ const secs=data[cur].secs.filter(s=>s.cat===tab);
+ if(tab==='base'){
+  const all=secs.flatMap(s=>s.cards); const vis=all.filter(match);
+  if(!vis.length){ $('body').innerHTML='<p class="empty">Nothing matches.</p>'; return; }
+  let html='<div class="pages">';
+  if(filt==='all'&&!q){ for(let i=0;i<all.length;i+=9){ const pg=all.slice(i,i+9); const h=pg.filter(x=>st(cur).cards[x.k]).length;
+    html+=`<section class="page"><header><b>Page ${i/9+1}</b><span class="${h===pg.length?'full':''}">#${pg[0].n}–${pg[pg.length-1].n} · ${h===pg.length?'Complete':h+'/'+pg.length}</span></header><div class="pockets">${pg.map(pocket).join('')}</div></section>`; } }
+  else { for(let i=0;i<vis.length;i+=9) html+=`<section class="page"><div class="pockets">${vis.slice(i,i+9).map(pocket).join('')}</div></section>`; }
+  $('body').innerHTML=html+'</div>';
+ } else {
+  $('body').innerHTML=secs.map(s=>{ const o=st(cur).cards; const hv=s.cards.filter(x=>o[x.k]).length; const vis=s.cards.filter(match); if(q&&!vis.length) return '';
+   const isOpen=q||open.has(s.h);
+   return `<details class="sec" data-h="${esc(s.h)}" ${isOpen?'open':''}><summary><h3>${esc(nice(s.h))}</h3><span class="bar"><i style="width:${hv/s.cards.length*100}%"></i></span><span class="c">${hv}/${s.cards.length}</span></summary>${isOpen?`<div class="grid">${vis.map(pocket).join('')}</div>`:''}</details>`; }).join('')||'<p class="empty">Nothing matches.</p>';
+ }
+ if(keep) scrollTo(0,y);
+}
+$('body').addEventListener('toggle',e=>{ const d=e.target; if(!d.classList?.contains('sec')) return; const h=d.dataset.h;
+ if(d.open){ open.add(h); if(!d.querySelector('.grid')){ const s=data[cur].secs.find(s=>s.h===h); d.insertAdjacentHTML('beforeend',`<div class="grid">${s.cards.filter(match).map(pocket).join('')}</div>`); } } else open.delete(h); },true);
 $('body').addEventListener('click',e=>{
- const b=e.target.closest('.c'); if(b){ const k=b.dataset.k,o=st(cur).cards; if(o[k]) delete o[k]; else o[k]=1; b.setAttribute('aria-pressed',!!o[k]); save(); refreshCounts(b); return; }
+ const b=e.target.closest('.k');
+ if(b){ const k=b.dataset.k,o=st(cur).cards; if(o[k]) delete o[k]; else o[k]=1; save();
+  const x=data[cur].secs.flatMap(s=>s.cards).find(c=>c.k===k); const tmp=document.createElement('div'); tmp.innerHTML=pocket(x); const nb=tmp.firstElementChild; if(o[k]){ nb.classList.add('pop'); navigator.vibrate?.(12); } b.replaceWith(nb);
+  header(); const pg=nb.closest('.page'); if(pg&&pg.querySelector('header')){ const ks=[...pg.querySelectorAll('.k')]; const h=ks.filter(z=>z.classList.contains('on')).length; const sp=pg.querySelector('header span'); sp.className=h===ks.length?'full':''; sp.textContent=sp.textContent.replace(/·.*/,'· '+(h===ks.length?'Complete':h+'/'+ks.length)); }
+  const d=nb.closest('.sec'); if(d){ const s=data[cur].secs.find(s=>s.h===d.dataset.h); const hv=s.cards.filter(c=>o[c.k]).length; d.querySelector('.c').textContent=`${hv}/${s.cards.length}`; d.querySelector('.bar i').style.width=hv/s.cards.length*100+'%'; }
+  return; }
  const r=e.target.closest('[data-del]'); if(r){ const s=st(cur); s.parallels=s.parallels.filter(p=>p.id!==r.dataset.del); save(); renderSet(true); }
 });
-function refreshCounts(b){
- const [h,t]=counts(cur,tab); $('summary').innerHTML=`<b>${h} / ${t}</b><span>${t-h} still needed in ${TABS.find(x=>x[0]===tab)[1].toLowerCase()}</span>`;
- const d=b.closest('details'); if(d){ const s=data[cur].secs.find(s=>s.h===d.dataset.h); const hv=s.cards.filter(x=>st(cur).cards[x.k]).length; d.querySelector('.cnt').textContent=`${hv} / ${s.cards.length}`; d.querySelector('.mini i').style.width=hv/s.cards.length*100+'%'; }
-}
 function renderPar(){
  const P=st(cur).parallels;
- $('body').innerHTML=`<p class="empty" style="padding:4px 0">Colour parallels and short prints you pull (Storm, Season Tip Off, Golden Mirror, Green Dazzlers, Speckle…). Add one below.</p>
- <form class="addp" id="addp"><input id="pNum" placeholder="Card # (e.g. 52 or DZ-9)" aria-label="Card number"><input id="pPlayer" placeholder="Player" aria-label="Player" required><input id="pPar" placeholder="Parallel (e.g. Storm)" aria-label="Parallel name" required><button>Add parallel</button></form>
- <div class="plist">${P.length?P.map(p=>`<div class="prow"><div><b>${esc(p.player)}</b>${p.num?' · #'+esc(p.num):''}<small>${esc(p.parallel)}${p.sec&&p.sec!=='Base'?' · '+esc(niceName(p.sec)):''}</small></div><button data-del="${esc(p.id)}" aria-label="Remove ${esc(p.player)}">✕</button></div>`).join(''):'<p class="empty">No parallels logged yet.</p>'}</div>`;
- $('addp').addEventListener('submit',e=>{e.preventDefault(); st(cur).parallels.unshift({id:'p'+Date.now(),num:$('pNum').value.trim(),player:$('pPlayer').value.trim(),parallel:$('pPar').value.trim(),sec:''}); save(); renderSet(); toast('Parallel added');});
+ $('body').innerHTML=`<form class="addp" id="addp"><input id="pNum" placeholder="Card # (e.g. 52)" aria-label="Card number"><input id="pPl" placeholder="Player" required aria-label="Player"><input id="pPa" placeholder="Parallel (e.g. Storm)" required aria-label="Parallel"><button>Add parallel</button></form>
+ ${P.length?P.map(p=>`<div class="prow"><span class="sw"></span><div><b>${esc(p.player)}</b>${p.num?' · #'+esc(p.num):''}<small>${esc(p.parallel)}</small></div><button data-del="${esc(p.id)}" aria-label="Remove">✕</button></div>`).join(''):'<p class="empty">Pulled a Storm, Tip Off, Golden Mirror or Green Dazzlers? Log it here.</p>'}`;
+ $('addp').onsubmit=e=>{ e.preventDefault(); st(cur).parallels.unshift({id:'p'+Date.now(),num:$('pNum').value.trim(),player:$('pPl').value.trim(),parallel:$('pPa').value.trim()}); save(); renderSet(); toast('Parallel added'); };
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]'); if(b){tab=b.dataset.t; renderSet();}});
-$('filter').addEventListener('click',e=>{const b=e.target.closest('[data-f]'); if(!b)return; filt=b.dataset.f; for(const x of $('filter').children) x.setAttribute('aria-pressed',x===b); renderSet();});
-let qt; $('q').addEventListener('input',e=>{clearTimeout(qt); qt=setTimeout(()=>{q=e.target.value.trim().toLowerCase(); renderSet();},150);});
-$('back').addEventListener('click',()=>{location.hash='';});
-$('copyNeed').addEventListener('click',async()=>{
- const o=st(cur).cards; const secs=data[cur].secs.filter(s=>s.cat===tab);
- const lines=tab==='base' ? ['Need ('+SETS[cur].title+' base): '+secs.flatMap(s=>s.cards).filter(x=>!o[x.k]).map(x=>x.n).join(', ')]
-  : secs.map(s=>{const m=s.cards.filter(x=>!o[x.k]); return m.length?niceName(s.h)+': '+m.map(x=>x.n).join(', '):''}).filter(Boolean);
- try{ await navigator.clipboard.writeText(lines.join('\n')); toast('Need list copied'); }catch(e){ toast('Copy was blocked here'); }
-});
-function toast(m){ const t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(t._t); t._t=setTimeout(()=>t.hidden=true,1800); }
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]'); if(b){tab=b.dataset.t; renderSet(); scrollTo(0,0);}};
+$('filter').onclick=e=>{const b=e.target.closest('[data-f]'); if(!b)return; filt=b.dataset.f; for(const x of $('filter').children) x.setAttribute('aria-pressed',x===b); renderSet();};
+let qt; $('q').oninput=e=>{clearTimeout(qt); qt=setTimeout(()=>{q=e.target.value.trim().toLowerCase(); renderSet();},150);};
+$('back').onclick=()=>{ location.hash=''; };
+$('copyNeed').onclick=async()=>{ const o=st(cur).cards; const secs=data[cur].secs.filter(s=>s.cat===tab);
+ const txt=tab==='base'?`Need — ${SETS[cur].title} base: `+secs.flatMap(s=>s.cards).filter(x=>!o[x.k]).map(x=>x.n).join(', ')
+  :secs.map(s=>{const m=s.cards.filter(x=>!o[x.k]); return m.length?nice(s.h)+': '+m.map(x=>x.n).join(', '):''}).filter(Boolean).join('\n');
+ try{ await navigator.clipboard.writeText(txt); toast('Need list copied'); }catch(e){ toast('Copy not allowed here'); } };
+function toast(m){ const t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(t._t); t._t=setTimeout(()=>t.hidden=true,2000); }
+function refresh(){ if(cur) renderSet(true); else renderHome(); }
+
+/* ---------- install ---------- */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(native){ $('apkLink').hidden=true; $('gBtn').hidden=true; document.querySelector('.or').textContent='Sign in with email'; }
+else if(!standalone){
+ if(/iphone|ipad|ipod/i.test(navigator.userAgent)){ $('inst').innerHTML='<span><b>Install on iPhone:</b> tap Share, then <b>Add to Home Screen</b>.</span>'; $('inst').hidden=false; }
+ addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); $('inst').innerHTML='<span>Put the checklist on your home screen.</span><button id="instBtn">Install</button>'; $('inst').hidden=false; $('instBtn').onclick=async()=>{ e.prompt(); await e.userChoice; $('inst').hidden=true; }; });
+}
+if('serviceWorker' in navigator && !native) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 async function route(){
  const h=location.hash.slice(1);
- if(SETS[h]){ cur=h; await loadSet(h); $('home').hidden=true; $('set').hidden=false; $('saveState').textContent='Saved on this phone'; tab='base'; q=''; $('q').value=''; renderSet(); scrollTo(0,0); }
+ if(SETS[h]){ cur=h; await loadSet(h); $('home').hidden=true; $('set').hidden=false; tab='base'; q=''; $('q').value=''; filt='all'; for(const x of $('filter').children) x.setAttribute('aria-pressed',x.dataset.f==='all'); renderSet(); scrollTo(0,0); }
  else { cur=null; $('set').hidden=true; $('home').hidden=false; renderHome(); }
 }
 addEventListener('hashchange',route);
-Object.assign(state,local());
-renderHome();
-Promise.all(Object.keys(SETS).map(loadSet)).then(()=>{renderHome(); route();});
+renderHome(); renderAcct();
+Promise.all(Object.keys(SETS).map(loadSet)).then(()=>{ renderHome(); route(); });
+const startAuth=()=>window.__fb?initAuth():setTimeout(startAuth,50); startAuth();
 }
 </script>
 </body>
