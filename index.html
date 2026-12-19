@@ -173,6 +173,13 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .k .cam svg{width:14px;height:14px}
 .pbar{margin:8px 0 0;padding:10px 12px 10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:13px;display:flex;align-items:center;gap:10px;justify-content:space-between}
 .pbar button{flex:none;background:var(--ink);color:#0b0b0f;border-radius:999px;padding:8px 14px;font-weight:800;font-size:12.5px}
+.vbar{border-color:rgba(61,220,132,.45);background:rgba(61,220,132,.07);color:#d3f7e2}
+.vrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(61,220,132,.25)}
+.vrow b{color:#fff}.vact{display:flex;gap:8px;align-items:center}
+.vbar .seg{height:auto;padding:2px}.vbar .seg button{height:30px;padding:0 10px;font-size:12px}
+#vRef{background:var(--ink);color:#0b0b0f;border-radius:999px;padding:7px 12px;font-weight:800;font-size:12px}
+.k .val{position:absolute;top:6px;right:6px;background:rgba(10,10,14,.82);color:#7dffb0;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:999px;box-shadow:0 0 0 1px rgba(125,255,176,.45);z-index:2;letter-spacing:.01em}
+.k.on .val{background:rgba(10,10,14,.9)}
 .cambar{border-color:rgba(122,215,255,.45);background:rgba(122,215,255,.07);color:#cfeeff}
 /* camera */
 .cam-ui{position:fixed;inset:0;z-index:80;background:#000;color:#fff;display:flex;flex-direction:column}
@@ -250,9 +257,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
    <div class="seg" id="filter"><button data-f="all" aria-pressed="true">All</button><button data-f="need" aria-pressed="false">Need</button><button data-f="have" aria-pressed="false">Have</button><button data-f="dupe" aria-pressed="false">Extras</button></div>
    <button class="icon" id="dupeBtn" aria-pressed="false">Mark extras</button>
    <button class="icon" id="photoBtn" aria-pressed="false">Add photos</button>
+   <button class="icon" id="valBtn" aria-pressed="false">Values</button>
    <button class="icon" id="copyNeed">Copy list</button>
   </div>
   <div class="dbar cambar" id="cbar" hidden><b>Adding photos.</b> Tap a card to snap it. Tap a card that has a photo to see it bigger, retake or remove it.</div>
+  <div class="dbar vbar" id="vbar" hidden><div><b>Values.</b> Tap a card to see what it actually sold for on eBay.</div><div class="vrow" id="vrow" hidden><span id="vTxt"></span><span class="vact"><span class="seg vcur" id="vCur"><button data-c="USD">USD</button><button data-c="CAD">CAD</button></span><button id="vRef">Refresh</button></span></div></div>
   <div class="pbar" id="pbar" hidden><span id="pbarTxt"></span><button id="pbarBtn"></button></div>
   <div class="dbar" id="dbar" hidden><b>Marking extras.</b> Tap a card to add a copy you own. Tap <b>−</b> to take one away. Cards with a gold <b>+1</b> are ones you can trade.</div>
   <div id="body"></div>
@@ -418,13 +427,13 @@ const SETS={
  marvelchrome:{file:'marvelchrome.json',img:'marvelchrome-box.webp',title:'Topps Chrome Marvel',lg:'2026 · Marvel Comics',sp:'Marvel',c1:'#e23636',c2:'#ffcf33',base:['Base'],baseN:199,pal:['#b3171c','#f2c230']},
  neon:{file:'neon.json',img:'neon-box.webp',title:'Topps Neon Marvel',lg:'2026 · Marvel',sp:'Marvel',c1:'#ff3fd2',c2:'#2de2ff',base:['Base'],baseN:200,pal:['#c21aae','#1fc6f0']},
  chromefb:{file:'chromefb.json',img:'chromefb-box.webp',title:'Topps Chrome',lg:'2026 · NFL Football',sp:'Football',c1:'#c9d2e0',c2:'#013369',base:['Base'],baseN:400},
- deltareign:{file:'deltareign.json',img:'deltareign-box.webp',title:'Delta Reign',lg:'Nov 2026 · Mega Evolution',sp:'Pokémon',c1:'#ffcb05',c2:'#3b4cca',tcg:1,baseN:103},
- pk30:{file:'pk30.json',img:'pk30-box.webp',title:'30th Celebration',lg:'Sep 2026 · Mega Evolution',sp:'Pokémon',c1:'#ffd24a',c2:'#c9302c',tcg:1,baseN:128},
- trk:{file:'trk.json',img:'trk-box.webp',title:'Star Trek',lg:'Nov 2026 · Universes Beyond',sp:'Magic: The Gathering',c1:'#f2c94c',c2:'#6a4cff',tcg:1,baseN:326},
- fra:{file:'fra.json',img:'fra-box.webp',title:'Reality Fracture',lg:'Oct 2026 · Standard set',sp:'Magic: The Gathering',c1:'#5fc3ff',c2:'#1b3d8f',tcg:1,baseN:290},
- op18:{file:'op18.json',img:'op18-box.webp',title:'The Dominance of God',lg:'OP-18 · 2026',sp:'One Piece',c1:'#e9e9ee',c2:'#c8102e',tcg:1,baseN:119},
- ygo:{file:'ygo.json',img:'ygo-box.webp',title:'Beyond the Brave',lg:'Oct 2026 · Core booster',sp:'Yu-Gi-Oh!',c1:'#c9a24a',c2:'#8b1a1a',tcg:1,baseN:100},
- lor:{file:'lor.json',img:'lor-box.webp',title:'Hyperia City',lg:'Set 14 · Oct 2026',sp:'Disney Lorcana',c1:'#f4c542',c2:'#6b3fa0',tcg:1,baseN:204}
+ deltareign:{file:'deltareign.json',img:'deltareign-box.webp',title:'Delta Reign',lg:'Nov 2026 · Mega Evolution',sp:'Pokémon',c1:'#ffcb05',c2:'#3b4cca',tcg:1,price:{src:'pk',id:'me06'},baseN:103},
+ pk30:{file:'pk30.json',img:'pk30-box.webp',title:'30th Celebration',lg:'Sep 2026 · Mega Evolution',sp:'Pokémon',c1:'#ffd24a',c2:'#c9302c',tcg:1,price:{src:'pk',id:'30th'},baseN:128},
+ trk:{file:'trk.json',img:'trk-box.webp',title:'Star Trek',lg:'Nov 2026 · Universes Beyond',sp:'Magic: The Gathering',c1:'#f2c94c',c2:'#6a4cff',tcg:1,price:{src:'mtg',id:'trk'},baseN:326},
+ fra:{file:'fra.json',img:'fra-box.webp',title:'Reality Fracture',lg:'Oct 2026 · Standard set',sp:'Magic: The Gathering',c1:'#5fc3ff',c2:'#1b3d8f',tcg:1,price:{src:'mtg',id:'fra'},baseN:290},
+ op18:{file:'op18.json',img:'op18-box.webp',title:'The Dominance of God',lg:'OP-18 · 2026',sp:'One Piece',c1:'#e9e9ee',c2:'#c8102e',tcg:1,price:{src:'op',id:'OP-18'},baseN:119},
+ ygo:{file:'ygo.json',img:'ygo-box.webp',title:'Beyond the Brave',lg:'Oct 2026 · Core booster',sp:'Yu-Gi-Oh!',c1:'#c9a24a',c2:'#8b1a1a',tcg:1,price:{src:'ygo',id:'Beyond the Brave'},baseN:100},
+ lor:{file:'lor.json',img:'lor-box.webp',title:'Hyperia City',lg:'Set 14 · Oct 2026',sp:'Disney Lorcana',c1:'#f4c542',c2:'#6b3fa0',tcg:1,price:{src:'lor',id:'14'},baseN:204}
 };
 const CATS=[{id:'sports',name:'Sports',subs:['Hockey','Basketball','Baseball','Football','Soccer']},{id:'tcg',name:'Trading card games',subs:['Pokémon','Magic: The Gathering','One Piece','Yu-Gi-Oh!','Disney Lorcana']},{id:'ent',name:'Entertainment',subs:['Marvel']}];
 const RAR={C:['Common','#5b5f6b','#2c2e36'],U:['Uncommon','#3f8f6a','#1d3d30'],UC:['Uncommon','#3f8f6a','#1d3d30'],R:['Rare','#2f6fd6','#16305e'],M:['Mythic Rare','#e0602a','#6b1f0c'],RR:['Double Rare','#d9a521','#5a3d05'],IR:['Illustration Rare','#2bb3a6','#0f4a45'],UR:['Ultra Rare','#c7ccd6','#555b68'],SIR:['Special Illustration Rare','#e85aa8','#5a1840'],MHR:['Mega Hyper Rare','#f2c94c','#7a2bd6'],FR:['Futuristic Rare','#8a5cff','#1e1450'],RGB:['RGB Rare','#ff4d4d','#2f6fd6'],PR:['Pikachu Rare','#ffd400','#a87b00'],SR:['Super Rare','#9b59d6','#3a1b5a'],SEC:['Secret Rare','#f2c94c','#8a1a1a'],L:['Leader','#e23b3b','#4a0d0d'],ScR:['Secret Rare','#d0d5de','#7a2bd6'],StR:['Starlight Rare','#fff2b3','#b08b2a'],EP:['Epic','#ff8a3d','#5a1f00'],E:['Enchanted','#b07cff','#2a6ad6'],IC:['Iconic','#ffd86b','#e85aa8']};
@@ -435,7 +444,7 @@ function tabsFor(set){ if(!SETS[set].tcg) return TABS; return TCGTABS.filter(([i
 const HIT=/auto|signature|signed|marks|script|relic|fabric|remnant|own the game|redemption|woven|graph|sketch|patch|booklet/i;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const data={}; let state={}; let cur=null,tab='base',filt='all',q='',user=null,unsub=null,dupe=false,photoMode=false;
+const data={}; let state={}; let cur=null,tab='base',filt='all',q='',user=null,unsub=null,dupe=false,photoMode=false,valMode=false;
 const native=!!window.Capacitor;
 const WEB_CLIENT_ID='970989035956-5nqtilvrf53lefocnb86eehjag4se060.apps.googleusercontent.com';
 const nativeG=native&&window.__SIGNED&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SocialLogin;
@@ -557,7 +566,7 @@ const match=x=>{ const h=st(cur).cards[x.k]; if(filt==='have'&&!h) return false;
 function pocket(x){ const cnt=st(cur).cards[x.k]||0; const on=cnt>0; const img=PURL.get(cur+'::'+x.k);
  return `<button class="k${on?' on':''}${light(x.a)?' light':''}${img?' ph':''}" data-k="${esc(x.k)}" style="--a:${x.a};--b:${x.b}${img?`;--img:url(${img})`:''}" aria-pressed="${on}" aria-label="${esc(x.n+' '+x.p)}">
   <span class="n">${esc(x.n)}</span>${x.yg?'<span class="tag">YG</span>':x.rc?'<span class="tag">RC</span>':''}
-  <span><span class="p">${esc(x.p)}</span><span class="t" style="display:block">${esc(x.ab)}</span></span>${on?'<span class="chk">✓</span>':''}${cnt>1?`<span class="xt">+${cnt-1}</span>`:''}${dupe&&on?'<span class="minus" data-minus aria-label="Remove a copy">−</span>':''}${photoMode&&!dupe&&!img?'<span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>':''}</button>`; }
+  <span><span class="p">${esc(x.p)}</span><span class="t" style="display:block">${esc(x.ab)}</span></span>${on?'<span class="chk">✓</span>':''}${cnt>1?`<span class="xt">+${cnt-1}</span>`:''}${dupe&&on?'<span class="minus" data-minus aria-label="Remove a copy">−</span>':''}${(()=>{ const v=priceOf(cur,x.k); return v!=null&&!(photoMode&&!dupe&&!img)&&!(dupe&&on)?`<span class="val">${money(v)}</span>`:''; })()}${photoMode&&!dupe&&!img?'<span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>':''}</button>`; }
 function header(){
  const S=SETS[cur]; $('q').placeholder=S.tcg?'Search card name, rarity or #':'Search player, team or #'; $('sImg').src=S.img; $('sTitle').textContent=S.title; const ex=extras(cur); $('sSub').textContent=S.lg+(ex?` · ${ex} to trade`:'');
  const [h,t]=counts(cur,'base'); $('sPct').textContent=Math.round(h/t*100)+'%'; $('sCnt').textContent=`${h}/${t} base`;
@@ -587,6 +596,7 @@ $('body').addEventListener('toggle',e=>{ const d=e.target; if(!d.classList?.cont
  if(d.open){ open.add(h); if(!d.querySelector('.grid')){ const s=data[cur].secs.find(s=>s.h===h); d.insertAdjacentHTML('beforeend',`<div class="grid">${s.cards.filter(match).map(pocket).join('')}</div>`); } } else open.delete(h); },true);
 $('body').addEventListener('click',e=>{
  const b=e.target.closest('.k');
+ if(b&&valMode){ ebaySold(b.dataset.k); return; }
  if(b&&photoMode&&!dupe){ const k=b.dataset.k; if(PURL.get(cur+'::'+k)) openViewer(k); else openCam(k); return; }
  if(b){ const k=b.dataset.k,o=st(cur).cards; const before=o[k]||0;
   if(dupe){ if(e.target.closest('[data-minus]')){ if(before>1) o[k]=before-1; else delete o[k]; } else o[k]=before+1; }
@@ -608,9 +618,13 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-t]'); if(b){tab=b.dataset.
 $('filter').onclick=e=>{const b=e.target.closest('[data-f]'); if(!b)return; filt=b.dataset.f; for(const x of $('filter').children) x.setAttribute('aria-pressed',x===b); copyLabel(); renderSet();};
 let qt; $('q').oninput=e=>{clearTimeout(qt); qt=setTimeout(()=>{q=e.target.value.trim().toLowerCase(); renderSet();},150);};
 $('back').onclick=()=>{ location.hash=''; };
-function setDupe(v){ dupe=v; $('dupeBtn').setAttribute('aria-pressed',v); $('dbar').hidden=!v; if(v) setPhoto(false); }
-function setPhoto(v){ photoMode=v; $('photoBtn').setAttribute('aria-pressed',v); $('cbar').hidden=!v; if(v&&dupe){ dupe=false; $('dupeBtn').setAttribute('aria-pressed',false); $('dbar').hidden=true; } }
+function setDupe(v){ if(v&&valMode) setVal(false); dupe=v; $('dupeBtn').setAttribute('aria-pressed',v); $('dbar').hidden=!v; if(v) setPhoto(false); }
+function setVal(v){ valMode=v; $('valBtn').setAttribute('aria-pressed',v); $('vbar').hidden=!v; if(v){ if(photoMode) setPhoto(false); if(dupe) setDupe(false); valBar(); if(SETS[cur].price){ const P=prices.sets[cur]; if(!P||Date.now()-P.t>6*3600e3) fetchPrices(cur); } } }
+function setPhoto(v){ if(v&&valMode) setVal(false); photoMode=v; $('photoBtn').setAttribute('aria-pressed',v); $('cbar').hidden=!v; if(v&&dupe){ dupe=false; $('dupeBtn').setAttribute('aria-pressed',false); $('dbar').hidden=true; } }
 $('photoBtn').onclick=()=>{ setPhoto(!photoMode); renderSet(true); };
+$('valBtn').onclick=()=>{ setVal(!valMode); renderSet(true); };
+$('vRef').onclick=()=>fetchPrices(cur,true);
+$('vCur').onclick=e=>{ const b=e.target.closest('[data-c]'); if(!b) return; prices.cur=b.dataset.c; savePrices(); if(prices.cur==='CAD') getFx(); valBar(); renderSet(true); };
 $('dupeBtn').onclick=()=>{ setDupe(!dupe); renderSet(true); };
 const copyLabel=()=>{};
 const tabName=()=>(tabsFor(cur).find(t=>t[0]===tab)||['','Base set'])[1];
@@ -683,6 +697,44 @@ async function syncPhotos(set){ if(syncing||!googleUser()) return; syncing=true;
  catch(e){ console.warn(e); toast('Google Drive didn\'t allow it. Try again.'); }
  syncing=false; if(cur===set){ renderSet(true); photoBar(); } }
 $('pbarBtn').onclick=()=>syncPhotos(cur);
+/* --- card values --- */
+let prices={sets:{},cur:/-CA$/i.test(navigator.language||'')?'CAD':'USD',fx:null};
+try{ const p=JSON.parse(localStorage.getItem('collector-prices')||'null'); if(p) prices={...prices,...p}; }catch(e){}
+const savePrices=()=>{ try{ localStorage.setItem('collector-prices',JSON.stringify(prices)); }catch(e){} };
+function priceOf(set,k){ const P=prices.sets[set]; const v=P&&P.usd[k]; return v>0?v:null; }
+function money(usd){ const cad=prices.cur==='CAD'&&prices.fx; const v=cad?usd*prices.fx.cad:usd; const s=v>=100?Math.round(v).toLocaleString():v.toFixed(2); return (cad?'C$':'$')+s; }
+async function getFx(){ if(prices.fx&&Date.now()-prices.fx.t<24*3600e3) return;
+ for(const [u,f] of [['https://open.er-api.com/v6/latest/USD',j=>j.rates.CAD],['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json',j=>j.usd.cad]]){ try{ const c=f(await (await fetch(u)).json()); if(c>0){ prices.fx={cad:c,t:Date.now()}; savePrices(); if(cur){ valBar(); renderSet(true); } return; } }catch(e){} } }
+function valBar(){ if(!cur) return; const S=SETS[cur]; $('vCur').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===prices.cur)); if(!S.price){ $('vrow').hidden=true; return; }
+ const P=prices.sets[cur]; $('vrow').hidden=false; if(!P){ $('vTxt').textContent='Getting prices…'; return; }
+ const o=st(cur).cards; let tot=0,n=0; for(const [k,c] of Object.entries(o)){ const v=priceOf(cur,k); if(v){ tot+=v*c; n+=c; } }
+ const d=new Date(P.t), when=(Date.now()-P.t<864e5&&d.getDate()===new Date().getDate())?'today':d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+ $('vTxt').innerHTML=`Your cards: <b>${money(tot)}</b> · TCGplayer market price, updated ${when}${prices.cur==='CAD'&&prices.fx?' (converted)':''}`; }
+async function pool(items,n,fn){ let i=0; await Promise.all(Array.from({length:n},async()=>{ while(i<items.length){ const x=items[i++]; try{ await fn(x); }catch(e){} } })); }
+const getJ=async u=>{ const r=await fetch(u); if(!r.ok) throw new Error(r.status); return r.json(); };
+let fetching=null;
+async function fetchPrices(set,force){ const S=SETS[set]; if(!S.price||fetching===set) return; fetching=set; if(cur===set&&valMode) $('vTxt').textContent='Getting prices…';
+ if(prices.cur==='CAD') getFx();
+ const cards=data[set].secs.flatMap(s=>s.cards.map(c=>({...c,h:s.h}))), out={}, {src,id}=S.price;
+ try{
+  if(src==='pk'){ await pool(cards,10,async c=>{ const j=await getJ(`https://api.tcgdex.net/v2/en/cards/${id}-${c.n}`); const t=j.pricing&&j.pricing.tcgplayer; if(!t) return; const v=['normal','holofoil','reverse-holofoil','reverse','1st-edition'].map(x=>t[x]&&t[x].marketPrice).find(x=>x>0)||Object.values(t).map(x=>x&&x.marketPrice).find(x=>x>0); if(v) out[c.k]=v; }); }
+  else if(src==='mtg'){ const m={}; let u=`https://api.scryfall.com/cards/search?q=e%3A${id}&unique=prints&include_extras=true&include_variations=true`; while(u){ const j=await getJ(u); for(const c of j.data){ const v=+(c.prices.usd||c.prices.usd_foil||c.prices.usd_etched||0); if(v) m[c.collector_number]=v; } u=j.has_more?j.next_page:null; if(u) await new Promise(r=>setTimeout(r,110)); } for(const c of cards) if(m[c.n]) out[c.k]=m[c.n]; }
+  else if(src==='lor'){ const j=await getJ(`https://api.lorcast.com/v0/sets/${id}/cards`); const m={}; for(const c of j){ const v=+(c.prices&&(c.prices.usd||c.prices.usd_foil)||0); if(v) m[c.collector_number]=v; } for(const c of cards) if(m[c.n]) out[c.k]=m[c.n]; }
+  else if(src==='op'){ const j=await getJ(`https://www.optcgapi.com/api/sets/${id}/?format=json`); const m={}; for(const c of j){ const v=+(c.market_price||c.inventory_price||0); if(v) m[c.card_image_id+'|'+c.card_name.replace(' (Alternate Art)','')]=v; }
+   const pre=id.replace('-','')+'-'; for(const c of cards){ const [num,tag]=c.n.split(' '); const base=/^[A-Z]/.test(num)?num:pre+num; const img=base+({AA:'_p1',Gold:'_p1',SL:'_p2'}[tag]||''); const v=m[img+'|'+c.p]; if(v) out[c.k]=v; } }
+  else if(src==='ygo'){ const j=await getJ(`https://db.ygoprodeck.com/api/v7/cardinfo.php?cardset=${encodeURIComponent(id)}`); const m={}, single={};
+   for(const c of j.data){ const ss=c.card_sets.filter(x=>x.set_name===id); for(const x of ss){ const num=x.set_code.split(/EN|-/).pop(), r=x.set_rarity_code.replace(/[()]/g,''); const v=+x.set_price; if(v) m[num+'|'+r]=v; if(ss.length===1) single[num]=+(c.card_prices[0]&&c.card_prices[0].tcgplayer_price)||0; } }
+   for(const c of cards){ const v=m[c.n+'|'+c.ab]||single[c.n]; if(v) out[c.k]=v; } }
+  if(Object.keys(out).length){ prices.sets[set]={t:Date.now(),usd:out}; savePrices(); if(force) toast('Prices updated'); }
+  else toast('Couldn\'t get prices right now. Try again later.');
+ }catch(e){ console.warn(e); toast('Couldn\'t get prices right now. Try again later.'); }
+ fetching=null; if(cur===set){ valBar(); renderSet(true); } }
+function ebaySold(k){ const S=SETS[cur], c=cardOf(cur,k), sec=data[cur].secs.find(s=>s.cards.some(x=>x.k===k)); const yr=S.lg.split(' · ')[0];
+ const G={'Pokémon':'Pokemon','Magic: The Gathering':'MTG','One Piece':'One Piece','Yu-Gi-Oh!':'Yugioh','Disney Lorcana':'Lorcana'};
+ const extra=sec&&sec.cat!=='base'?' '+nice(sec.h).replace(/\b(Set|Cards?)\b/gi,'').trim():'';
+ const qy=S.tcg?`${G[S.sp]||''} ${S.title} ${c.p} ${c.n}`:`${/^\d/.test(yr)?yr:''} ${S.title}${extra} ${c.p} #${c.n}`;
+ const url='https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent(qy.replace(/ – /g,' ').replace(/\s+/g,' ').trim())+'&LH_Sold=1&LH_Complete=1&_sop=13';
+ if(native) location.href=url; else window.open(url,'_blank','noopener'); }
 /* --- camera --- */
 let camKey=null,stream=null,shotBlob=null;
 async function openCam(k){ camKey=k; shotBlob=null; const c=cardOf(cur,k); $('camT').textContent=`#${c.n} ${c.p}`; $('cam').hidden=false; camLive(true);
@@ -785,7 +837,7 @@ if('serviceWorker' in navigator && !native) addEventListener('load',()=>navigato
 
 async function route(){
  const h=location.hash.slice(1);
- if(SETS[h]){ cur=h; await loadSet(h); await loadPhotos(h); setPhoto(false); $('home').hidden=true; $('set').hidden=false; tab='base'; q=''; $('q').value=''; filt='all'; for(const x of $('filter').children) x.setAttribute('aria-pressed',x.dataset.f==='all'); copyLabel(); setDupe(false); renderSet(); photoBar(); scrollTo(0,0); }
+ if(SETS[h]){ cur=h; await loadSet(h); await loadPhotos(h); setPhoto(false); setVal(false); $('valBtn').textContent=SETS[h].price?'Values':'Check value'; $('home').hidden=true; $('set').hidden=false; tab='base'; q=''; $('q').value=''; filt='all'; for(const x of $('filter').children) x.setAttribute('aria-pressed',x.dataset.f==='all'); copyLabel(); setDupe(false); renderSet(); photoBar(); scrollTo(0,0); }
  else { cur=null; $('set').hidden=true; $('home').hidden=false; renderHome(); }
 }
 addEventListener('hashchange',route);
