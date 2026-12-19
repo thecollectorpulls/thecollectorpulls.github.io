@@ -61,7 +61,7 @@ button{cursor:pointer}
   <div class="foot">
    <button class="fbtn" id="exp">Back up my checklist</button>
    <label class="fbtn">Restore a backup<input type="file" id="imp" accept="application/json" hidden></label>
-   <p>Your checklist is saved on this phone. Made by <a href="https://www.instagram.com/thecollectorpulls/">@thecollectorpulls</a> · Checklists from Diamond Cards Online.</p>
+   <p>Your checklist is saved on this phone. Get the Android app: <a href="https://github.com/thecollectorpulls/thecollectorpulls.github.io/releases/latest/download/collector-checklist.apk">download</a>. Made by <a href="https://www.instagram.com/thecollectorpulls/">@thecollectorpulls</a> · Checklists from Diamond Cards Online.</p>
   </div>
  </div>
 </section>
@@ -176,6 +176,7 @@ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
 function showInst(html){ const el=$('inst'); el.innerHTML=html; el.hidden=false; }
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; if(!standalone){ showInst('<span>Put the checklist on your home screen.</span><button id="instBtn">Install app</button>'); $('instBtn').onclick=async()=>{ deferred.prompt(); await deferred.userChoice; deferred=null; $('inst').hidden=true; }; } });
 if(ios && !standalone) showInst('<span>To install on iPhone: tap the Share button, then <b>Add to Home Screen</b>.</span>');
+if(window.Capacitor){document.querySelectorAll('.fbtn').forEach(b=>b.hidden=true);$('inst').hidden=true;}
 if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ---------- home ---------- */
