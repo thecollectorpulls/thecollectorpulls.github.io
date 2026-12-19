@@ -181,7 +181,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
    <input id="q" type="search" placeholder="Search player, team or #" aria-label="Search cards">
    <div class="seg" id="filter"><button data-f="all" aria-pressed="true">All</button><button data-f="need" aria-pressed="false">Need</button><button data-f="have" aria-pressed="false">Have</button><button data-f="dupe" aria-pressed="false">Extras</button></div>
    <button class="icon" id="dupeBtn" aria-pressed="false">Mark extras</button>
-   <button class="icon" id="copyNeed">Copy need list</button>
+   <button class="icon" id="copyNeed">Copy list</button>
   </div>
   <div class="dbar" id="dbar" hidden><b>Marking extras.</b> Tap a card to add a copy you own. Tap <b>−</b> to take one away. Cards with a gold <b>+1</b> are ones you can trade.</div>
   <div id="body"></div>
@@ -232,6 +232,16 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   <p>Pick the sets you collect. Only those show on your home screen. You can change this any time.</p>
   <div id="pkList"></div>
   <button class="btn pri" id="pkDone">Done</button>
+ </div>
+</div>
+<div class="sheet" id="copySh" hidden>
+ <div class="box" role="dialog" aria-labelledby="cpT">
+  <h3 id="cpT">Copy a list</h3>
+  <p>Copies text you can paste into a DM, comment or group chat.</p>
+  <button class="btn pri" data-cp="both">Need + have for trade</button>
+  <button class="btn sec" data-cp="need" id="cpNeed">What I need</button>
+  <button class="btn sec" data-cp="have">What I have for trade</button>
+  <button class="link" id="cpClose">Close</button>
  </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -454,15 +464,20 @@ let qt; $('q').oninput=e=>{clearTimeout(qt); qt=setTimeout(()=>{q=e.target.value
 $('back').onclick=()=>{ location.hash=''; };
 function setDupe(v){ dupe=v; $('dupeBtn').setAttribute('aria-pressed',v); $('dbar').hidden=!v; }
 $('dupeBtn').onclick=()=>{ setDupe(!dupe); renderSet(true); };
-const copyLabel=()=>{ $('copyNeed').textContent=filt==='dupe'?'Copy trade list':'Copy need list'; };
-$('copyNeed').onclick=async()=>{ const o=st(cur).cards;
- if(filt==='dupe'){ const lines=data[cur].secs.map(s=>{ const m=s.cards.filter(x=>o[x.k]>1); return m.length?nice(s.h)+': '+m.map(x=>`#${x.n} ${x.p}${o[x.k]>2?' (x'+(o[x.k]-1)+')':''}`).join(', '):''; }).filter(Boolean);
-  if(!lines.length){ toast('No extras marked yet'); return; }
-  try{ await navigator.clipboard.writeText(`For trade — ${SETS[cur].title} (${SETS[cur].lg}):\n`+lines.join('\n')); toast('Trade list copied'); }catch(e){ toast('Copy not allowed here'); } return; }
- const secs=data[cur].secs.filter(s=>s.cat===tab);
- const txt=tab==='base'?`Need — ${SETS[cur].title} base: `+secs.flatMap(s=>s.cards).filter(x=>!o[x.k]).map(x=>x.n).join(', ')
-  :secs.map(s=>{const m=s.cards.filter(x=>!o[x.k]); return m.length?nice(s.h)+': '+m.map(x=>x.n).join(', '):''}).filter(Boolean).join('\n');
- try{ await navigator.clipboard.writeText(txt); toast('Need list copied'); }catch(e){ toast('Copy not allowed here'); } };
+const copyLabel=()=>{};
+const tabName=()=>(TABS.find(t=>t[0]===tab)||['','Base set'])[1];
+function needText(){ const o=st(cur).cards; const t=tab==='par'?'base':tab; const secs=data[cur].secs.filter(s=>s.cat===t);
+ if(t==='base'){ const m=secs.flatMap(s=>s.cards).filter(x=>!o[x.k]).map(x=>x.n); return m.length?'Base #'+m.join(', '):''; }
+ return secs.map(s=>{const m=s.cards.filter(x=>!o[x.k]); return m.length?nice(s.h)+': '+m.map(x=>x.n).join(', '):''}).filter(Boolean).join('\n'); }
+function haveText(){ const o=st(cur).cards; return data[cur].secs.map(s=>{ const m=s.cards.filter(x=>o[x.k]>1); return m.length?(s.cat==='base'?'Base':nice(s.h))+': '+m.map(x=>`#${x.n} ${x.p}${o[x.k]>2?' (x'+(o[x.k]-1)+')':''}`).join(', '):''; }).filter(Boolean).join('\n'); }
+$('copyNeed').onclick=()=>{ $('cpNeed').textContent='What I need ('+(tab==='par'?'Base set':tabName())+')'; $('copySh').hidden=false; };
+$('cpClose').onclick=()=>$('copySh').hidden=true;
+$('copySh').onclick=async e=>{ if(e.target.id==='copySh'){ $('copySh').hidden=true; return; } const b=e.target.closest('[data-cp]'); if(!b) return;
+ const S=SETS[cur], head=`${S.title} (${S.lg})`, n=needText(), h=haveText(); let txt='', msg='';
+ if(b.dataset.cp==='need'){ if(!n){ toast('Nothing missing here 🎉'); return; } txt=`Need — ${head}\n${n}`; msg='Need list copied'; }
+ else if(b.dataset.cp==='have'){ if(!h){ toast('No extras marked yet. Use Mark extras first.'); return; } txt=`For trade — ${head}\n${h}`; msg='Trade list copied'; }
+ else { if(!n&&!h){ toast('Nothing to copy yet'); return; } txt=`${head}\n\nNEED:\n${n||'Nothing — complete!'}\n\nFOR TRADE:\n${h||'No extras yet'}`; msg='Need + trade list copied'; }
+ try{ await navigator.clipboard.writeText(txt); $('copySh').hidden=true; toast(msg); }catch(err){ toast('Copy not allowed here'); } };
 function toast(m){ const t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(t._t); t._t=setTimeout(()=>t.hidden=true,2000); }
 function refresh(){ if(cur) renderSet(true); else renderHome(); }
 
