@@ -222,6 +222,17 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 /* viewer */
 .viewer .box{text-align:center}
 .viewer img{width:min(78vw,320px);aspect-ratio:5/7;object-fit:cover;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.6);margin:6px auto 14px;display:block}
+.viewer .box{max-height:92vh;overflow:auto}
+.viewer img{width:min(86vw,380px)}
+.vw-sub{margin:-4px 0 4px;color:var(--mute);font-size:13px}
+.vw-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:min(60vw,220px);aspect-ratio:5/7;margin:6px auto 14px;border-radius:14px;border:1.5px dashed var(--line);background:var(--panel);color:var(--mute);font:inherit;font-size:13px}
+.vw-ph b{font-size:28px;color:var(--ink)}
+.vw-row{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;margin:0 0 10px;font-weight:600}
+.vw-step{display:flex;align-items:center;gap:14px}.vw-step b{min-width:18px;text-align:center;font-size:17px}
+.vw-step button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#1d1d26;color:var(--ink);font-size:20px;line-height:1}
+.vw-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vw-btns .btn{margin:0}
+.vw-rm{display:block;width:100%;margin:14px 0 2px;padding:12px;border-radius:12px;border:1px solid rgba(255,107,107,.35);background:transparent;color:#ff8a8a;font:inherit;font-weight:700;font-size:14px}
+.vw-rm.arm{background:#ff5d5d;color:#fff;border-color:#ff5d5d}
 .viewer small{display:block;color:var(--mute);font-size:12px;margin-top:8px}
 /* picker */
 .pick .box{max-width:760px;max-height:92dvh;overflow:auto}
@@ -340,10 +351,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 <div class="sheet viewer" id="viewer" hidden>
  <div class="box" role="dialog" aria-labelledby="vwT">
   <h3 id="vwT"></h3>
+  <p class="vw-sub" id="vwSub"></p>
   <img id="vwImg" alt="">
-  <button class="btn pri" id="vwRe">Retake photo</button>
+  <button class="vw-ph" id="vwNoPh" type="button"><b>＋</b>Add a photo of this card</button>
+  <div class="vw-row"><span>Copies</span><span class="vw-step"><button id="vwMinus" aria-label="One less copy">−</button><b id="vwCnt">1</b><button id="vwPlus" aria-label="One more copy">+</button></span></div>
+  <div class="vw-btns"><button class="btn pri" id="vwRe">Retake photo</button><button class="btn sec" id="vwVal">Check value</button></div>
   <button class="btn sec" id="vwDel">Remove photo</button>
   <small id="vwNote"></small>
+  <button class="vw-rm" id="vwRm">Remove from my collection</button>
   <button class="link" id="vwClose">Close</button>
  </div>
 </div>
@@ -600,9 +615,10 @@ $('body').addEventListener('click',e=>{
  const b=e.target.closest('.k');
  if(b&&valMode){ ebaySold(b.dataset.k); return; }
  if(b&&photoMode&&!dupe){ const k=b.dataset.k; if(PURL.get(cur+'::'+k)) openViewer(k); else openCam(k); return; }
+ if(b&&!dupe&&(st(cur).cards[b.dataset.k]||0)>0){ openViewer(b.dataset.k); return; }
  if(b){ const k=b.dataset.k,o=st(cur).cards; const before=o[k]||0;
-  if(dupe){ if(e.target.closest('[data-minus]')){ if(before>1) o[k]=before-1; else delete o[k]; } else o[k]=before+1; }
-  else { if(before>1){ toast('This card has extras. Tap Mark extras to change it.'); return; } if(before) delete o[k]; else o[k]=1; }
+  if(dupe){ if(e.target.closest('[data-minus]')){ if(before>1) o[k]=before-1; else { toast('To remove a card, tap it outside Mark extras.'); return; } } else o[k]=before+1; }
+  else { o[k]=1; }
   save();
   const x=data[cur].secs.flatMap(s=>s.cards).find(c=>c.k===k); const tmp=document.createElement('div'); tmp.innerHTML=pocket(x); const nb=tmp.firstElementChild; if((o[k]||0)>before){ nb.classList.add('pop'); navigator.vibrate?.(12); } b.replaceWith(nb);
   header(); const pg=nb.closest('.page'); if(pg&&pg.querySelector('header')){ const ks=[...pg.querySelectorAll('.k')]; const h=ks.filter(z=>z.classList.contains('on')).length; const sp=pg.querySelector('header span'); sp.className=h===ks.length?'full':''; sp.textContent=sp.textContent.replace(/·.*/,'· '+(h===ks.length?'Complete':h+'/'+ks.length)); }
@@ -828,11 +844,25 @@ $('camUse').onclick=async()=>{ const k=camKey, set=cur; if(!k||!adjSrc) return; 
  else toast('Photo saved on this phone'); photoBar(); };
 /* --- viewer --- */
 let vwKey=null;
-function openViewer(k){ vwKey=k; const c=cardOf(cur,k); $('vwT').textContent=`#${c.n} ${c.p}`; $('vwImg').src=PURL.get(cur+'::'+k); const v=phs(cur)[k]||{};
- $('vwNote').textContent=googleUser()?(v.id&&!v.pending?'Backed up to your Google Drive, in the Collector Checklist folder.':'Saved on this phone, not backed up to Drive yet.'):'Saved on this phone only. Sign in with Google to back up your photos to your own Google Drive.'; $('viewer').hidden=false; }
+function openViewer(k){ vwKey=k; const c=cardOf(cur,k), url=PURL.get(cur+'::'+k), n=st(cur).cards[k]||0, v=phs(cur)[k]||{}, pr=priceOf(cur,k);
+ $('vwT').textContent=`#${c.n} ${c.p}`; $('vwSub').textContent=[nice(c.sec),SETS[cur].tcg?c.t:'',pr!=null?money(pr):''].filter(Boolean).join(' · ');
+ $('vwImg').hidden=!url; if(url) $('vwImg').src=url; $('vwNoPh').hidden=!!url; $('vwRe').textContent=url?'Retake photo':'Add photo'; $('vwDel').hidden=!url;
+ $('vwCnt').textContent=n; $('vwRm').classList.remove('arm'); $('vwRm').textContent=n?'Remove from my collection':'Mark as have'; $('vwRm').hidden=false;
+ $('vwNote').textContent=!url?'':googleUser()?(v.id&&!v.pending?'Photo backed up to your Google Drive, in the Collector Checklist folder.':'Photo saved on this phone, not backed up to Drive yet.'):'Photo saved on this phone only. Sign in with Google to back it up to your own Google Drive.';
+ $('viewer').hidden=false; }
+function vwRefresh(){ const k=vwKey; renderSet(true); header(); if(!$('viewer').hidden&&k) openViewer(k); }
 $('vwClose').onclick=()=>$('viewer').hidden=true;
 $('viewer').onclick=e=>{ if(e.target.id==='viewer') $('viewer').hidden=true; };
 $('vwRe').onclick=()=>{ $('viewer').hidden=true; openCam(vwKey); };
+$('vwNoPh').onclick=()=>{ $('viewer').hidden=true; openCam(vwKey); };
+$('vwVal').onclick=()=>ebaySold(vwKey);
+$('vwPlus').onclick=()=>{ const o=st(cur).cards; o[vwKey]=(o[vwKey]||0)+1; save(); navigator.vibrate?.(10); vwRefresh(); };
+$('vwMinus').onclick=()=>{ const o=st(cur).cards; if((o[vwKey]||0)<=1){ toast('Use "Remove from my collection" to remove your last copy.'); return; } o[vwKey]--; save(); vwRefresh(); };
+let rmT=null;
+$('vwRm').onclick=()=>{ const o=st(cur).cards, k=vwKey, b=$('vwRm');
+ if(!o[k]){ o[k]=1; save(); vwRefresh(); return; }
+ if(!b.classList.contains('arm')){ b.classList.add('arm'); b.textContent='Tap again to remove'; clearTimeout(rmT); rmT=setTimeout(()=>{ b.classList.remove('arm'); b.textContent='Remove from my collection'; },3500); return; }
+ clearTimeout(rmT); delete o[k]; save(); $('viewer').hidden=true; renderSet(true); header(); toast('Removed from your collection'); };
 $('vwDel').onclick=async()=>{ const k=vwKey,set=cur; $('viewer').hidden=true; await pDel(set+'::'+k); const u=PURL.get(set+'::'+k); if(u) URL.revokeObjectURL(u); PURL.delete(set+'::'+k);
  const P=phs(set); if(P[k]&&P[k].id){ P[k]={id:P[k].id,del:1,t:Date.now()}; save(); if(googleUser()&&tok) await deleteRemote(set,k); } else { delete P[k]; save(); } renderSet(true); photoBar(); toast('Photo removed'); };
 
