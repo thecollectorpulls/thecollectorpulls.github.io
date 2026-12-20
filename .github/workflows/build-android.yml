@@ -26,7 +26,7 @@ jobs:
           if [ -n "$ANDROID_SIGNING" ]; then sed -i 's#<head>#<head><script>window.__SIGNED=1</script>#' app/www/index.html; fi
           cd app
           npm init -y >/dev/null
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capgo/capacitor-social-login@7
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capgo/capacitor-social-login@7 @capacitor/share@7 @capacitor/filesystem@7
           npx cap init "Collector Checklist" com.thecollectorpulls.checklist --web-dir www
           npx cap add android
           echo "socialLogin.facebook.dependencyType=compileOnly" >> android/gradle.properties
