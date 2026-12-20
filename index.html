@@ -784,7 +784,7 @@ async function makeShare(set,fmt){
   ims.forEach((im,i)=>{ const a=(i-(n-1)/2)*.13, x=W/2+(i-(n-1)/2)*130; g.save(); g.translate(x,fy-40+Math.abs(i-(n-1)/2)*16); g.rotate(a); g.shadowColor='rgba(0,0,0,.6)'; g.shadowBlur=28; g.shadowOffsetY=14; rr(g,-cw/2,-ch,cw,ch,14); g.fillStyle='#000'; g.fill(); g.shadowColor='transparent'; g.clip(); g.drawImage(im,-cw/2,-ch,cw,ch); g.restore(); g.save(); g.translate(x,fy-40+Math.abs(i-(n-1)/2)*16); g.rotate(a); rr(g,-cw/2,-ch,cw,ch,14); g.strokeStyle='rgba(255,255,255,.85)'; g.lineWidth=4; g.stroke(); g.restore(); }); }
  // footer
  g.textAlign='center'; g.font='600 28px Inter'; g.fillStyle='rgba(255,255,255,.55)'; g.fillText('Track your collection free',W/2,H-(P?96:118));
- g.font='800 34px Inter'; g.fillStyle=foil; g.fillText('thecollectorpulls.github.io  ·  @thecollectorpulls',W/2,H-(P?50:66));
+ g.font='800 38px Inter'; g.fillStyle=foil; g.fillText('thecollectorpulls.github.io',W/2,H-(P?50:66));
  return await new Promise(r=>cv.toBlob(r,'image/png'));
 }
 async function renderShare(){ $('shBusy').hidden=false; $('shFmt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===shFmt));
