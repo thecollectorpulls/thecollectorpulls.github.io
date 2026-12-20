@@ -247,6 +247,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .pk-cats{display:flex;gap:8px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.pk-cats::-webkit-scrollbar{display:none}
 .pk-cats button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600}
 .pk-cat{scroll-margin-top:110px}.pk-cat h4{font-family:var(--head);font-weight:400;font-size:24px;letter-spacing:.03em;text-transform:uppercase;margin:22px 0 2px}
+.pk-signin{display:block;width:100%;margin:2px 0 10px;padding:11px 14px;border-radius:12px;border:1px solid rgba(125,255,176,.35);background:rgba(125,255,176,.07);color:#d3f7e2;font:inherit;font-size:13.5px;text-align:left}.pk-signin b{color:#7dffb0}
 .pk-none{color:var(--mute);text-align:center;margin:24px 0}
 .pk-sp{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
 .pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -330,6 +331,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
  <div class="box" role="dialog" aria-labelledby="pkT">
   <h3 id="pkT">What are you collecting?</h3>
   <p>Pick the sets you collect. Only those show on your home screen. You can change this any time.</p>
+  <button class="pk-signin" id="pkSign" hidden>Already using the app? <b>Sign in</b> to bring back your sets</button>
   <div class="pk-top"><input id="pkQ" type="search" placeholder="Search sets, games, sports" aria-label="Search sets" autocomplete="off"><div class="pk-cats" id="pkCats"></div></div>
   <div id="pkList"></div>
   <button class="btn pri" id="pkDone">Done</button>
@@ -508,7 +510,9 @@ function save(){
 }
 async function pushCloud(){ const f=await window.__fb(); if(!f||!user) return; try{ await f.F.setDoc(f.F.doc(f.db,'users',user.uid),{state:JSON.stringify(state),updated:Date.now()}); }catch(e){ toast('Could not save online — will retry'); } }
 function merge(a,b){ // union of both, so nothing is ever lost
- const out={}; const pa=(a||{})._p, pb=(b||{})._p; if(pa||pb) out._p=((pa&&pa.t)||0)>=((pb&&pb.t)||0)?(pa||pb):pb;
+ const out={}; const pa=(a||{})._p, pb=(b||{})._p, has=p=>p&&Array.isArray(p.mine)&&p.mine.length;
+ const used=x=>Object.keys(x||{}).some(k=>k[0]!=='_'&&x[k]&&Object.keys(x[k].cards||{}).length); // a phone that hasn't collected anything yet
+ if(pa||pb){ if(has(pa)&&!has(pb)) out._p=pa; else if(has(pb)&&!has(pa)) out._p=pb; else if(has(pa)&&has(pb)&&used(a)!==used(b)){ const [k,o]=used(a)?[pa,pb]:[pb,pa]; out._p={mine:[...k.mine,...o.mine.filter(x=>!k.mine.includes(x))],t:Math.max(k.t||0,o.t||0)}; } else out._p=((pa&&pa.t)||0)>=((pb&&pb.t)||0)?(pa||pb):pb; }
  for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])){ if(k==='_t'||k==='_p'||k==='_drive') continue;
   const x=(a||{})[k]||{cards:{},parallels:[]}, y=(b||{})[k]||{cards:{},parallels:[]};
   const ids=new Set(); const pars=[...(x.parallels||[]),...(y.parallels||[])].filter(p=>!ids.has(p.id)&&ids.add(p.id));
@@ -518,9 +522,10 @@ function merge(a,b){ // union of both, so nothing is ever lost
  const da=(a||{})._drive, db2=(b||{})._drive; if(da||db2) out._drive=da||db2;
  return out;
 }
+function takeTok(f,res){ try{ const c=f.A.GoogleAuthProvider.credentialFromResult(res); if(c&&c.accessToken){ tok=c.accessToken; tokExp=Date.now()+50*60e3; } }catch(e){} }
 async function initAuth(){
  const f=await window.__fb(); if(!f) return;
- try{ await f.A.getRedirectResult(f.auth); }catch(e){}
+ try{ const res=await f.A.getRedirectResult(f.auth); if(res) takeTok(f,res); }catch(e){}
  f.A.onAuthStateChanged(f.auth, async u=>{
   user=u; renderAcct();
   if(unsub){unsub();unsub=null;}
@@ -528,7 +533,7 @@ async function initAuth(){
   try{
    const ref=f.F.doc(f.db,'users',u.uid); const snap=await f.F.getDoc(ref);
    if(snap.exists()){ const remote=JSON.parse(snap.data().state||'{}'); state=merge(remote,state); }
-   save(); await pushCloud(); refresh();
+   save(); await pushCloud(); if(!$('pick').hidden&&mine()&&mine().length) $('pick').hidden=true; refresh(); autoPhotos();
    unsub=f.F.onSnapshot(ref,s=>{ if(s.metadata.hasPendingWrites||!s.exists()) return; const r=JSON.parse(s.data().state||'{}'); if((r._t||0)>(state._t||0)){ state=r; try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){} refresh(); } });
   }catch(e){ console.warn(e); }
  });
@@ -540,10 +545,10 @@ $('sheet').onclick=e=>{ if(e.target.id==='sheet') $('sheet').hidden=true; };
 const authErr=e=>{ const c=(e&&e.code)||''; $('err').textContent= c.includes('invalid-credential')||c.includes('wrong-password')?'Email or password is wrong.':c.includes('email-already')?'That email already has an account — tap Sign in.':c.includes('weak-password')?'Password needs 6+ characters.':c.includes('invalid-email')?'That email doesn\'t look right.':c.includes('popup')?'The Google window was closed. Try again.':'Something went wrong. Try again.'; };
 const done=()=>{ $('sheet').hidden=true; toast('Signed in — your collection is saved'); };
 $('gBtn').onclick=async()=>{ const f=await window.__fb(); if(!f) return;
- if(nativeG){ try{ await nativeG.initialize({google:{webClientId:WEB_CLIENT_ID}}); const r=await nativeG.login({provider:'google',options:{scopes:['email','profile']}}); const tok=r&&r.result&&r.result.idToken; if(!tok) throw {code:'popup'}; await f.A.signInWithCredential(f.auth,f.A.GoogleAuthProvider.credential(tok)); done(); }catch(e){ console.warn(e); authErr(e&&e.code?e:{code:'popup'}); } return; }
- const p=new f.A.GoogleAuthProvider();
+ if(nativeG){ try{ await nativeG.initialize({google:{webClientId:WEB_CLIENT_ID}}); const r=await nativeG.login({provider:'google',options:{scopes:['email','profile',DRIVE]}}); const it=r&&r.result&&r.result.idToken, at=r&&r.result&&r.result.accessToken&&r.result.accessToken.token; if(!it) throw {code:'popup'}; if(at){ tok=at; tokExp=Date.now()+50*60e3; } await f.A.signInWithCredential(f.auth,f.A.GoogleAuthProvider.credential(it)); done(); }catch(e){ console.warn(e); authErr(e&&e.code?e:{code:'popup'}); } return; }
+ const p=new f.A.GoogleAuthProvider(); p.addScope(DRIVE);
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
- try{ if(standalone||native) await f.A.signInWithRedirect(f.auth,p); else { await f.A.signInWithPopup(f.auth,p); done(); } }catch(e){ authErr(e); } };
+ try{ if(standalone||native) await f.A.signInWithRedirect(f.auth,p); else { const res=await f.A.signInWithPopup(f.auth,p); takeTok(f,res); done(); autoPhotos(); } }catch(e){ authErr(e); } };
 $('inBtn').onclick=async()=>{ const f=await window.__fb(); if(!f) return; try{ await f.A.signInWithEmailAndPassword(f.auth,$('em').value.trim(),$('pw').value); done(); }catch(e){ authErr(e); } };
 $('upBtn').onclick=async()=>{ const f=await window.__fb(); if(!f) return; try{ await f.A.createUserWithEmailAndPassword(f.auth,$('em').value.trim(),$('pw').value); done(); }catch(e){ authErr(e); } };
 $('forgot').onclick=async()=>{ const f=await window.__fb(); const em=$('em').value.trim(); if(!em){ $('err').textContent='Type your email first.'; return; } try{ await f.A.sendPasswordResetEmail(f.auth,em); $('err').textContent='Reset link sent — check your email.'; }catch(e){ authErr(e); } };
@@ -568,11 +573,12 @@ function renderHome(){
     <span class="go">Open binder →</span></div></button>`}).join('')+`<button class="addset" id="addSet"><span><b>${ids.length?'Add a set':'Pick your sets'}</b>Choose what you're collecting</span></button>`;
 }
 let pkSel=null;
-function openPick(){ pkSel=new Set(mine()||defaultMine());
+function openPick(){ $('pkSign').hidden=!!user; pkSel=new Set(mine()||defaultMine());
  const card=([id,s])=>`<button class="pk" data-pk="${id}" aria-pressed="${pkSel.has(id)}" data-q="${esc(fold(s.title+' '+s.sp+' '+s.lg))}"><img src="${s.img}" alt=""><b>${esc(s.title)}</b><small>${esc(s.lg)}</small></button>`;
  $('pkCats').innerHTML=CATS.map(c=>`<button data-jump="${c.id}">${esc(c.name)}</button>`).join(''); $('pkQ').value='';
  $('pkList').innerHTML=CATS.map(c=>`<section class="pk-cat" id="pkc-${c.id}"><h4>${esc(c.name)}</h4>${c.subs.map(sp=>{ const L=Object.entries(SETS).filter(([,s])=>s.sp===sp); return L.length?`<div class="pk-sub"><div class="pk-sp">${esc(sp)}</div><div class="pk-grid">${L.map(card).join('')}</div></div>`:''; }).join('')}</section>`).join('')+'<p class="pk-none" hidden>No set by that name yet. Ask for it on the channel and it can be added.</p>';
  $('pick').hidden=false; }
+$('pkSign').onclick=()=>{ $('pick').hidden=true; $('err').textContent=''; $('sheet').hidden=false; };
 $('pkCats').onclick=e=>{ const b=e.target.closest('[data-jump]'); if(b) $('pkc-'+b.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'}); };
 $('pkQ').oninput=()=>{ const v=fold($('pkQ').value.trim()); let any=0; document.querySelectorAll('#pkList .pk').forEach(p=>{ const ok=!v||p.dataset.q.includes(v); p.hidden=!ok; if(ok) any=1; }); document.querySelectorAll('#pkList .pk-sub').forEach(d=>d.hidden=![...d.querySelectorAll('.pk')].some(p=>!p.hidden)); document.querySelectorAll('#pkList .pk-cat').forEach(d=>d.hidden=![...d.querySelectorAll('.pk')].some(p=>!p.hidden)); document.querySelector('#pkList .pk-none').hidden=!!any; };
 $('pkList').onclick=e=>{ const b=e.target.closest('[data-pk]'); if(!b) return; const id=b.dataset.pk; if(pkSel.has(id)) pkSel.delete(id); else pkSel.add(id); b.setAttribute('aria-pressed',pkSel.has(id)); };
@@ -714,10 +720,10 @@ function photoWork(set){ const P=phs(set); let up=0,down=0,del=0; for(const [k,v
 function photoBar(){ if(!cur) return; const w=photoWork(cur); const bar=$('pbar');
  if(!googleUser()){ bar.hidden=true; return; }
  if(w.up+w.del){ $('pbarTxt').textContent=`${w.up} card photo${w.up===1?'':'s'} not backed up to your Google Drive yet.`; $('pbarBtn').textContent='Back up now'; bar.hidden=false; }
- else if(w.down){ $('pbarTxt').textContent=`${w.down} of your card photos are in Google Drive.`; $('pbarBtn').textContent='Load them'; bar.hidden=false; }
+ else if(w.down){ $('pbarTxt').textContent=`${w.down} of your card photos are in Google Drive.`; $('pbarBtn').textContent='Load them'; bar.hidden=false; if(tok&&Date.now()<tokExp&&!autoTried.has(cur)){ autoTried.add(cur); syncPhotos(cur,true); } }
  else bar.hidden=true; }
 let syncing=false;
-async function syncPhotos(set){ if(syncing||!googleUser()) return; syncing=true; $('pbarBtn').textContent='Working…';
+async function syncPhotos(set,quiet){ if(syncing||!googleUser()) return; syncing=true; if(!quiet) $('pbarBtn').textContent='Working…'; let got=0;
  try{ await driveToken(); const P=phs(set);
   // rebuild missing links from Drive (photos on a new phone, or an old checklist)
   try{ const folder=await driveFolder(); let pt='',n=0; do{ const q=encodeURIComponent(`'${folder}' in parents and trashed=false`); const l=await (await gapi(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=nextPageToken,files(id,appProperties,modifiedTime)&pageSize=1000${pt?'&pageToken='+pt:''}`)).json();
@@ -726,12 +732,17 @@ async function syncPhotos(set){ if(syncing||!googleUser()) return; syncing=true;
   for(const [k,v] of Object.entries({...P})){
    if(v.del){ await deleteRemote(set,k); continue; }
    if(v.pending){ if(PURL.has(set+'::'+k)) await uploadPhoto(set,k); continue; }
-   if(v.id&&!PURL.has(set+'::'+k)){ const r=await gapi(`https://www.googleapis.com/drive/v3/files/${v.id}?alt=media`); if(r.ok){ const b=await r.blob(); await pPut(set+'::'+k,b); PURL.set(set+'::'+k,URL.createObjectURL(b)); } else if(r.status===404){ delete P[k]; save(); } }
+   if(v.id&&!PURL.has(set+'::'+k)){ const r=await gapi(`https://www.googleapis.com/drive/v3/files/${v.id}?alt=media`); if(r.ok){ const b=await r.blob(); await pPut(set+'::'+k,b); PURL.set(set+'::'+k,URL.createObjectURL(b)); got++; } else if(r.status===404){ delete P[k]; save(); } }
   }
-  toast('Card photos synced with Google Drive'); }
- catch(e){ console.warn(e); toast('Google Drive didn\'t allow it. Try again.'); }
+  if(!quiet) toast('Card photos synced with Google Drive'); else if(got) toast(`${got} card photo${got===1?'':'s'} loaded from Google Drive`); }
+ catch(e){ console.warn(e); if(!quiet) toast('Google Drive didn\'t allow it. Try again.'); }
  syncing=false; if(cur===set){ renderSet(true); photoBar(); } }
 $('pbarBtn').onclick=()=>syncPhotos(cur);
+let autoRun=false; const autoTried=new Set();
+async function autoPhotos(){ // right after sign-in we already have Drive access, so bring photos back without a tap
+ if(autoRun||!googleUser()||!tok||Date.now()>tokExp) return; autoRun=true;
+ try{ for(const set of (mine()||[])){ if(!SETS[set]||!data[set]) continue; await loadPhotos(set); await syncPhotos(set,true); } }catch(e){ console.warn(e); }
+ autoRun=false; }
 /* --- share image --- */
 let shFmt='story', shBlob=null;
 const loadImg=src=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; });
