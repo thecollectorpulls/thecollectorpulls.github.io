@@ -85,6 +85,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   <button class="acct" id="acctBtn"><i></i><span id="acctTxt">Sign in to save</span></button>
  </div>
  <div class="hero"><h1>Build the <span class="foiltext">whole set.</span></h1><p>Pick your box. Tap a pocket to slide a card in. Every card, numbered, base first.</p></div>
+ <div class="ovw" id="ovw" hidden></div>
  <div class="mine"><span>My collection</span><span style="display:flex;gap:8px"><button class="pill" id="reorderBtn">Reorder</button><button class="pill" id="editMine">Choose sets</button></span></div>
  <div class="sets" id="sets"></div>
  <div class="inst" id="inst" hidden></div>
@@ -247,6 +248,62 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .pk-cats{display:flex;gap:8px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.pk-cats::-webkit-scrollbar{display:none}
 .pk-cats button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600}
 .pk-cat{scroll-margin-top:110px}.pk-cat h4{font-family:var(--head);font-weight:400;font-size:24px;letter-spacing:.03em;text-transform:uppercase;margin:22px 0 2px}
+.ovw{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:0 0 16px}
+.ovw div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px}
+.ovw b{display:block;font-family:var(--head);font-weight:400;font-size:24px;letter-spacing:.02em;line-height:1.05}
+.ovw small{color:var(--mute);font-size:11.5px}
+.set img.logo{transform:none;object-fit:contain;max-height:150px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+img.mono{filter:invert(1) drop-shadow(0 6px 12px rgba(0,0,0,.4))!important}
+.pk-find{display:block;width:100%;margin:8px 0 2px;padding:11px 14px;border-radius:12px;border:1.5px dashed #3a3a46;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:13.5px;text-align:left}
+.catbox{max-height:92vh;display:flex;flex-direction:column}
+#catList{overflow:auto;flex:1;min-height:200px;margin:4px -6px 6px;padding:0 6px}
+.catrow{display:flex;align-items:center;gap:12px;width:100%;padding:9px 6px;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}
+.catrow img,.catrow .ph{width:54px;height:38px;object-fit:contain;flex:none}
+.catrow .ph{border-radius:8px;background:var(--panel2)}
+.catrow>span{flex:1;min-width:0}.catrow b{display:block;font-size:14px}.catrow small{color:var(--mute);font-size:12px}
+.catrow em{font-style:normal;font-weight:800;font-size:12px;padding:7px 12px;border-radius:999px;background:var(--ink);color:#0b0b0f;flex:none}
+.catrow:disabled em{background:var(--panel2);color:var(--mute)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+.mgrid button{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 12px;text-align:left;color:var(--ink);font:inherit;min-height:74px}
+.mgrid b{display:block;font-size:14px;margin-bottom:3px}.mgrid small{color:var(--mute);font-size:11.5px;line-height:1.3;display:block}
+.fsel{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px;font:inherit;font-size:15px;margin-bottom:8px}
+label.chk{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--mute);margin:4px 0 6px}
+label.chk input{width:20px;height:20px;margin:0;accent-color:#7dffb0}
+.sheet .msg{min-height:18px;font-size:13px;color:#7dffb0;margin:4px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.money{position:relative;display:block}.money span{position:absolute;left:12px;top:13px;color:var(--mute);font-size:15px}.money input{padding-left:30px}
+#plSh .box{max-height:94vh;overflow:auto}
+.plsum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.plsum div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+.plsum b{display:block;font-size:15px}.plsum small{color:var(--mute);font-size:11px}
+.plsum .up b,.plrow .up{color:#7dffb0}.plsum .down b,.plrow .down{color:#ff8a8a}
+.plrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.plrow small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
+.plrow .r{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.plrow .r em{font-style:normal;font-weight:800;font-size:12px}
+.plrow button{background:none;border:0;color:var(--mute);font:inherit;font-size:12px;padding:2px 0}
+.plrow button.arm{color:#ff8a8a;font-weight:800}
+.plform{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.plform h4{margin:0 0 8px;font-size:14px}
+.plform input{margin-bottom:8px}
+.note{display:block;color:var(--mute);font-size:11.5px;margin-top:8px}
+.gsel{display:flex;gap:6px}.gsel select{height:36px;border-radius:9px;border:1px solid var(--line);background:#1d1d26;color:var(--ink);font:inherit;font-size:14px;padding:0 8px}
+#vwWant{margin-top:8px}#vwWant.on{background:rgba(255,206,84,.14);color:#ffd36b;border:1px solid rgba(255,206,84,.4)}
+.k .star{color:#ffd36b;margin-right:2px}
+.k .gr{position:absolute;bottom:6px;right:6px;background:#fff;color:#111;font-size:8.5px;font-weight:900;padding:2px 5px;border-radius:4px;letter-spacing:.02em;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+#trade{padding:calc(14px + var(--safe-t)) 16px 40px;max-width:900px;margin:0 auto}
+.trhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.trhead h2{font-size:30px;text-transform:uppercase;margin:0}.trhead small{color:var(--mute)}
+.trmatch{background:rgba(125,255,176,.08);border:1px solid rgba(125,255,176,.35);color:#d3f7e2;border-radius:14px;padding:12px 14px;font-size:13.5px;margin:0 0 14px}
+.trs{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+.trs header{display:flex;gap:12px;align-items:center;margin-bottom:6px}.trs header img{width:56px;height:56px;object-fit:contain}
+.trs h3{font-size:22px;text-transform:uppercase;margin:0}.trs header small{color:var(--mute);font-size:12px}
+.trs h4{font-size:13px;margin:12px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}.trs h4 em{font-style:normal;color:var(--ink);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:5px 9px;border-radius:999px;background:#1d1d26;border:1px solid var(--line)}
+.chip.hit{background:rgba(125,255,176,.15);border-color:rgba(125,255,176,.6);color:#c9ffdf;font-weight:700}
+.chip.want{border-color:rgba(255,206,84,.5)}
+.chips .none{color:var(--mute);font-size:12.5px}
+.trcta{display:block;text-align:center;margin:20px auto 0;padding:14px;border-radius:14px;background:var(--ink);color:#0b0b0f;font-weight:800;text-decoration:none;max-width:420px}
 .pk-signin{display:block;width:100%;margin:2px 0 10px;padding:11px 14px;border-radius:12px;border:1px solid rgba(125,255,176,.35);background:rgba(125,255,176,.07);color:#d3f7e2;font:inherit;font-size:13.5px;text-align:left}.pk-signin b{color:#7dffb0}
 .pk-none{color:var(--mute);text-align:center;margin:24px 0}
 .pk-sp{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
@@ -261,6 +318,12 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .pk[aria-pressed=true]::after{content:"✓";border:0;background:var(--ink);color:#0b0b0f;font-size:12px;font-weight:800;display:grid;place-items:center}
 .pick .btn{position:sticky;bottom:0;margin-top:16px}
 </style>
+<section id="trade" hidden>
+ <div class="trhead"><button class="back" id="trHome" aria-label="Go to the app">←</button><div><h2 id="trTitle">Trade binder</h2><small id="trWhen"></small></div></div>
+ <p class="trmatch" id="trMatch"></p>
+ <div id="trBody"></div>
+ <a class="trcta" href="./">Track your own collection free →</a>
+</section>
 <section id="set" hidden>
  <div class="shead">
   <div class="row">
@@ -274,12 +337,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
  <div class="wrap">
   <div class="tools" id="tools">
    <input id="q" type="search" placeholder="Search player, team or #" aria-label="Search cards">
-   <div class="seg" id="filter"><button data-f="all" aria-pressed="true">All</button><button data-f="need" aria-pressed="false">Need</button><button data-f="have" aria-pressed="false">Have</button><button data-f="dupe" aria-pressed="false">Extras</button></div>
+   <div class="seg" id="filter"><button data-f="all" aria-pressed="true">All</button><button data-f="need" aria-pressed="false">Need</button><button data-f="have" aria-pressed="false">Have</button><button data-f="dupe" aria-pressed="false">Extras</button><button data-f="want" aria-pressed="false">★ Chase</button></div>
+   <button class="icon" id="qaBtn">Quick add</button>
    <button class="icon" id="dupeBtn" aria-pressed="false">Mark extras</button>
    <button class="icon" id="photoBtn" aria-pressed="false">Add photos</button>
    <button class="icon" id="valBtn" aria-pressed="false">Values</button>
-   <button class="icon" id="shareBtn">Share progress</button>
-   <button class="icon" id="copyNeed">Copy list</button>
+   <button class="icon" id="moreBtn">More</button>
+   <button class="icon" id="shareBtn" hidden>Share progress</button>
+   <button class="icon" id="copyNeed" hidden>Copy list</button>
   </div>
   <div class="dbar cambar" id="cbar" hidden><b>Adding photos.</b> Tap a card to snap it. Tap a card that has a photo to see it bigger, retake or remove it.</div>
   <div class="dbar vbar" id="vbar" hidden><div><b>Values.</b> Tap a card to see what it actually sold for on eBay.</div><div class="vrow" id="vrow" hidden><span id="vTxt"></span><span class="vact"><span class="seg vcur" id="vCur"><button data-c="USD">USD</button><button data-c="CAD">CAD</button></span><button id="vRef">Refresh</button></span></div></div>
@@ -337,6 +402,70 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   <button class="btn pri" id="pkDone">Done</button>
  </div>
 </div>
+<div class="sheet" id="moreSh" hidden>
+ <div class="box" role="dialog" aria-labelledby="mT">
+  <h3 id="mT">More</h3>
+  <div class="mgrid">
+   <button data-m="share"><b>Share progress</b><small>Image for Instagram or TikTok</small></button>
+   <button data-m="trade"><b>Trade link</b><small>Send your needs and extras</small></button>
+   <button data-m="packs"><b>Pack log</b><small>What you spent vs pulled</small></button>
+   <button data-m="copy"><b>Copy a list</b><small>Paste into a DM or comment</small></button>
+   <button data-m="csv"><b>Export spreadsheet</b><small>Every set, as a CSV file</small></button>
+   <button data-m="print" id="mPrint"><b>Print checklist</b><small>This set, with checkboxes</small></button>
+   <button data-m="remove" id="mRemove" hidden><b>Remove this set</b><small>Take it off your app</small></button>
+  </div>
+  <button class="link" id="mClose">Close</button>
+ </div>
+</div>
+<div class="sheet" id="qaSh" hidden>
+ <div class="box" role="dialog" aria-labelledby="qaT">
+  <h3 id="qaT">Quick add</h3>
+  <p>Type the card numbers you pulled, separated by spaces. Ranges work too, like 10-15.</p>
+  <select id="qaSec" class="fsel" aria-label="Which cards"></select>
+  <input id="qaIn" placeholder="e.g. 4 17 88 102" autocomplete="off" inputmode="text" aria-label="Card numbers">
+  <label class="chk"><input type="checkbox" id="qaX" checked> Already have it? Count it as an extra</label>
+  <div class="msg" id="qaMsg"></div>
+  <button class="btn pri" id="qaGo">Add cards</button>
+  <button class="link" id="qaClose">Close</button>
+ </div>
+</div>
+<div class="sheet" id="plSh" hidden>
+ <div class="box" role="dialog" aria-labelledby="plT">
+  <h3 id="plT">Pack log</h3>
+  <div class="plsum" id="plSum"></div>
+  <div id="plList"></div>
+  <div class="plform">
+   <h4>Log a pack or box</h4>
+   <div class="row2"><select id="plProd" class="fsel" aria-label="What you opened"></select><label class="money"><span id="plCur">$</span><input id="plCost" inputmode="decimal" placeholder="Paid" aria-label="What you paid"></label></div>
+   <select id="plSec" class="fsel" aria-label="Which cards"></select>
+   <input id="plNums" placeholder="Card numbers you pulled (optional)" autocomplete="off" aria-label="Card numbers">
+   <div class="row2"><input id="plVal" inputmode="decimal" placeholder="Value of hits (optional)" aria-label="Value of hits"><input id="plNoteIn" placeholder="Note (optional)" aria-label="Note"></div>
+   <div class="msg" id="plMsg"></div>
+   <button class="btn pri" id="plAdd">Log it</button>
+   <small class="note" id="plNote"></small>
+  </div>
+  <button class="link" id="plClose">Close</button>
+ </div>
+</div>
+<div class="sheet" id="trSh" hidden>
+ <div class="box" role="dialog" aria-labelledby="trT">
+  <h3 id="trT">Trade link</h3>
+  <p>Makes a link that shows what you need and what you have to trade, across all your sets. Anyone can open it, no app needed. Make a new link whenever your binder changes.</p>
+  <input id="tnName" placeholder="Your name (optional)" autocomplete="off" aria-label="Your name">
+  <div class="msg" id="trMsg"></div>
+  <button class="btn pri" id="trGo">Share link</button>
+  <button class="btn sec" id="trCopy">Copy link</button>
+  <button class="link" id="trClose">Close</button>
+ </div>
+</div>
+<div class="sheet" id="catSh" hidden>
+ <div class="box catbox" role="dialog" aria-labelledby="catT">
+  <h3 id="catT">Find a set</h3>
+  <input id="catQ" type="search" placeholder="Search by set name" autocomplete="off" aria-label="Search sets">
+  <div id="catList"></div>
+  <button class="link" id="catClose">Done</button>
+ </div>
+</div>
 <div class="sheet" id="copySh" hidden>
  <div class="box" role="dialog" aria-labelledby="cpT">
   <h3 id="cpT">Copy a list</h3>
@@ -374,7 +503,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   <img id="vwImg" alt="">
   <button class="vw-ph" id="vwNoPh" type="button"><b>＋</b>Add a photo of this card</button>
   <div class="vw-row"><span>Copies</span><span class="vw-step"><button id="vwMinus" aria-label="One less copy">−</button><b id="vwCnt">1</b><button id="vwPlus" aria-label="One more copy">+</button></span></div>
+  <div class="vw-row" id="vwGrade"><span>Grade</span><span class="gsel"><select id="gCo" aria-label="Grading company"></select><select id="gVal" aria-label="Grade"></select></span></div>
   <div class="vw-btns"><button class="btn pri" id="vwRe">Retake photo</button><button class="btn sec" id="vwVal">Check value</button></div>
+  <button class="btn sec" id="vwWant">☆ Add to chase list</button>
   <button class="btn sec" id="vwDel">Remove photo</button>
   <small id="vwNote"></small>
   <button class="vw-rm" id="vwRm">Remove from my collection</button>
@@ -491,7 +622,8 @@ function teamInfo(t){ if(!t) return null; const T=window.TEAMS||{}; const k=Obje
 function light(hex){ const n=parseInt(hex.slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>170; }
 async function loadSet(set){
  if(data[set]) return data[set];
- const raw=await (await fetch(SETS[set].file)).json();
+ let raw; if(SETS[set].custom){ raw=await cacheGet(set); if(!raw){ try{ raw=await buildCustom(SETS[set].src,SETS[set].sid); await cachePut(set,raw); }catch(e){ console.warn(e); return data[set]={secs:[],err:1}; } } }
+ else raw=await (await fetch(SETS[set].file)).json();
  const T=SETS[set].tcg; const secs=raw.s.map(s=>({h:s.h,cat:cat(set,s.h,s.k),cards:s.c.map(([n,pi,rc])=>{ if(T){ const [p,code]=raw.P[pi].split(' | '); const r=RAR[code]||[code||'','#3a3a46','#22222b']; return {k:s.h+'|'+n,n,p,t:r[0],ab:code||'',a:r[1],b:r[2],rc:0}; } const parts=raw.P[pi].split(' - ');const p=parts[0],t=parts[1]||'';const pal=SETS[set].pal; const ti=teamInfo(t)||teamInfo(t.split('/')[0])||(pal?['',pal[0],pal[1]]:['', '#3a3a46','#22222b']);return {k:s.h+'|'+n,n,p,t,ab:ti[0]||(t?t.slice(0,3).toUpperCase():''),a:ti[1],b:ti[2],rc,yg:s.h==='Base Young Guns'}})}));
  return data[set]={secs};
 }
@@ -513,12 +645,17 @@ function merge(a,b){ // union of both, so nothing is ever lost
  const out={}; const pa=(a||{})._p, pb=(b||{})._p, has=p=>p&&Array.isArray(p.mine)&&p.mine.length;
  const used=x=>Object.keys(x||{}).some(k=>k[0]!=='_'&&x[k]&&Object.keys(x[k].cards||{}).length); // a phone that hasn't collected anything yet
  if(pa||pb){ if(has(pa)&&!has(pb)) out._p=pa; else if(has(pb)&&!has(pa)) out._p=pb; else if(has(pa)&&has(pb)&&used(a)!==used(b)){ const [k,o]=used(a)?[pa,pb]:[pb,pa]; out._p={mine:[...k.mine,...o.mine.filter(x=>!k.mine.includes(x))],t:Math.max(k.t||0,o.t||0)}; } else out._p=((pa&&pa.t)||0)>=((pb&&pb.t)||0)?(pa||pb):pb; }
- for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])){ if(k==='_t'||k==='_p'||k==='_drive') continue;
+ for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])){ if(k[0]==='_') continue;
   const x=(a||{})[k]||{cards:{},parallels:[]}, y=(b||{})[k]||{cards:{},parallels:[]};
   const ids=new Set(); const pars=[...(x.parallels||[]),...(y.parallels||[])].filter(p=>!ids.has(p.id)&&ids.add(p.id));
   const cards={...x.cards}; for(const [c,v] of Object.entries(y.cards||{})) cards[c]=Math.max(cards[c]||0,v);
   const photos={...(x.photos||{})}; for(const [c,v] of Object.entries(y.photos||{})){ const a=photos[c]; if(!a||(v.t||0)>(a.t||0)||(!a.id&&v.id&&(v.t||0)>=(a.t||0))) photos[c]=v; }
-  out[k]={cards,parallels:pars,photos}; }
+  const want={...(x.want||{})}; for(const [c,v] of Object.entries(y.want||{})) if(Math.abs(v)>Math.abs(want[c]||0)) want[c]=v;
+  const grade={...(x.grade||{})}; for(const [c,v] of Object.entries(y.grade||{})) if(!grade[c]||(v.t||0)>(grade[c].t||0)) grade[c]=v;
+  const pk={}; for(const p of [...(x.packs||[]),...(y.packs||[])]){ const o=pk[p.id]; if(!o||(p.del&&!o.del)) pk[p.id]=p; }
+  out[k]={cards,parallels:pars,photos,want,grade,packs:Object.values(pk)}; }
+ const ca=(a||{})._custom||{}, cb=(b||{})._custom||{}; if(Object.keys(ca).length||Object.keys(cb).length){ out._custom={...ca}; for(const [id,m] of Object.entries(cb)) if(!out._custom[id]||(m.t||0)>(out._custom[id].t||0)) out._custom[id]=m; }
+ const na=(a||{})._name, nb=(b||{})._name; if(na||nb) out._name=na||nb;
  const da=(a||{})._drive, db2=(b||{})._drive; if(da||db2) out._drive=da||db2;
  return out;
 }
@@ -533,6 +670,7 @@ async function initAuth(){
   try{
    const ref=f.F.doc(f.db,'users',u.uid); const snap=await f.F.getDoc(ref);
    if(snap.exists()){ const remote=JSON.parse(snap.data().state||'{}'); state=merge(remote,state); }
+   regAllCustom(); for(const id of Object.keys(SETS)) if(!data[id]) await loadSet(id).catch(()=>{});
    save(); await pushCloud(); if(!$('pick').hidden&&mine()&&mine().length) $('pick').hidden=true; refresh(); autoPhotos();
    unsub=f.F.onSnapshot(ref,s=>{ if(s.metadata.hasPendingWrites||!s.exists()) return; const r=JSON.parse(s.data().state||'{}'); if((r._t||0)>(state._t||0)){ state=r; try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){} refresh(); } });
   }catch(e){ console.warn(e); }
@@ -562,26 +700,27 @@ function renderHome(){
  const ids=mine()||defaultMine();
  $('reorderBtn').hidden=ids.length<2; $('reorderBtn').setAttribute('aria-pressed',reorder); $('reorderBtn').textContent=reorder?'Done':'Reorder';
  if(reorder&&ids.length>1){ $('sets').classList.add('rlist'); $('sets').innerHTML='<p class="rhint">Drag the handle to move a set. Top of the list shows first.</p>'+ids.map(id=>`<div class="ritem" data-rid="${id}"><img src="${SETS[id].img}" alt=""><div><b>${esc(SETS[id].title)}</b><small>${esc(SETS[id].lg)}</small></div><span class="grip" aria-label="Drag to move"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg></span></div>`).join(''); return; }
- $('sets').classList.remove('rlist');
+ $('sets').classList.remove('rlist'); renderOverview();
  $('sets').innerHTML=ids.map(id=>[id,SETS[id]]).map(([id,s])=>{
   const [bh,bt]=data[id]?counts(id,'base'):[0,s.baseN]; const [ah,at]=data[id]?counts(id):[0,0]; const p=bt?Math.round(bh/bt*100):0;
   return `<button class="set" data-set="${id}" style="--c1:${s.c1};--c2:${s.c2}">
-   <img src="${s.img}" alt="${esc(s.title)} box">
+   <img src="${s.img}" alt="${esc(s.title)} box" class="${s.logo?'logo':''} ${s.mono?'mono':''}" onerror="this.style.visibility='hidden'">
    <div><div class="lg">${esc(s.lg)}</div><h2>${esc(s.title)}</h2>
     <div class="meta"><div class="ring" style="--p:${p}"><span>${p}%<small>BASE</small></span></div>
     <div class="nums"><b>${bh}</b> / ${bt} base<br><b>${ah}</b> / ${at} total${extras(id)?`<br><span class="tr">${extras(id)} to trade</span>`:''}</div></div>
-    <span class="go">Open binder →</span></div></button>`}).join('')+`<button class="addset" id="addSet"><span><b>${ids.length?'Add a set':'Pick your sets'}</b>Choose what you're collecting</span></button>`;
+    <span class="go">${data[id]&&data[id].err?'Couldn\'t load. Check connection':'Open binder →'}</span></div></button>`}).join('')+`<button class="addset" id="addSet"><span><b>${ids.length?'Add a set':'Pick your sets'}</b>Choose what you're collecting</span></button>`;
 }
 let pkSel=null;
-function openPick(){ $('pkSign').hidden=!!user; pkSel=new Set(mine()||defaultMine());
- const card=([id,s])=>`<button class="pk" data-pk="${id}" aria-pressed="${pkSel.has(id)}" data-q="${esc(fold(s.title+' '+s.sp+' '+s.lg))}"><img src="${s.img}" alt=""><b>${esc(s.title)}</b><small>${esc(s.lg)}</small></button>`;
+function openPick(keep){ $('pkSign').hidden=!!user; if(keep!==true||!pkSel) pkSel=new Set(mine()||defaultMine());
+ const card=([id,s])=>`<button class="pk" data-pk="${id}" aria-pressed="${pkSel.has(id)}" data-q="${esc(fold(s.title+' '+s.sp+' '+s.lg))}"><img src="${s.img}" alt="" class="${s.mono?'mono':''}" onerror="this.style.visibility='hidden'"><b>${esc(s.title)}</b><small>${esc(s.lg)}</small></button>`;
  $('pkCats').innerHTML=CATS.map(c=>`<button data-jump="${c.id}">${esc(c.name)}</button>`).join(''); $('pkQ').value='';
- $('pkList').innerHTML=CATS.map(c=>`<section class="pk-cat" id="pkc-${c.id}"><h4>${esc(c.name)}</h4>${c.subs.map(sp=>{ const L=Object.entries(SETS).filter(([,s])=>s.sp===sp); return L.length?`<div class="pk-sub"><div class="pk-sp">${esc(sp)}</div><div class="pk-grid">${L.map(card).join('')}</div></div>`:''; }).join('')}</section>`).join('')+'<p class="pk-none" hidden>No set by that name yet. Ask for it on the channel and it can be added.</p>';
+ $('pkList').innerHTML=CATS.map(c=>`<section class="pk-cat" id="pkc-${c.id}"><h4>${esc(c.name)}</h4>${c.subs.map(sp=>{ const L=Object.entries(SETS).filter(([,s])=>s.sp===sp); const g=GAMEOF[sp]; return L.length||g?`<div class="pk-sub"><div class="pk-sp">${esc(sp)}</div><div class="pk-grid">${L.map(card).join('')}</div>${g?`<button class="pk-find" data-find="${g}">＋ Find any ${esc(sp)} set</button>`:''}</div>`:''; }).join('')}</section>`).join('')+'<p class="pk-none" hidden>No set by that name here. For card games, tap Find any set under the game. For sports, ask on the channel and it can be added.</p>';
  $('pick').hidden=false; }
 $('pkSign').onclick=()=>{ $('pick').hidden=true; $('err').textContent=''; $('sheet').hidden=false; };
 $('pkCats').onclick=e=>{ const b=e.target.closest('[data-jump]'); if(b) $('pkc-'+b.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'}); };
 $('pkQ').oninput=()=>{ const v=fold($('pkQ').value.trim()); let any=0; document.querySelectorAll('#pkList .pk').forEach(p=>{ const ok=!v||p.dataset.q.includes(v); p.hidden=!ok; if(ok) any=1; }); document.querySelectorAll('#pkList .pk-sub').forEach(d=>d.hidden=![...d.querySelectorAll('.pk')].some(p=>!p.hidden)); document.querySelectorAll('#pkList .pk-cat').forEach(d=>d.hidden=![...d.querySelectorAll('.pk')].some(p=>!p.hidden)); document.querySelector('#pkList .pk-none').hidden=!!any; };
-$('pkList').onclick=e=>{ const b=e.target.closest('[data-pk]'); if(!b) return; const id=b.dataset.pk; if(pkSel.has(id)) pkSel.delete(id); else pkSel.add(id); b.setAttribute('aria-pressed',pkSel.has(id)); };
+const openPickKeep=()=>openPick(true);
+$('pkList').onclick=e=>{ const f=e.target.closest('[data-find]'); if(f){ openCatalog(f.dataset.find); return; } const b=e.target.closest('[data-pk]'); if(!b) return; const id=b.dataset.pk; if(pkSel.has(id)) pkSel.delete(id); else pkSel.add(id); b.setAttribute('aria-pressed',pkSel.has(id)); };
 $('pkDone').onclick=()=>{ const prev=(mine()||defaultMine()).filter(id=>pkSel.has(id)); state._p={mine:[...prev,...Object.keys(SETS).filter(id=>pkSel.has(id)&&!prev.includes(id))],t:Date.now()}; save(); $('pick').hidden=true; renderHome(); };
 $('pick').onclick=e=>{ if(e.target.id==='pick') $('pkDone').click(); };
 $('editMine').onclick=openPick;
@@ -602,13 +741,13 @@ $('sets').addEventListener('pointerup',endDrag); $('sets').addEventListener('poi
 $('sets').onclick=e=>{ if(reorder) return; if(e.target.closest('#addSet')) return openPick(); const b=e.target.closest('[data-set]'); if(b) location.hash=b.dataset.set;};
 
 /* ---------- binder ---------- */
-const match=x=>{ const h=st(cur).cards[x.k]; if(filt==='have'&&!h) return false; if(filt==='need'&&h) return false; if(filt==='dupe'&&!(h>1)) return false; return !q||(x.n+' '+x.p+' '+x.t).toLowerCase().includes(q); };
+const match=x=>{ const h=st(cur).cards[x.k]; if(filt==='have'&&!h) return false; if(filt==='need'&&h) return false; if(filt==='dupe'&&!(h>1)) return false; if(filt==='want'&&!isWant(cur,x.k)) return false; return !q||(x.n+' '+x.p+' '+x.t).toLowerCase().includes(q); };
 function pocket(x){ const cnt=st(cur).cards[x.k]||0; const on=cnt>0; const img=PURL.get(cur+'::'+x.k);
  return `<button class="k${on?' on':''}${light(x.a)?' light':''}${img?' ph':''}" data-k="${esc(x.k)}" style="--a:${x.a};--b:${x.b}${img?`;--img:url(${img})`:''}" aria-pressed="${on}" aria-label="${esc(x.n+' '+x.p)}">
-  <span class="n">${esc(x.n)}</span>${x.yg?'<span class="tag">YG</span>':x.rc?'<span class="tag">RC</span>':''}
-  <span><span class="p">${esc(x.p)}</span><span class="t" style="display:block">${esc(x.ab)}</span></span>${on?'<span class="chk">✓</span>':''}${cnt>1?`<span class="xt">+${cnt-1}</span>`:''}${dupe&&on?'<span class="minus" data-minus aria-label="Remove a copy">−</span>':''}${(()=>{ const v=priceOf(cur,x.k); return v!=null&&!(photoMode&&!dupe&&!img)&&!(dupe&&on)?`<span class="val">${money(v)}</span>`:''; })()}${photoMode&&!dupe&&!img?'<span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>':''}</button>`; }
+  <span class="n">${isWant(cur,x.k)?'<span class="star">★</span>':''}${esc(String(x.n).replace(/·\d+$/,''))}</span>${x.yg?'<span class="tag">YG</span>':x.rc?'<span class="tag">RC</span>':''}
+  <span><span class="p">${esc(x.p)}</span><span class="t" style="display:block">${esc(x.ab)}</span></span>${on?'<span class="chk">✓</span>':''}${cnt>1?`<span class="xt">+${cnt-1}</span>`:''}${on&&gradeOf(cur,x.k)?`<span class="gr">${esc(gradeOf(cur,x.k))}</span>`:''}${dupe&&on?'<span class="minus" data-minus aria-label="Remove a copy">−</span>':''}${(()=>{ const v=priceOf(cur,x.k); return v!=null&&!(photoMode&&!dupe&&!img)&&!(dupe&&on)?`<span class="val">${money(v)}</span>`:''; })()}${photoMode&&!dupe&&!img?'<span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>':''}</button>`; }
 function header(){
- const S=SETS[cur]; $('q').placeholder=S.tcg?'Search card name, rarity or #':'Search player, team or #'; $('sImg').src=S.img; $('sTitle').textContent=S.title; const ex=extras(cur); $('sSub').textContent=S.lg+(ex?` · ${ex} to trade`:'');
+ const S=SETS[cur]; $('q').placeholder=S.tcg?'Search card name, rarity or #':'Search player, team or #'; $('sImg').src=S.img; $('sImg').className=S.mono?'mono':''; $('sTitle').textContent=S.title; const ex=extras(cur); $('sSub').textContent=S.lg+(ex?` · ${ex} to trade`:'');
  const [h,t]=counts(cur,'base'); $('sPct').textContent=Math.round(h/t*100)+'%'; $('sCnt').textContent=`${h}/${t} base`;
  $('tabs').innerHTML=tabsFor(cur).map(([id,l])=>{ let c=''; if(id==='par') c=st(cur).parallels.length; else { const [a,b]=counts(cur,id); c=b?`${a}/${b}`:''; } return `<button role="tab" data-t="${id}" aria-selected="${id===tab}">${l}<em>${c}</em></button>`; }).join('');
 }
@@ -619,7 +758,7 @@ function renderSet(keep){
  const secs=data[cur].secs.filter(s=>s.cat===tab);
  if(tab==='base'){
   const all=secs.flatMap(s=>s.cards); const vis=all.filter(match);
-  if(!vis.length){ $('body').innerHTML=`<p class="empty">${filt==='dupe'?'No extras here yet. Tap <b>Mark extras</b>, then tap a card you have more than one of.':'Nothing matches.'}</p>`; return; }
+  if(!vis.length){ $('body').innerHTML=`<p class="empty">${filt==='dupe'?'No extras here yet. Tap <b>Mark extras</b>, then tap a card you have more than one of.':filt==='want'?'Your chase list is empty. Press and hold any card, then tap <b>Add to chase list</b>.':'Nothing matches.'}</p>`; return; }
   let html='<div class="pages">';
   if(filt==='all'&&!q){ for(let i=0;i<all.length;i+=9){ const pg=all.slice(i,i+9); const h=pg.filter(x=>st(cur).cards[x.k]).length;
     html+=`<section class="page"><header><b>Page ${i/9+1}</b><span class="${h===pg.length?'full':''}">#${pg[0].n}–${pg[pg.length-1].n} · ${h===pg.length?'Complete':h+'/'+pg.length}</span></header><div class="pockets">${pg.map(pocket).join('')}</div></section>`; } }
@@ -745,7 +884,7 @@ async function autoPhotos(){ // right after sign-in we already have Drive access
  autoRun=false; }
 /* --- share image --- */
 let shFmt='story', shBlob=null;
-const loadImg=src=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; });
+const loadImg=src=>new Promise(r=>{ const i=new Image(); if(/^https?:/.test(src)&&!src.startsWith(location.origin)) i.crossOrigin='anonymous'; i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; });
 function rr(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
 function fitText(g,t,max,size,font){ let s=size; do{ g.font=`${font.replace('$',s)}`; if(g.measureText(t).width<=max) break; s-=4; }while(s>30); return s; }
 async function makeShare(set,fmt){
@@ -827,7 +966,8 @@ function valBar(){ if(!cur) return; const S=SETS[cur]; $('vCur').querySelectorAl
  const P=prices.sets[cur]; $('vrow').hidden=false; if(!P){ $('vTxt').textContent='Getting prices…'; return; }
  const o=st(cur).cards; let tot=0,n=0; for(const [k,c] of Object.entries(o)){ const v=priceOf(cur,k); if(v){ tot+=v*c; n+=c; } }
  const d=new Date(P.t), when=(Date.now()-P.t<864e5&&d.getDate()===new Date().getDate())?'today':d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
- $('vTxt').innerHTML=`Your cards: <b>${money(tot)}</b> · TCGplayer market price, updated ${when}${prices.cur==='CAD'&&prices.fx?' (converted)':''}`; }
+ let fin=0,fm=0; for(const s2 of data[cur].secs) if(s2.cat==='base') for(const c of s2.cards) if(!o[c.k]){ const v=priceOf(cur,c.k); if(v){ fin+=v; fm++; } }
+ $('vTxt').innerHTML=`Your cards: <b>${money(tot)}</b>${fm?` · To finish the main set: <b>${money(fin)}</b> (${fm} card${fm===1?'':'s'})`:''} · TCGplayer market price, updated ${when}${prices.cur==='CAD'&&prices.fx?' (converted)':''}`; }
 async function pool(items,n,fn){ let i=0; await Promise.all(Array.from({length:n},async()=>{ while(i<items.length){ const x=items[i++]; try{ await fn(x); }catch(e){} } })); }
 const getJ=async u=>{ const r=await fetch(u); if(!r.ok) throw new Error(r.status); return r.json(); };
 let fetching=null;
@@ -851,7 +991,7 @@ function ebaySold(k){ const S=SETS[cur], c=cardOf(cur,k), sec=data[cur].secs.fin
  const G={'Pokémon':'Pokemon','Magic: The Gathering':'MTG','One Piece':'One Piece','Yu-Gi-Oh!':'Yugioh','Disney Lorcana':'Lorcana'};
  const extra=sec&&sec.cat!=='base'?' '+nice(sec.h).replace(/\b(Set|Cards?)\b/gi,'').trim():'';
  const qy=S.tcg?`${G[S.sp]||''} ${S.title} ${c.p} ${c.n}`:`${/^\d/.test(yr)?yr:''} ${S.title}${extra} ${c.p} #${c.n}`;
- const url='https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent(qy.replace(/ – /g,' ').replace(/\s+/g,' ').trim())+'&LH_Sold=1&LH_Complete=1&_sop=13';
+ const gq=gradeOf(cur,k); const url='https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent((qy+(gq?' '+gq:'')).replace(/ – /g,' ').replace(/\s+/g,' ').trim())+'&LH_Sold=1&LH_Complete=1&_sop=13';
  if(native) location.href=url; else window.open(url,'_blank','noopener'); }
 /* --- camera --- */
 let camKey=null,stream=null,shotBlob=null;
@@ -947,7 +1087,7 @@ let vwKey=null;
 function openViewer(k){ vwKey=k; const c=cardOf(cur,k), url=PURL.get(cur+'::'+k), n=st(cur).cards[k]||0, v=phs(cur)[k]||{}, pr=priceOf(cur,k);
  $('vwT').textContent=`#${c.n} ${c.p}`; $('vwSub').textContent=[nice(c.sec),SETS[cur].tcg?c.t:'',pr!=null?money(pr):''].filter(Boolean).join(' · ');
  $('vwImg').hidden=!url; if(url) $('vwImg').src=url; $('vwNoPh').hidden=!!url; $('vwRe').textContent=url?'Retake photo':'Add photo'; $('vwDel').hidden=!url;
- $('vwCnt').textContent=n; $('vwRm').classList.remove('arm'); $('vwRm').textContent=n?'Remove from my collection':'Mark as have'; $('vwRm').hidden=false;
+ $('vwCnt').textContent=n; $('vwGrade').hidden=!n; if(n) fillGrade(k); const wnt=isWant(cur,k); $('vwWant').textContent=wnt?'★ On your chase list (tap to remove)':'☆ Add to chase list'; $('vwWant').classList.toggle('on',wnt); $('vwNoPh').hidden=!!url||!n; $('vwRe').hidden=!n&&!url; document.querySelector('.vw-row:not(#vwGrade)').hidden=!n; $('vwRm').classList.remove('arm'); $('vwRm').textContent=n?'Remove from my collection':'Mark as have'; $('vwRm').hidden=false;
  $('vwNote').textContent=!url?'':googleUser()?(v.id&&!v.pending?'Photo backed up to your Google Drive, in the Collector Checklist folder.':'Photo saved on this phone, not backed up to Drive yet.'):'Photo saved on this phone only. Sign in with Google to back it up to your own Google Drive.';
  $('viewer').hidden=false; }
 function vwRefresh(){ const k=vwKey; renderSet(true); header(); if(!$('viewer').hidden&&k) openViewer(k); }
@@ -966,6 +1106,185 @@ $('vwRm').onclick=()=>{ const o=st(cur).cards, k=vwKey, b=$('vwRm');
 $('vwDel').onclick=async()=>{ const k=vwKey,set=cur; $('viewer').hidden=true; await pDel(set+'::'+k); const u=PURL.get(set+'::'+k); if(u) URL.revokeObjectURL(u); PURL.delete(set+'::'+k);
  const P=phs(set); if(P[k]&&P[k].id){ P[k]={id:P[k].id,del:1,t:Date.now()}; save(); if(googleUser()&&tok) await deleteRemote(set,k); } else { delete P[k]; save(); } renderSet(true); photoBar(); toast('Photo removed'); };
 
+/* ---------- any card game set (custom sets from free card databases) ---------- */
+const GAMES={pk:{name:'Pokémon',c1:'#ffcb05',c2:'#3b4cca'},mtg:{name:'Magic: The Gathering',c1:'#f2c94c',c2:'#6a4cff'},op:{name:'One Piece',c1:'#e9e9ee',c2:'#c8102e'},ygo:{name:'Yu-Gi-Oh!',c1:'#c9a24a',c2:'#8b1a1a'},lor:{name:'Disney Lorcana',c1:'#f4c542',c2:'#6b3fa0'}};
+const GAMEOF={'Pokémon':'pk','Magic: The Gathering':'mtg','One Piece':'op','Yu-Gi-Oh!':'ygo','Disney Lorcana':'lor'};
+function textTile(title,g){ const G=GAMES[g]; const w=title.length>16?title.split(' ').reduce((a,x)=>{ const l=a[a.length-1]; if(l&&(l+' '+x).length<=14) a[a.length-1]=l+' '+x; else a.push(x); return a; },[]):[title];
+ const ls=w.slice(0,4).map((t,i)=>`<text x="150" y="${210-(w.length-1)*24+i*48}" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="42" fill="#fff">${esc(t.toUpperCase())}</text>`).join('');
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" viewBox="0 0 300 420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${G.c2}"/><stop offset="1" stop-color="#0b0b10"/></linearGradient></defs><rect x="4" y="4" width="292" height="412" rx="22" fill="url(#g)" stroke="${G.c1}" stroke-width="6"/><text x="150" y="70" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="20" letter-spacing="3" fill="${G.c1}">${esc(G.name.toUpperCase())}</text>${ls}</svg>`;
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }
+function regCustom(id,m){ const G=GAMES[m.src]; SETS[id]={custom:1,src:m.src,sid:m.sid,title:m.title,lg:m.lg||G.name,sp:G.name,c1:G.c1,c2:G.c2,tcg:1,img:m.img||textTile(m.title,m.src),logo:!!m.img,mono:m.src==='mtg',baseN:m.n||0,price:{src:m.src,id:m.sid}}; }
+function regAllCustom(){ for(const [id,m] of Object.entries(state._custom||{})) if(!m.del&&!SETS[id]) regCustom(id,m); }
+const CUSTOM_CACHE='collector-custom-v1';
+async function cacheGet(id){ try{ const c=await caches.open(CUSTOM_CACHE); const r=await c.match('/custom/'+id); return r?await r.json():null; }catch(e){ try{ return JSON.parse(localStorage.getItem('cc-'+id)||'null'); }catch(_){ return null; } } }
+async function cachePut(id,raw){ try{ const c=await caches.open(CUSTOM_CACHE); await c.put('/custom/'+id,new Response(JSON.stringify(raw),{headers:{'content-type':'application/json'}})); }catch(e){ try{ localStorage.setItem('cc-'+id,JSON.stringify(raw)); }catch(_){} } }
+function rawBuilder(){ const P=[],idx={},secs=[],by={}; const pi=(n,c)=>{ const k=n+' | '+(c||''); if(!(k in idx)){ idx[k]=P.length; P.push(k); } return idx[k]; };
+ return { add(h,k,n,name,code){ if(!by[h]){ by[h]={h,k,c:[]}; secs.push(by[h]); } if(by[h].c.some(c=>c[0]===n)) n=n+'·'+by[h].c.length; by[h].c.push([n,pi(name,code),0]); }, done(){ secs.sort((a,b)=>(a.k==='base'?0:1)-(b.k==='base'?0:1)); return {P,s:secs}; } }; }
+const nkey=n=>{ const m=String(n).match(/^(\D*)(\d+)(.*)$/); return m?[m[1],+m[2],m[3]]:[String(n),0,'']; };
+const ncmp=(a,b)=>{ const x=nkey(a),y=nkey(b); return x[0].localeCompare(y[0])||x[1]-y[1]||x[2].localeCompare(y[2]); };
+async function buildCustom(src,sid){ const b=rawBuilder();
+ if(src==='pk'){ const s=await getJ(`https://api.tcgdex.net/v2/en/sets/${encodeURIComponent(sid)}`); const off=(s.cardCount&&s.cardCount.official)||0;
+  const cards=[...(s.cards||[])].sort((a,b)=>ncmp(a.localId,b.localId));
+  for(const c of cards){ const n=c.localId; if(/^\d+$/.test(n)&&(!off||+n<=off)) b.add('Main Set','base',n,c.name,''); else b.add('Secret Rares','ins',n,c.name,''); } }
+ else if(src==='mtg'){ let u=`https://api.scryfall.com/cards/search?q=e%3A${encodeURIComponent(sid)}&unique=prints&order=set&include_extras=true&include_variations=true`; const cards=[];
+  while(u){ const j=await getJ(u); cards.push(...j.data); u=j.has_more?j.next_page:null; if(u) await new Promise(r=>setTimeout(r,110)); }
+  const sec=c=>{ const fe=c.frame_effects||[],pt=c.promo_types||[]; if(pt.includes('surgefoil')) return ['Surge Foil','ins']; if(pt.some(p=>/poster|bundle|buyabox|promo/.test(p))) return ['Promo','ins']; if(c.border_color==='borderless') return ['Borderless','var']; if(fe.includes('showcase')) return ['Showcase','var']; if(fe.includes('extendedart')) return ['Extended Art','var']; if(c.full_art&&!/Basic Land/.test(c.type_line||'')) return ['Full Art','var']; return null; };
+  const num=cards.filter(c=>/^\d+$/.test(c.collector_number)).sort((a,b)=>a.collector_number-b.collector_number); let n=0; for(const c of num){ if(+c.collector_number===n+1&&!sec(c)) n++; else if(+c.collector_number>n+1) break; }
+  for(const c of cards.sort((a,b)=>ncmp(a.collector_number,b.collector_number))){ const R=(c.rarity||'c')[0].toUpperCase(); const isB=/^\d+$/.test(c.collector_number)&&+c.collector_number<=n;
+   if(isB) b.add('Main Set','base',c.collector_number,c.name,R); else { const s=sec(c)||['Special','ins']; b.add(s[0],s[1],c.collector_number,c.name,R); } } }
+ else if(src==='ygo'){ const j=await getJ(`https://db.ygoprodeck.com/api/v7/cardinfo.php?cardset=${encodeURIComponent(sid)}`); const rows=[];
+  for(const c of j.data) for(const x of c.card_sets||[]) if(x.set_name===sid) rows.push({num:x.set_code.split(/-(?:[A-Z]{2})?/).pop(),name:c.name,r:(x.set_rarity_code||'').replace(/[()]/g,'')||x.set_rarity});
+  rows.sort((a,b)=>ncmp(a.num,b.num)); const seen=new Set(); const RN={StR:'Starlight Rares',QCScR:'Quarter Century Secret Rares',ScR:'Secret Rare Versions',UR:'Ultra Rare Versions',SR:'Super Rare Versions',CR:'Collector\'s Rares',PScR:'Prismatic Secret Rares'};
+  for(const r of rows){ if(!seen.has(r.num)){ seen.add(r.num); b.add('Main Set','base',r.num,r.name,r.r); } else b.add(RN[r.r]||(r.r+' Versions'),/StR|QCScR|CR|PScR/.test(r.r)?'ins':'var',r.num,r.name,r.r); } }
+ else if(src==='lor'){ const j=await getJ(`https://api.lorcast.com/v0/sets/${encodeURIComponent(sid)}/cards`); const RC={Common:'C',Uncommon:'U',Rare:'R',Super_rare:'SR',Legendary:'L',Enchanted:'E',Promo:'P',Epic:'EP',Iconic:'IC'}; const LN={E:'Enchanted',EP:'Epics',IC:'Iconic',P:'Promos'};
+  for(const c of [...j].sort((a,b)=>ncmp(a.collector_number,b.collector_number))){ const code=RC[c.rarity]||c.rarity||''; const nm=c.name+(c.version?' – '+c.version:''); if(LN[code]) b.add(LN[code],'ins',c.collector_number,nm,code); else b.add('Main Set','base',c.collector_number,nm,code); } }
+ else if(src==='op'){ const j=await getJ(`https://www.optcgapi.com/api/sets/${encodeURIComponent(sid)}/?format=json`); const pre=sid.replace('-','')+'-';
+  const rows=j.map(c=>({img:c.card_image_id,name:c.card_name,r:c.rarity})).sort((a,b)=>ncmp(a.img,b.img));
+  for(const c of rows){ const tag=(c.name.match(/\(([^()]*)\)\s*$/)||[])[1]||''; const special=c.img.includes('_')||/^(SP|TR|Manga|Gold|.*Art.*|.*Alt.*)$/i.test(tag)||/\((Alternate Art|Manga|SP|TR)\)/.test(c.name);
+   if(c.img.startsWith(pre)&&!special) b.add('Main Set','base',c.img.slice(pre.length),c.name,c.r);
+   else { const short=/_p2/.test(c.img)?'SL':/Gold/.test(c.name)?'Gold':/_p\d/.test(c.img)?'AA':/Manga/.test(c.name)?'Manga':/\(SP\)/.test(c.name)?'SP':/\(TR\)/.test(c.name)?'TR':'Alt';
+    const base=c.img.replace(/_p\d/,''), lab=(base.startsWith(pre)?base.slice(pre.length):base)+' '+short; b.add(/AA|SL|Gold/.test(short)?'Alternate Arts':'Manga & Special','var',lab,c.name.replace(' (Alternate Art)',''),c.r); } } }
+ const raw=b.done(); if(!raw.s.length) throw new Error('empty set'); return raw; }
+async function catalog(src){ const key='cat-'+src; try{ const c=JSON.parse(sessionStorage.getItem(key)||'null'); if(c) return c; }catch(e){}
+ let L=[]; const today=new Date().toISOString().slice(0,10);
+ if(src==='pk'){ const j=await getJ('https://api.tcgdex.net/v2/en/sets'); L=j.filter(s=>!(s.logo||'').includes('/tcgp/')&&!/^(A\d|B\d|P-A)/.test(s.id)).map(s=>({sid:s.id,title:s.name,img:s.logo?s.logo+'.webp':'',n:(s.cardCount&&s.cardCount.official)||0})).reverse(); }
+ else if(src==='mtg'){ const j=await getJ('https://api.scryfall.com/sets'); L=j.data.filter(s=>!s.digital&&['expansion','core','masters','draft_innovation','commander','funny','starter','box'].includes(s.set_type)&&s.card_count>=20&&(s.released_at||'')<=today).sort((a,b)=>b.released_at.localeCompare(a.released_at)).map(s=>({sid:s.code,title:s.name,img:s.icon_svg_uri,n:s.printed_size||s.card_count,d:s.released_at})); }
+ else if(src==='ygo'){ const j=await getJ('https://db.ygoprodeck.com/api/v7/cardsets.php'); const seen=new Set(); L=j.filter(s=>s.num_of_cards>=10&&s.tcg_date&&s.tcg_date<=today&&!seen.has(s.set_name)&&seen.add(s.set_name)).sort((a,b)=>b.tcg_date.localeCompare(a.tcg_date)).map(s=>({sid:s.set_name,title:s.set_name,img:s.set_image||'',n:s.num_of_cards,d:s.tcg_date})); }
+ else if(src==='lor'){ const j=await getJ('https://api.lorcast.com/v0/sets'); L=(j.results||j).filter(s=>(s.released_at||'')<=today).sort((a,b)=>(b.released_at||'').localeCompare(a.released_at||'')).map(s=>({sid:s.code,title:s.name,img:'',d:s.released_at})); }
+ else if(src==='op'){ const j=await getJ('https://www.optcgapi.com/api/allSets/?format=json'); L=j.map(s=>({sid:s.set_id,title:s.set_name.replace(/^Extra Booster: /,'').replace(/^Premium Booster - /,''),img:'',lg:s.set_id})).reverse(); }
+ try{ sessionStorage.setItem(key,JSON.stringify(L)); }catch(e){} return L; }
+let catSrc=null,catList=[];
+async function openCatalog(src){ catSrc=src; $('catT').textContent='Find a '+GAMES[src].name+' set'; $('catQ').value=''; $('catList').innerHTML='<p class="pk-none">Loading every set…</p>'; $('catSh').hidden=false;
+ try{ catList=await catalog(src); renderCat(); }catch(e){ $('catList').innerHTML='<p class="pk-none">Couldn\'t reach the card database. Check your connection and try again.</p>'; } }
+function renderCat(){ const v=fold($('catQ').value.trim()); const L=catList.filter(s=>!v||fold(s.title+' '+s.sid).includes(v)).slice(0,80);
+ $('catList').innerHTML=L.map(s=>{ const id='c-'+catSrc+'-'+String(s.sid).toLowerCase().replace(/[^a-z0-9]+/g,'-'); const added=SETS[id]&&!(state._custom&&state._custom[id]&&state._custom[id].del);
+  return `<button class="catrow" data-sid="${esc(s.sid)}" ${added?'disabled':''}>${s.img?`<img src="${esc(s.img)}" alt="" class="${catSrc==='mtg'?'mono':''}" loading="lazy" onerror="this.style.visibility='hidden'">`:'<span class="ph"></span>'}<span><b>${esc(s.title)}</b><small>${esc([s.d?s.d.slice(0,4):'',s.n?s.n+' cards':'',catSrc==='op'?s.sid:''].filter(Boolean).join(' · '))}</small></span><em>${added?'Added':'Add'}</em></button>`; }).join('')||'<p class="pk-none">No set by that name.</p>'; }
+$('catQ').oninput=()=>renderCat();
+$('catClose').onclick=()=>{ $('catSh').hidden=true; };
+$('catList').onclick=async e=>{ const r=e.target.closest('.catrow'); if(!r||r.disabled) return; const s=catList.find(x=>String(x.sid)===r.dataset.sid); if(!s) return;
+ const id='c-'+catSrc+'-'+String(s.sid).toLowerCase().replace(/[^a-z0-9]+/g,'-'); r.querySelector('em').textContent='Loading…'; r.disabled=true;
+ const m={src:catSrc,sid:s.sid,title:s.title,img:s.img||'',lg:[GAMES[catSrc].name.replace('Magic: The Gathering','Magic'),s.d?s.d.slice(0,4):s.lg||''].filter(Boolean).join(' · '),n:s.n||0,t:Date.now()};
+ try{ const raw=await buildCustom(catSrc,s.sid); await cachePut(id,raw); state._custom=state._custom||{}; state._custom[id]=m; regCustom(id,m); delete data[id]; await loadSet(id); SETS[id].baseN=counts(id,'base')[1];
+  if(!$('pick').hidden){ pkSel.add(id); openPickKeep(); } else { const p=state._p&&Array.isArray(state._p.mine)?state._p.mine:defaultMine(); state._p={mine:[...p.filter(x=>x!==id),id],t:Date.now()}; }
+  save(); r.querySelector('em').textContent='Added'; toast(s.title+' added'); renderHome(); }
+ catch(e){ console.warn(e); r.disabled=false; r.querySelector('em').textContent='Add'; toast('Couldn\'t load that set right now. Try again.'); } };
+function removeCustom(id){ if(state._custom&&state._custom[id]){ state._custom[id]={...state._custom[id],del:1,t:Date.now()}; } delete SETS[id]; delete data[id]; if(state._p&&state._p.mine) state._p={mine:state._p.mine.filter(x=>x!==id),t:Date.now()}; save(); }
+
+/* ---------- quick add ---------- */
+const norm=n=>String(n).toLowerCase().replace(/^#/,'').replace(/^0+(?=\d)/,'').replace(/·\d+$/,'');
+function parseNums(txt){ const out=[]; for(const t of txt.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean)){ const m=t.match(/^#?(\d+)\s*-\s*(\d+)$/); if(m&&+m[2]>=+m[1]&&+m[2]-+m[1]<400){ for(let i=+m[1];i<=+m[2];i++) out.push(String(i)); } else out.push(t.replace(/^#/,'')); } return out; }
+function secOptions(sel){ const secs=data[cur].secs; const base=secs.filter(s=>s.cat==='base'); let h=`<option value="__base">${SETS[cur].tcg?'Main set':'Base set'}</option>`; for(const s of secs) if(s.cat!=='base') h+=`<option value="${esc(s.h)}">${esc(nice(s.h))}</option>`; sel.innerHTML=h; }
+function applyNums(txt,secName,asExtra){ const secs=data[cur].secs.filter(s=>secName==='__base'?s.cat==='base':s.h===secName); const cards=secs.flatMap(s=>s.cards); const o=st(cur).cards; const added=[],extra=[],miss=[],keys=[];
+ for(const t of parseNums(txt)){ const c=cards.find(x=>norm(x.n)===norm(t))||cards.find(x=>norm(x.n).split(' ')[0]===norm(t)); if(!c){ miss.push(t); continue; }
+  if(o[c.k]){ if(asExtra){ o[c.k]++; extra.push(c.n); keys.push(c.k); } else keys.push(c.k); } else { o[c.k]=1; added.push(c.n); keys.push(c.k); } }
+ if(added.length||extra.length) save(); return {added,extra,miss,keys}; }
+const sumMsg=r=>[r.added.length?`Added ${r.added.length}`:'',r.extra.length?`${r.extra.length} extra${r.extra.length>1?'s':''}`:'',r.miss.length?`Not found: ${r.miss.slice(0,8).join(', ')}${r.miss.length>8?'…':''}`:''].filter(Boolean).join(' · ')||'Nothing added';
+$('qaBtn').onclick=()=>{ secOptions($('qaSec')); $('qaSec').value=tab==='base'||tab==='par'?'__base':(data[cur].secs.find(s=>s.cat===tab)||{}).h||'__base'; $('qaIn').value=''; $('qaMsg').textContent=''; $('qaSh').hidden=false; setTimeout(()=>$('qaIn').focus(),80); };
+$('qaGo').onclick=()=>{ const r=applyNums($('qaIn').value,$('qaSec').value,$('qaX').checked); $('qaMsg').textContent=sumMsg(r); if(r.added.length||r.extra.length){ navigator.vibrate?.(15); renderSet(true); $('qaIn').value=''; if(!r.miss.length){ $('qaSh').hidden=true; toast(sumMsg(r)); } } };
+$('qaClose').onclick=()=>$('qaSh').hidden=true;
+
+/* ---------- chase list + grades (per card extras) ---------- */
+const wants=set=>st(set).want||(st(set).want={});
+const isWant=(set,k)=>(wants(set)[k]||0)>0;
+const grades=set=>st(set).grade||(st(set).grade={});
+const gradeOf=(set,k)=>{ const g=grades(set)[k]; return g&&g.g&&g.g!=='Raw'?g.g:''; };
+function toggleWant(k){ const w=wants(cur); w[k]=isWant(cur,k)?-Date.now():Date.now(); save(); }
+const GRADERS=['Raw','PSA','BGS','SGC','CGC','TAG'];
+function gradeVals(co){ if(co==='Raw') return []; const L=[]; for(let v=10;v>=1;v-=(co==='PSA'?1:.5)) L.push(String(v)); if(co==='BGS') L.unshift('10 Black Label'); if(co==='CGC') L.unshift('10 Pristine'); return L; }
+function fillGrade(k){ const g=(grades(cur)[k]||{}).g||'Raw'; const co=GRADERS.find(c=>g.startsWith(c))||'Raw'; $('gCo').innerHTML=GRADERS.map(c=>`<option ${c===co?'selected':''}>${c}</option>`).join(''); const vals=gradeVals(co); $('gVal').hidden=!vals.length; $('gVal').innerHTML=vals.map(v=>`<option ${g===co+' '+v?'selected':''}>${v}</option>`).join(''); }
+function saveGrade(){ const co=$('gCo').value, v=$('gVal').value; grades(cur)[vwKey]={g:co==='Raw'?'Raw':co+' '+v,t:Date.now()}; save(); renderSet(true); }
+$('gCo').onchange=()=>{ const vals=gradeVals($('gCo').value); $('gVal').hidden=!vals.length; $('gVal').innerHTML=vals.map(v=>`<option>${v}</option>`).join(''); saveGrade(); };
+$('gVal').onchange=saveGrade;
+$('vwWant').onclick=()=>{ toggleWant(vwKey); vwRefresh(); };
+// long-press any card to open it (to chase a card you don't have yet)
+let lpT=null,lpFired=false,lpXY=null;
+$('body').addEventListener('pointerdown',e=>{ const b=e.target.closest('.k'); if(!b||dupe||valMode||photoMode) return; lpFired=false; lpXY=[e.clientX,e.clientY]; clearTimeout(lpT); lpT=setTimeout(()=>{ lpFired=true; navigator.vibrate?.(20); openViewer(b.dataset.k); },480); });
+$('body').addEventListener('pointermove',e=>{ if(lpXY&&Math.hypot(e.clientX-lpXY[0],e.clientY-lpXY[1])>10) clearTimeout(lpT); });
+['pointerup','pointercancel','pointerleave'].forEach(ev=>$('body').addEventListener(ev,()=>clearTimeout(lpT)));
+$('body').addEventListener('click',e=>{ if(lpFired&&e.target.closest('.k')){ e.stopImmediatePropagation(); e.preventDefault(); lpFired=false; } },true);
+$('body').addEventListener('contextmenu',e=>{ if(e.target.closest('.k')) e.preventDefault(); });
+
+/* ---------- pack log ---------- */
+const packs=set=>st(set).packs||(st(set).packs=[]);
+const live=set=>packs(set).filter(p=>!p.del);
+const PRODUCTS=['Pack','Blaster box','Mega box','Hanger','Hobby box','Booster box','Elite Trainer Box','Collector booster','Bundle','Other'];
+function costStr(p){ const c=p.cur==='CAD'?'C$':'$'; return c+(+p.c||0).toFixed(2); }
+function toUSD(v,cur){ return cur==='CAD'&&prices.fx?v/prices.fx.cad:v; }
+function packVal(set,p){ let v=0; for(const k of p.k||[]){ const x=priceOf(set,k); if(x) v+=x; } return v+toUSD(+p.v||0,p.cur); }
+function renderPacks(){ const L=live(cur).sort((a,b)=>b.t-a.t); let spent=0,val=0; for(const p of L){ spent+=toUSD(+p.c||0,p.cur); val+=packVal(cur,p); }
+ const net=val-spent; $('plSum').innerHTML=L.length?`<div><b>${L.length}</b><small>opened</small></div><div><b>${money(spent)}</b><small>spent</small></div><div><b>${money(val)}</b><small>pulled</small></div><div class="${net>=0?'up':'down'}"><b>${net>=0?'+':'−'}${money(Math.abs(net))}</b><small>${net>=0?'ahead':'behind'}</small></div>`:'<p class="pk-none">No packs logged yet. Log one below after you open it.</p>';
+ $('plList').innerHTML=L.map(p=>{ const v=packVal(cur,p), c=toUSD(+p.c||0,p.cur), d=new Date(p.t);
+  const names=(p.k||[]).map(k=>cardOf(cur,k)).filter(Boolean).slice(0,6).map(c=>'#'+c.n+' '+c.p).join(', ');
+  return `<div class="plrow"><div><b>${esc(p.p)}</b> · ${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}<small>${(p.k||[]).length} card${(p.k||[]).length===1?'':'s'}${names?': '+esc(names)+((p.k||[]).length>6?'…':''):''}${p.n?' · '+esc(p.n):''}</small></div><div class="r"><span>${costStr(p)} → ${money(v)}</span><em class="${v>=c?'up':'down'}">${v>=c?'+':'−'}${money(Math.abs(v-c))}</em><button data-pdel="${p.id}" aria-label="Delete this entry">✕</button></div></div>`; }).join('');
+ $('plNote').textContent=SETS[cur].price?'Pulled value uses each card\'s market price (tap Values to refresh prices).':'Sports cards have no automatic prices, so type in what your hits are worth.'; }
+function openPacks(){ $('plProd').innerHTML=PRODUCTS.map(p=>`<option>${p}</option>`).join(''); secOptions($('plSec')); ['plCost','plNums','plVal','plNoteIn'].forEach(i=>$(i).value=''); $('plCur').textContent=prices.cur==='CAD'?'C$':'$'; $('plMsg').textContent=''; renderPacks(); $('plSh').hidden=false; }
+$('plAdd').onclick=()=>{ const cost=parseFloat($('plCost').value); if(!(cost>=0)){ $('plMsg').textContent='Type what you paid first.'; $('plCost').focus(); return; }
+ const r=applyNums($('plNums').value,$('plSec').value,true); const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),p:$('plProd').value,c:cost,cur:prices.cur,k:r.keys,v:parseFloat($('plVal').value)||0,n:$('plNoteIn').value.trim().slice(0,60)};
+ packs(cur).push(e); save(); renderPacks(); renderSet(true); ['plCost','plNums','plVal','plNoteIn'].forEach(i=>$(i).value=''); $('plMsg').textContent='Logged. '+(r.keys.length||r.miss.length?sumMsg(r):''); navigator.vibrate?.(15); };
+$('plList').onclick=e=>{ const b=e.target.closest('[data-pdel]'); if(!b) return; if(!b.classList.contains('arm')){ b.classList.add('arm'); b.textContent='Delete?'; setTimeout(()=>{ b.classList.remove('arm'); b.textContent='✕'; },3000); return; } const p=packs(cur).find(x=>x.id===b.dataset.pdel); if(p){ p.del=1; p.t2=Date.now(); save(); renderPacks(); } };
+$('plClose').onclick=()=>$('plSh').hidden=true;
+
+/* ---------- trade link (no server: the list rides in the link) ---------- */
+const b64u=bytes=>{ let s=''; for(const x of bytes) s+=String.fromCharCode(x); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const unb64u=s=>{ const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(b,c=>c.charCodeAt(0)); };
+async function zip(str){ const s=new Blob([str]).stream().pipeThrough(new CompressionStream('deflate-raw')); return new Uint8Array(await new Response(s).arrayBuffer()); }
+async function unzip(bytes){ const s=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return await new Response(s).text(); }
+const allCards=set=>data[set].secs.flatMap(s=>s.cards);
+async function makeTradeLink(){ const ids=(mine()||defaultMine()).filter(id=>data[id]&&allCards(id).length); const sets=[];
+ for(const id of ids){ const cs=allCards(id), o=st(id).cards; if(!cs.some(c=>o[c.k])) continue; const bits=new Uint8Array(Math.ceil(cs.length/8)); const ex=[];
+  cs.forEach((c,i)=>{ const v=o[c.k]||0; if(v) bits[i>>3]|=1<<(i&7); if(v>1) ex.push(i.toString(36)+(v>2?'.'+(v-1):'')); });
+  const w=cs.map((c,i)=>isWant(id,c.k)?i.toString(36):null).filter(Boolean);
+  const S=SETS[id]; sets.push([id,cs.length,b64u(bits),ex.join(','),w.join(','),S.custom?[S.src,S.sid,S.title,(state._custom[id]||{}).img||'',S.lg]:0]); }
+ const payload={v:1,n:(state._name||'').slice(0,30),d:Date.now(),s:sets}; return location.origin+location.pathname.replace(/index\.html$/,'')+'#trade='+b64u(await zip(JSON.stringify(payload))); }
+async function openTradeShare(){ $('tnName').value=state._name||''; $('trMsg').textContent=''; $('trSh').hidden=false; }
+$('trGo').onclick=async()=>{ state._name=$('tnName').value.trim().slice(0,30); save(); const url=await makeTradeLink(); const txt=`${state._name?state._name+'\'s':'My'} trade binder: what I need and what I have to trade`;
+ try{ if(native&&Capacitor.Plugins.Share){ await Capacitor.Plugins.Share.share({title:'Trade binder',text:txt,url}); return; } if(navigator.share){ await navigator.share({title:'Trade binder',text:txt,url}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+ try{ await navigator.clipboard.writeText(url); $('trMsg').textContent='Link copied. Paste it anywhere.'; }catch(e){ prompt('Copy this link',url); } };
+$('trCopy').onclick=async()=>{ state._name=$('tnName').value.trim().slice(0,30); save(); const url=await makeTradeLink(); try{ await navigator.clipboard.writeText(url); $('trMsg').textContent='Link copied. Paste it anywhere.'; }catch(e){ prompt('Copy this link',url); } };
+$('trClose').onclick=()=>$('trSh').hidden=true;
+async function showTrade(code){ $('home').hidden=true; $('set').hidden=true; $('trade').hidden=false; $('trBody').innerHTML='<p class="empty">Opening trade binder…</p>'; scrollTo(0,0);
+ let P; try{ P=JSON.parse(await unzip(unb64u(code))); }catch(e){ $('trBody').innerHTML='<p class="empty">This trade link is broken or incomplete. Ask for a new one.</p>'; return; }
+ $('trTitle').textContent=(P.n?P.n+'\'s':'')+' trade binder'; $('trWhen').textContent='Shared '+new Date(P.d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+ let html='', mineYou=0, mineThem=0;
+ for(const [id,len,bits,ex,w,meta] of P.s){ try{ if(!SETS[id]&&meta) regCustom(id,{src:meta[0],sid:meta[1],title:meta[2],img:meta[3],lg:meta[4]}); if(!SETS[id]) continue; await loadSet(id); }catch(e){ continue; }
+  const cs=allCards(id); if(cs.length!==len){ html+=`<section class="trs"><h3>${esc(SETS[id].title)}</h3><p class="empty">This set's checklist changed since the link was made.</p></section>`; continue; }
+  const B=unb64u(bits), has=i=>(B[i>>3]>>(i&7))&1; const X={}; (ex||'').split(',').filter(Boolean).forEach(t=>{ const [i,c]=t.split('.'); X[parseInt(i,36)]=+(c||1); }); const W=new Set((w||'').split(',').filter(Boolean).map(t=>parseInt(t,36)));
+  const o=(state[id]&&state[id].cards)||{}; const youTrack=Object.keys(o).length>0;
+  const baseK=new Set(data[id].secs.filter(s=>s.cat==='base').flatMap(s=>s.cards.map(c=>c.k))); const need=cs.map((c,i)=>[c,i]).filter(([c,i])=>!has(i)&&(baseK.has(c.k)||W.has(i))), extra=cs.map((c,i)=>[c,i]).filter(([c,i])=>X[i]);
+  const chip=([c,i],kind)=>{ const hit=youTrack&&(kind==='need'?(o[c.k]||0)>1:!o[c.k]); if(hit){ if(kind==='need') mineYou++; else mineThem++; } return `<span class="chip${hit?' hit':''}${W.has(i)?' want':''}">${W.has(i)?'★ ':''}#${esc(c.n)} ${esc(c.p)}${kind==='have'&&X[i]>1?` ×${X[i]}`:''}</span>`; };
+  html+=`<section class="trs" style="--c1:${SETS[id].c1};--c2:${SETS[id].c2}"><header><img src="${esc(SETS[id].img)}" alt="" class="${SETS[id].mono?'mono':''}"><div><h3>${esc(SETS[id].title)}</h3><small>${esc(SETS[id].lg)}</small></div></header>
+   <h4>Has to trade <em>${extra.length}</em></h4><div class="chips">${extra.map(x=>chip(x,'have')).join('')||'<span class="none">No extras right now</span>'}</div>
+   <h4>Needs <em>${need.length}</em><small> ${SETS[id].tcg?'main set':'base set'}${W.size?' + chase cards':''}</small></h4><div class="chips">${need.slice(0,400).map(x=>chip(x,'need')).join('')}${need.length>400?`<span class="none">+${need.length-400} more</span>`:''}</div></section>`; }
+ $('trMatch').innerHTML=mineYou||mineThem?`<b>Trade match!</b> You have <b>${mineYou}</b> extra${mineYou===1?'':'s'} they need, and they have <b>${mineThem}</b> card${mineThem===1?'':'s'} you need. Matches are highlighted in green.`:'Tip: track your own cards in this app and matches between your binders light up here.';
+ $('trBody').innerHTML=html||'<p class="empty">Nothing in this binder yet.</p>'; }
+$('trHome').onclick=()=>{ history.replaceState(null,'',location.pathname); $('trade').hidden=true; route(); };
+
+/* ---------- export + print ---------- */
+function csvAll(){ const rows=[['Set','Section','Number','Name','Team / rarity','Owned','Extras','Grade','Chase','Price USD']]; const q=v=>{ v=String(v??''); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+ for(const id of (mine()||defaultMine())){ if(!data[id]) continue; const o=st(id).cards; for(const s of data[id].secs) for(const c of s.cards){ const n=o[c.k]||0; rows.push([SETS[id].title,nice(s.h),c.n,c.p,c.t,n?1:0,n>1?n-1:0,gradeOf(id,c.k),isWant(id,c.k)?'yes':'',priceOf(id,c.k)??'']); } }
+ return rows.map(r=>r.map(q).join(',')).join('\n'); }
+async function exportCsv(){ const csv='\ufeff'+csvAll(), name='Collector checklist '+new Date().toISOString().slice(0,10)+'.csv';
+ if(native&&Capacitor.Plugins.Filesystem&&Capacitor.Plugins.Share){ try{ const w=await Capacitor.Plugins.Filesystem.writeFile({path:name,data:csv,directory:'CACHE',encoding:'utf8'}); await Capacitor.Plugins.Share.share({title:'My collection',files:[w.uri]}); }catch(e){ if(!/cancel/i.test(e&&e.message||'')) toast('Couldn\'t export. Try again.'); } return; }
+ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast('Spreadsheet saved'); }
+function printList(){ const S=SETS[cur], o=st(cur).cards; const [h,t]=counts(cur,'base');
+ const body=data[cur].secs.map(s=>`<h2>${esc(nice(s.h))} <small>${s.cards.filter(c=>o[c.k]).length}/${s.cards.length}</small></h2><ul>${s.cards.map(c=>`<li class="${o[c.k]?'y':''}"><i>${o[c.k]?'✓':''}</i><b>${esc(c.n)}</b> ${esc(c.p)} <span>${esc(c.t||'')}</span>${o[c.k]>1?` <em>+${o[c.k]-1}</em>`:''}</li>`).join('')}</ul>`).join('');
+ const html=`<!doctype html><html><head><meta charset="utf-8"><title>${esc(S.title)} checklist</title><style>body{font:12px/1.35 Arial,sans-serif;color:#111;margin:24px}h1{font-size:22px;margin:0}p{margin:2px 0 14px;color:#555}h2{font-size:14px;margin:16px 0 6px;border-bottom:2px solid #111;padding-bottom:3px;break-after:avoid}h2 small{font-weight:400;color:#666}ul{columns:3;column-gap:18px;list-style:none;padding:0;margin:0}li{break-inside:avoid;padding:2px 0;display:flex;gap:6px;align-items:baseline}li i{flex:none;width:11px;height:11px;border:1.4px solid #111;border-radius:2px;font-style:normal;font-size:10px;line-height:10px;text-align:center}li b{min-width:26px}li span{color:#777;font-size:10.5px}li em{color:#a07800;font-style:normal;font-weight:700}li.y{color:#666}@media print{body{margin:0}}</style></head><body><h1>${esc(S.title)}</h1><p>${esc(S.lg)} · ${h}/${t} ${S.tcg?'main set':'base'} · printed ${new Date().toLocaleDateString()} · thecollectorpulls.github.io</p>${body}<script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`;
+ const w=window.open('','_blank'); if(!w){ toast('Allow pop-ups to print'); return; } w.document.write(html); w.document.close(); }
+
+/* ---------- more menu ---------- */
+$('moreBtn').onclick=()=>{ $('mPrint').hidden=native; $('mRemove').hidden=!SETS[cur].custom; $('moreSh').hidden=false; };
+$('moreSh').onclick=e=>{ const b=e.target.closest('[data-m]'); if(e.target.id==='moreSh'||e.target.id==='mClose'){ $('moreSh').hidden=true; return; } if(!b) return; $('moreSh').hidden=true;
+ const m=b.dataset.m; if(m==='share') $('shareBtn').click(); else if(m==='copy') $('copyNeed').click(); else if(m==='trade') openTradeShare(); else if(m==='packs') openPacks(); else if(m==='csv') exportCsv(); else if(m==='print') printList(); else if(m==='remove'){ if(confirm(`Remove ${SETS[cur].title} from the app? Your checked cards stay saved if you add it back.`)){ const id=cur; location.hash=''; removeCustom(id); renderHome(); } } };
+
+/* ---------- collection overview (home) ---------- */
+function renderOverview(){ const ids=mine()||defaultMine(); if(!ids.length){ $('ovw').hidden=true; return; } let cards=0,uniq=0,trade=0,done=0,chase=0,val=0,priced=0,spent=0,pulled=0,npk=0;
+ for(const id of ids){ if(!data[id]||!data[id].secs.length) continue; const o=st(id).cards; for(const [k,v] of Object.entries(o)){ if(!v) continue; cards+=v; uniq++; if(v>1) trade+=v-1; const p=priceOf(id,k); if(p){ val+=p*v; priced++; } }
+  const [h,t]=counts(id,'base'); if(t&&h===t) done++; chase+=Object.values(st(id).want||{}).filter(x=>x>0).length;
+  for(const p of live(id)){ npk++; spent+=toUSD(+p.c||0,p.cur); pulled+=packVal(id,p); } }
+ const tiles=[[cards,'cards collected'],[`${done}/${ids.length}`,'sets complete'],[trade,'to trade']];
+ if(chase) tiles.push([chase,'on chase list']); if(priced) tiles.push([money(val),'card game value']); if(npk) tiles.push([(pulled-spent>=0?'+':'−')+money(Math.abs(pulled-spent)),`${npk} pack${npk===1?'':'s'} logged`]);
+ $('ovw').innerHTML=tiles.map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join(''); $('ovw').hidden=false; }
+
 /* ---------- install ---------- */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(native){ $('apkLink').hidden=true; if(!nativeG){ $('gBtn').hidden=true; document.querySelector('.or').textContent='Sign in with email'; } }
@@ -977,12 +1296,16 @@ if('serviceWorker' in navigator && !native) addEventListener('load',()=>navigato
 
 async function route(){
  const h=location.hash.slice(1);
+ if(h.startsWith('trade=')){ return showTrade(h.slice(6)); }
+ $('trade').hidden=true;
+ if(SETS[h]&&data[h]&&data[h].err){ toast('Couldn\'t load that set. Check your connection.'); location.hash=''; return; }
  if(SETS[h]){ cur=h; await loadSet(h); await loadPhotos(h); setPhoto(false); setVal(false); $('valBtn').textContent=SETS[h].price?'Values':'Check value'; $('home').hidden=true; $('set').hidden=false; tab='base'; q=''; $('q').value=''; filt='all'; for(const x of $('filter').children) x.setAttribute('aria-pressed',x.dataset.f==='all'); copyLabel(); setDupe(false); renderSet(); photoBar(); scrollTo(0,0); }
  else { cur=null; $('set').hidden=true; $('home').hidden=false; renderHome(); }
 }
 addEventListener('hashchange',route);
 renderHome(); renderAcct();
-Promise.all(Object.keys(SETS).map(loadSet)).then(()=>{ renderHome(); route(); if(!state._p&&!location.hash.slice(1)) openPick(); });
+regAllCustom();
+Promise.all(Object.keys(SETS).map(id=>loadSet(id).catch(e=>{ console.warn(e); data[id]=data[id]||{secs:[],err:1}; }))).then(()=>{ for(const id of Object.keys(SETS)) if(SETS[id].custom&&data[id]&&!SETS[id].baseN) SETS[id].baseN=counts(id,'base')[1]; renderHome(); route(); if(!state._p&&!location.hash.slice(1)) openPick(); });
 const startAuth=()=>window.__fb?initAuth():setTimeout(startAuth,50); startAuth();
 }
 </script>
