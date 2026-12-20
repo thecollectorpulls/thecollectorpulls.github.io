@@ -1132,10 +1132,13 @@ async function buildCustom(src,sid){ const b=rawBuilder();
   const num=cards.filter(c=>/^\d+$/.test(c.collector_number)).sort((a,b)=>a.collector_number-b.collector_number); let n=0; for(const c of num){ if(+c.collector_number===n+1&&!sec(c)) n++; else if(+c.collector_number>n+1) break; }
   for(const c of cards.sort((a,b)=>ncmp(a.collector_number,b.collector_number))){ const R=(c.rarity||'c')[0].toUpperCase(); const isB=/^\d+$/.test(c.collector_number)&&+c.collector_number<=n;
    if(isB) b.add('Main Set','base',c.collector_number,c.name,R); else { const s=sec(c)||['Special','ins']; b.add(s[0],s[1],c.collector_number,c.name,R); } } }
- else if(src==='ygo'){ const j=await getJ(`https://db.ygoprodeck.com/api/v7/cardinfo.php?cardset=${encodeURIComponent(sid)}`); const rows=[];
-  for(const c of j.data) for(const x of c.card_sets||[]) if(x.set_name===sid) rows.push({num:x.set_code.split(/-(?:[A-Z]{2})?/).pop(),name:c.name,r:(x.set_rarity_code||'').replace(/[()]/g,'')||x.set_rarity});
-  rows.sort((a,b)=>ncmp(a.num,b.num)); const seen=new Set(); const RN={StR:'Starlight Rares',QCScR:'Quarter Century Secret Rares',ScR:'Secret Rare Versions',UR:'Ultra Rare Versions',SR:'Super Rare Versions',CR:'Collector\'s Rares',PScR:'Prismatic Secret Rares'};
-  for(const r of rows){ if(!seen.has(r.num)){ seen.add(r.num); b.add('Main Set','base',r.num,r.name,r.r); } else b.add(RN[r.r]||(r.r+' Versions'),/StR|QCScR|CR|PScR/.test(r.r)?'ins':'var',r.num,r.name,r.r); } }
+ else if(src==='ygo'){ const j=await getJ(`https://db.ygoprodeck.com/api/v7/cardinfo.php?cardset=${encodeURIComponent(sid)}`);
+  const RCODE={'Common':'C','Short Print':'SP','Super Short Print':'SSP','Rare':'R','Super Rare':'SR','Ultra Rare':'UR','Secret Rare':'ScR','Ultimate Rare':'UtR','Ghost Rare':'GR','Starlight Rare':'StR','Quarter Century Secret Rare':'QCScR',"Collector's Rare":'CR','Prismatic Secret Rare':'PScR','Platinum Secret Rare':'PlScR','Gold Rare':'GUR','Premium Gold Rare':'PG','Mosaic Rare':'MSR','Starfoil Rare':'SFR','Shatterfoil Rare':'SHR'};
+  const RANK=['C','SP','SSP','R','SR','UR','ScR','UtR','GR','GUR','PG','MSR','SFR','SHR','CR','PScR','PlScR','QCScR','StR'];
+  const NAME=Object.fromEntries(Object.entries(RCODE).map(([n,c])=>[c,n])); const g={};
+  for(const c of j.data) for(const x of c.card_sets||[]) if(x.set_name===sid){ const num=x.set_code.split(/-(?:[A-Z]{2})?/).pop(); const r=(x.set_rarity_code||'').replace(/[()]/g,'')||RCODE[x.set_rarity]||x.set_rarity; (g[num]=g[num]||{name:c.name,rs:new Set()}).rs.add(r); }
+  const rk=r=>{ const i=RANK.indexOf(r); return i<0?50:i; };
+  for(const num of Object.keys(g).sort(ncmp)){ const rs=[...g[num].rs].sort((a,b)=>rk(a)-rk(b)); b.add('Main Set','base',num,g[num].name,rs[0]); for(const r of rs.slice(1)) b.add((NAME[r]||r)+(/StR|QCScR|CR|PScR|PlScR/.test(r)?'s':' Versions'),/StR|QCScR|CR|PScR|PlScR|GR|UtR/.test(r)?'ins':'var',num,g[num].name,r); } }
  else if(src==='lor'){ const j=await getJ(`https://api.lorcast.com/v0/sets/${encodeURIComponent(sid)}/cards`); const RC={Common:'C',Uncommon:'U',Rare:'R',Super_rare:'SR',Legendary:'L',Enchanted:'E',Promo:'P',Epic:'EP',Iconic:'IC'}; const LN={E:'Enchanted',EP:'Epics',IC:'Iconic',P:'Promos'};
   for(const c of [...j].sort((a,b)=>ncmp(a.collector_number,b.collector_number))){ const code=RC[c.rarity]||c.rarity||''; const nm=c.name+(c.version?' – '+c.version:''); if(LN[code]) b.add(LN[code],'ins',c.collector_number,nm,code); else b.add('Main Set','base',c.collector_number,nm,code); } }
  else if(src==='op'){ const j=await getJ(`https://www.optcgapi.com/api/sets/${encodeURIComponent(sid)}/?format=json`); const pre=sid.replace('-','')+'-';
@@ -1143,7 +1146,7 @@ async function buildCustom(src,sid){ const b=rawBuilder();
   for(const c of rows){ const tag=(c.name.match(/\(([^()]*)\)\s*$/)||[])[1]||''; const special=c.img.includes('_')||/^(SP|TR|Manga|Gold|.*Art.*|.*Alt.*)$/i.test(tag)||/\((Alternate Art|Manga|SP|TR)\)/.test(c.name);
    if(c.img.startsWith(pre)&&!special) b.add('Main Set','base',c.img.slice(pre.length),c.name,c.r);
    else { const short=/_p2/.test(c.img)?'SL':/Gold/.test(c.name)?'Gold':/_p\d/.test(c.img)?'AA':/Manga/.test(c.name)?'Manga':/\(SP\)/.test(c.name)?'SP':/\(TR\)/.test(c.name)?'TR':'Alt';
-    const base=c.img.replace(/_p\d/,''), lab=(base.startsWith(pre)?base.slice(pre.length):base)+' '+short; b.add(/AA|SL|Gold/.test(short)?'Alternate Arts':'Manga & Special','var',lab,c.name.replace(' (Alternate Art)',''),c.r); } } }
+    const base=c.img.replace(/_p\d/,''), lab=(base.startsWith(pre)?base.slice(pre.length):base)+' '+short; b.add(/AA|SL|Gold/.test(short)?'Alternate Arts':'Manga & Special','var',lab,c.name.replace(' (Alternate Art)','').replace(' (Parallel)',''),c.r); } } }
  const raw=b.done(); if(!raw.s.length) throw new Error('empty set'); return raw; }
 async function catalog(src){ const key='cat-'+src; try{ const c=JSON.parse(sessionStorage.getItem(key)||'null'); if(c) return c; }catch(e){}
  let L=[]; const today=new Date().toISOString().slice(0,10);
