@@ -368,6 +368,7 @@ label.chk input{width:20px;height:20px;margin:0;accent-color:#7dffb0}
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin:14px 0 10px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .err{color:#ff7a7a;font-size:13px;min-height:18px;margin-top:6px}
 .link{color:var(--mute);font-size:13px;text-decoration:underline;margin-top:12px;display:block;text-align:center;width:100%}
+.toast:has(.undo){white-space:nowrap;display:flex;align-items:center}.toast .undo{margin-left:10px;padding:4px 12px;border-radius:999px;background:#0b0b0f;color:var(--ink);font-weight:800;font-size:13px}
 .toast{position:fixed;left:50%;bottom:calc(22px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:#0b0b0f;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:60}
 </style>
 <div class="sheet" id="sheet" hidden>
@@ -758,7 +759,7 @@ function renderSet(keep){
  const secs=data[cur].secs.filter(s=>s.cat===tab);
  if(tab==='base'){
   const all=secs.flatMap(s=>s.cards); const vis=all.filter(match);
-  if(!vis.length){ $('body').innerHTML=`<p class="empty">${filt==='dupe'?'No extras here yet. Tap <b>Mark extras</b>, then tap a card you have more than one of.':filt==='want'?'Your chase list is empty. Press and hold any card, then tap <b>Add to chase list</b>.':'Nothing matches.'}</p>`; return; }
+  if(!vis.length){ $('body').innerHTML=`<p class="empty">${filt==='dupe'?'No extras here yet. Tap <b>Mark extras</b>, then tap a card you have more than one of.':filt==='want'?'Your chase list is empty. Press and hold a card you don\'t have yet, then tap <b>Add to chase list</b>.':'Nothing matches.'}</p>`; return; }
   let html='<div class="pages">';
   if(filt==='all'&&!q){ for(let i=0;i<all.length;i+=9){ const pg=all.slice(i,i+9); const h=pg.filter(x=>st(cur).cards[x.k]).length;
     html+=`<section class="page"><header><b>Page ${i/9+1}</b><span class="${h===pg.length?'full':''}">#${pg[0].n}–${pg[pg.length-1].n} · ${h===pg.length?'Complete':h+'/'+pg.length}</span></header><div class="pockets">${pg.map(pocket).join('')}</div></section>`; } }
@@ -1199,9 +1200,13 @@ function saveGrade(){ const co=$('gCo').value, v=$('gVal').value; grades(cur)[vw
 $('gCo').onchange=()=>{ const vals=gradeVals($('gCo').value); $('gVal').hidden=!vals.length; $('gVal').innerHTML=vals.map(v=>`<option>${v}</option>`).join(''); saveGrade(); };
 $('gVal').onchange=saveGrade;
 $('vwWant').onclick=()=>{ toggleWant(vwKey); vwRefresh(); };
-// long-press any card to open it (to chase a card you don't have yet)
+// long-press a card you have = remove it (with Undo); long-press one you don't have = open it (to chase it)
+function quickRemove(k){ const set=cur, o=st(set).cards, was=o[k]; if(!was) return; delete o[k]; save(); renderSet(true); header();
+ const t=$('toast'); t.innerHTML=`Removed #${esc(k.split('|').pop())} <button class="undo" type="button">Undo</button>`; t.hidden=false; clearTimeout(t._t);
+ t.querySelector('.undo').onclick=()=>{ st(set).cards[k]=was; save(); if(cur===set){ renderSet(true); header(); } t.hidden=true; };
+ t._t=setTimeout(()=>t.hidden=true,5000); }
 let lpT=null,lpFired=false,lpXY=null;
-$('body').addEventListener('pointerdown',e=>{ const b=e.target.closest('.k'); if(!b||dupe||valMode||photoMode) return; lpFired=false; lpXY=[e.clientX,e.clientY]; clearTimeout(lpT); lpT=setTimeout(()=>{ lpFired=true; navigator.vibrate?.(20); openViewer(b.dataset.k); },480); });
+$('body').addEventListener('pointerdown',e=>{ const b=e.target.closest('.k'); if(!b||dupe||valMode||photoMode) return; lpFired=false; lpXY=[e.clientX,e.clientY]; clearTimeout(lpT); lpT=setTimeout(()=>{ lpFired=true; navigator.vibrate?.(20); if(st(cur).cards[b.dataset.k]) quickRemove(b.dataset.k); else openViewer(b.dataset.k); },480); });
 $('body').addEventListener('pointermove',e=>{ if(lpXY&&Math.hypot(e.clientX-lpXY[0],e.clientY-lpXY[1])>10) clearTimeout(lpT); });
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>$('body').addEventListener(ev,()=>clearTimeout(lpT)));
 $('body').addEventListener('click',e=>{ if(lpFired&&e.target.closest('.k')){ e.stopImmediatePropagation(); e.preventDefault(); lpFired=false; } },true);
