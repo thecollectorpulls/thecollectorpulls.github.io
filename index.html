@@ -286,6 +286,11 @@ label.chk input{width:20px;height:20px;margin:0;accent-color:#7dffb0}
 .plform{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .plform h4{margin:0 0 8px;font-size:14px}
 .plform input{margin-bottom:8px}
+.plform .row2{margin-bottom:8px;align-items:stretch}.plform .row2 input,.plform .row2 select{margin:0}
+.sheet .money{position:relative;display:block}.sheet .money span{position:absolute;left:14px;top:0;bottom:0;display:flex;align-items:center;color:var(--mute);font-size:16px;pointer-events:none}
+.sheet .money input{padding-left:36px}
+.plsum .pk-none{grid-column:1/-1;text-align:left;margin:0}
+.plrow .acts{display:flex;gap:14px}.plrow.editing{background:var(--panel2);border-radius:12px;padding:10px;margin:0 -10px}
 .note{display:block;color:var(--mute);font-size:11.5px;margin-top:8px}
 .gsel{display:flex;gap:6px}.gsel select{height:36px;border-radius:9px;border:1px solid var(--line);background:#1d1d26;color:var(--ink);font:inherit;font-size:14px;padding:0 8px}
 #vwWant{margin-top:8px}#vwWant.on{background:rgba(255,206,84,.14);color:#ffd36b;border:1px solid rgba(255,206,84,.4)}
@@ -342,6 +347,7 @@ label.chk input{width:20px;height:20px;margin:0;accent-color:#7dffb0}
    <button class="icon" id="dupeBtn" aria-pressed="false">Mark extras</button>
    <button class="icon" id="photoBtn" aria-pressed="false">Add photos</button>
    <button class="icon" id="valBtn" aria-pressed="false">Values</button>
+   <button class="icon" id="plBtn">Pack log</button>
    <button class="icon" id="moreBtn">More</button>
    <button class="icon" id="shareBtn" hidden>Share progress</button>
    <button class="icon" id="copyNeed" hidden>Copy list</button>
@@ -409,7 +415,6 @@ label.chk input{width:20px;height:20px;margin:0;accent-color:#7dffb0}
   <div class="mgrid">
    <button data-m="share"><b>Share progress</b><small>Image for Instagram or TikTok</small></button>
    <button data-m="trade"><b>Trade link</b><small>Send your needs and extras</small></button>
-   <button data-m="packs"><b>Pack log</b><small>What you spent vs pulled</small></button>
    <button data-m="copy"><b>Copy a list</b><small>Paste into a DM or comment</small></button>
    <button data-m="csv"><b>Export spreadsheet</b><small>Every set, as a CSV file</small></button>
    <button data-m="print" id="mPrint"><b>Print checklist</b><small>This set, with checkboxes</small></button>
@@ -436,13 +441,14 @@ label.chk input{width:20px;height:20px;margin:0;accent-color:#7dffb0}
   <div class="plsum" id="plSum"></div>
   <div id="plList"></div>
   <div class="plform">
-   <h4>Log a pack or box</h4>
+   <h4 id="plH">Log a pack or box</h4>
    <div class="row2"><select id="plProd" class="fsel" aria-label="What you opened"></select><label class="money"><span id="plCur">$</span><input id="plCost" inputmode="decimal" placeholder="Paid" aria-label="What you paid"></label></div>
    <select id="plSec" class="fsel" aria-label="Which cards"></select>
    <input id="plNums" placeholder="Card numbers you pulled (optional)" autocomplete="off" aria-label="Card numbers">
-   <div class="row2"><input id="plVal" inputmode="decimal" placeholder="Value of hits (optional)" aria-label="Value of hits"><input id="plNoteIn" placeholder="Note (optional)" aria-label="Note"></div>
+   <div class="row2"><label class="money"><span class="plCur2">$</span><input id="plVal" inputmode="decimal" placeholder="Hits worth" aria-label="What your hits are worth (optional)"></label><input id="plNoteIn" placeholder="Note" aria-label="Note (optional)"></div>
    <div class="msg" id="plMsg"></div>
    <button class="btn pri" id="plAdd">Log it</button>
+   <button class="link" id="plCancel" hidden>Cancel editing</button>
    <small class="note" id="plNote"></small>
   </div>
   <button class="link" id="plClose">Close</button>
@@ -1178,10 +1184,11 @@ function removeCustom(id){ if(state._custom&&state._custom[id]){ state._custom[i
 const norm=n=>String(n).toLowerCase().replace(/^#/,'').replace(/^0+(?=\d)/,'').replace(/·\d+$/,'');
 function parseNums(txt){ const out=[]; for(const t of txt.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean)){ const m=t.match(/^#?(\d+)\s*-\s*(\d+)$/); if(m&&+m[2]>=+m[1]&&+m[2]-+m[1]<400){ for(let i=+m[1];i<=+m[2];i++) out.push(String(i)); } else out.push(t.replace(/^#/,'')); } return out; }
 function secOptions(sel){ const secs=data[cur].secs; const base=secs.filter(s=>s.cat==='base'); let h=`<option value="__base">${SETS[cur].tcg?'Main set':'Base set'}</option>`; for(const s of secs) if(s.cat!=='base') h+=`<option value="${esc(s.h)}">${esc(nice(s.h))}</option>`; sel.innerHTML=h; }
-function applyNums(txt,secName,asExtra){ const secs=data[cur].secs.filter(s=>secName==='__base'?s.cat==='base':s.h===secName); const cards=secs.flatMap(s=>s.cards); const o=st(cur).cards; const added=[],extra=[],miss=[],keys=[];
+function applyNums(txt,secName,asExtra,dry){ const secs=data[cur].secs.filter(s=>secName==='__base'?s.cat==='base':s.h===secName); const cards=secs.flatMap(s=>s.cards); const o=st(cur).cards; const added=[],extra=[],miss=[],keys=[];
  for(const t of parseNums(txt)){ const c=cards.find(x=>norm(x.n)===norm(t))||cards.find(x=>norm(x.n).split(' ')[0]===norm(t)); if(!c){ miss.push(t); continue; }
+  if(dry){ keys.push(c.k); continue; }
   if(o[c.k]){ if(asExtra){ o[c.k]++; extra.push(c.n); keys.push(c.k); } else keys.push(c.k); } else { o[c.k]=1; added.push(c.n); keys.push(c.k); } }
- if(added.length||extra.length) save(); return {added,extra,miss,keys}; }
+ if(!dry&&(added.length||extra.length)) save(); return {added,extra,miss,keys}; }
 const sumMsg=r=>[r.added.length?`Added ${r.added.length}`:'',r.extra.length?`${r.extra.length} extra${r.extra.length>1?'s':''}`:'',r.miss.length?`Not found: ${r.miss.slice(0,8).join(', ')}${r.miss.length>8?'…':''}`:''].filter(Boolean).join(' · ')||'Nothing added';
 $('qaBtn').onclick=()=>{ secOptions($('qaSec')); $('qaSec').value=tab==='base'||tab==='par'?'__base':(data[cur].secs.find(s=>s.cat===tab)||{}).h||'__base'; $('qaIn').value=''; $('qaMsg').textContent=''; $('qaSh').hidden=false; setTimeout(()=>$('qaIn').focus(),80); };
 $('qaGo').onclick=()=>{ const r=applyNums($('qaIn').value,$('qaSec').value,$('qaX').checked); $('qaMsg').textContent=sumMsg(r); if(r.added.length||r.extra.length){ navigator.vibrate?.(15); renderSet(true); $('qaIn').value=''; if(!r.miss.length){ $('qaSh').hidden=true; toast(sumMsg(r)); } } };
@@ -1223,14 +1230,32 @@ function renderPacks(){ const L=live(cur).sort((a,b)=>b.t-a.t); let spent=0,val=
  const net=val-spent; $('plSum').innerHTML=L.length?`<div><b>${L.length}</b><small>opened</small></div><div><b>${money(spent)}</b><small>spent</small></div><div><b>${money(val)}</b><small>pulled</small></div><div class="${net>=0?'up':'down'}"><b>${net>=0?'+':'−'}${money(Math.abs(net))}</b><small>${net>=0?'ahead':'behind'}</small></div>`:'<p class="pk-none">No packs logged yet. Log one below after you open it.</p>';
  $('plList').innerHTML=L.map(p=>{ const v=packVal(cur,p), c=toUSD(+p.c||0,p.cur), d=new Date(p.t);
   const names=(p.k||[]).map(k=>cardOf(cur,k)).filter(Boolean).slice(0,6).map(c=>'#'+c.n+' '+c.p).join(', ');
-  return `<div class="plrow"><div><b>${esc(p.p)}</b> · ${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}<small>${(p.k||[]).length} card${(p.k||[]).length===1?'':'s'}${names?': '+esc(names)+((p.k||[]).length>6?'…':''):''}${p.n?' · '+esc(p.n):''}</small></div><div class="r"><span>${costStr(p)} → ${money(v)}</span><em class="${v>=c?'up':'down'}">${v>=c?'+':'−'}${money(Math.abs(v-c))}</em><button data-pdel="${p.id}" aria-label="Delete this entry">✕</button></div></div>`; }).join('');
+  return `<div class="plrow${p.id===plEdit?' editing':''}"><div><b>${esc(p.p)}</b> · ${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}<small>${(p.k||[]).length} card${(p.k||[]).length===1?'':'s'}${names?': '+esc(names)+((p.k||[]).length>6?'…':''):''}${p.n?' · '+esc(p.n):''}</small></div><div class="r"><span>${costStr(p)} → ${money(v)}</span><em class="${v>=c?'up':'down'}">${v>=c?'+':'−'}${money(Math.abs(v-c))}</em><span class="acts"><button data-pedit="${p.id}">Edit</button><button data-pdel="${p.id}" aria-label="Delete this entry">✕</button></span></div></div>`; }).join('');
  $('plNote').textContent=SETS[cur].price?'Pulled value uses each card\'s market price (tap Values to refresh prices).':'Sports cards have no automatic prices, so type in what your hits are worth.'; }
-function openPacks(){ $('plProd').innerHTML=PRODUCTS.map(p=>`<option>${p}</option>`).join(''); secOptions($('plSec')); ['plCost','plNums','plVal','plNoteIn'].forEach(i=>$(i).value=''); $('plCur').textContent=prices.cur==='CAD'?'C$':'$'; $('plMsg').textContent=''; renderPacks(); $('plSh').hidden=false; }
+let plEdit=null,plMulti=false;
+function plReset(){ plEdit=null; plMulti=false; ['plCost','plNums','plVal','plNoteIn'].forEach(i=>$(i).value=''); $('plH').textContent='Log a pack or box'; $('plAdd').textContent='Log it'; $('plCancel').hidden=true; $('plNums').placeholder='Card numbers you pulled (optional)'; }
+function openPacks(){ plReset(); $('plProd').innerHTML=PRODUCTS.map(p=>`<option>${p}</option>`).join(''); secOptions($('plSec')); ['plCost','plNums','plVal','plNoteIn'].forEach(i=>$(i).value=''); $('plCur').textContent=prices.cur==='CAD'?'C$':'$'; document.querySelector('.plCur2').textContent=$('plCur').textContent; $('plMsg').textContent=''; renderPacks(); $('plSh').hidden=false; }
 $('plAdd').onclick=()=>{ const cost=parseFloat($('plCost').value); if(!(cost>=0)){ $('plMsg').textContent='Type what you paid first.'; $('plCost').focus(); return; }
+ if(plEdit){ const p=packs(cur).find(x=>x.id===plEdit); if(!p){ plReset(); return; }
+  const o=st(cur).cards; const r=applyNums($('plNums').value,$('plSec').value,true,true); const oldK=[...(p.k||[])], newK=plMulti?[...oldK,...r.keys]:r.keys;
+  const left=[...newK]; for(const k of oldK){ const i=left.indexOf(k); if(i>=0) left.splice(i,1); else if(o[k]){ o[k]--; if(o[k]<=0) delete o[k]; } }
+  const keep=[...oldK]; for(const k of newK){ const i=keep.indexOf(k); if(i>=0){ keep.splice(i,1); continue; } o[k]=(o[k]||0)+1; }
+  Object.assign(p,{p:$('plProd').value,c:cost,k:newK,v:parseFloat($('plVal').value)||0,n:$('plNoteIn').value.trim().slice(0,60),t2:Date.now()});
+  save(); plReset(); renderPacks(); renderSet(true); header(); $('plMsg').textContent='Changes saved.'+(r.miss.length?` Not found: ${r.miss.slice(0,8).join(', ')}`:''); navigator.vibrate?.(15); return; }
  const r=applyNums($('plNums').value,$('plSec').value,true); const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),p:$('plProd').value,c:cost,cur:prices.cur,k:r.keys,v:parseFloat($('plVal').value)||0,n:$('plNoteIn').value.trim().slice(0,60)};
  packs(cur).push(e); save(); renderPacks(); renderSet(true); ['plCost','plNums','plVal','plNoteIn'].forEach(i=>$(i).value=''); $('plMsg').textContent='Logged. '+(r.keys.length||r.miss.length?sumMsg(r):''); navigator.vibrate?.(15); };
-$('plList').onclick=e=>{ const b=e.target.closest('[data-pdel]'); if(!b) return; if(!b.classList.contains('arm')){ b.classList.add('arm'); b.textContent='Delete?'; setTimeout(()=>{ b.classList.remove('arm'); b.textContent='✕'; },3000); return; } const p=packs(cur).find(x=>x.id===b.dataset.pdel); if(p){ p.del=1; p.t2=Date.now(); save(); renderPacks(); } };
-$('plClose').onclick=()=>$('plSh').hidden=true;
+$('plList').onclick=e=>{ const ed=e.target.closest('[data-pedit]'); if(ed){ const p=packs(cur).find(x=>x.id===ed.dataset.pedit); if(!p) return; plEdit=p.id;
+  if(![...$('plProd').options].some(o=>o.value===p.p)) $('plProd').insertAdjacentHTML('beforeend',`<option>${esc(p.p)}</option>`); $('plProd').value=p.p;
+  $('plCost').value=p.c||''; $('plVal').value=p.v||''; $('plNoteIn').value=p.n||'';
+  const cs=(p.k||[]).map(k=>cardOf(cur,k)).filter(Boolean); const secOf=c=>{ const S=data[cur].secs.find(s=>s.h===c.sec); return S&&S.cat==='base'?'__base':c.sec; };
+  const sv=[...new Set(cs.map(secOf))]; plMulti=sv.length>1; if(sv.length===1) $('plSec').value=sv[0];
+  $('plNums').value=sv.length<=1?cs.map(c=>c.n).join(' '):''; $('plNums').placeholder=sv.length>1?'Cards stay as logged. Add more numbers (optional)':'Card numbers you pulled (optional)';
+  $('plH').textContent='Editing: '+p.p+' · '+new Date(p.t).toLocaleDateString(undefined,{month:'short',day:'numeric'}); $('plAdd').textContent='Save changes'; $('plCancel').hidden=false; $('plMsg').textContent='';
+  renderPacks(); $('plH').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+ const b=e.target.closest('[data-pdel]'); if(!b) return; if(!b.classList.contains('arm')){ b.classList.add('arm'); b.textContent='Delete?'; setTimeout(()=>{ b.classList.remove('arm'); b.textContent='✕'; },3000); return; } const p=packs(cur).find(x=>x.id===b.dataset.pdel); if(p){ p.del=1; p.t2=Date.now(); save(); renderPacks(); } };
+$('plClose').onclick=()=>{ plReset(); $('plSh').hidden=true; };
+$('plCancel').onclick=()=>{ plReset(); $('plMsg').textContent=''; renderPacks(); };
+$('plBtn').onclick=()=>openPacks();
 
 /* ---------- trade link (no server: the list rides in the link) ---------- */
 const b64u=bytes=>{ let s=''; for(const x of bytes) s+=String.fromCharCode(x); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
