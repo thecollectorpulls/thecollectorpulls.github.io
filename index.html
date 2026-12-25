@@ -1293,7 +1293,7 @@ async function makeTradeLink(){ const ids=(mine()||defaultMine()).filter(id=>dat
   cs.forEach((c,i)=>{ const v=o[c.k]||0; if(v) bits[i>>3]|=1<<(i&7); if(v>1) ex.push(i.toString(36)+(v>2?'.'+(v-1):'')); });
   const w=cs.map((c,i)=>isWant(id,c.k)?i.toString(36):null).filter(Boolean);
   const S=SETS[id]; sets.push([id,cs.length,b64u(bits),ex.join(','),w.join(','),S.custom?[S.src,S.sid,S.title,(state._custom[id]||{}).img||'',S.lg]:0]); }
- const payload={v:1,n:(state._name||'').slice(0,30),d:Date.now(),s:sets}; return location.origin+location.pathname.replace(/index\.html$/,'')+'#trade='+b64u(await zip(JSON.stringify(payload))); }
+ const payload={v:1,n:(state._name||'').slice(0,30),d:Date.now(),s:sets}; return (native||!/^https:/.test(location.origin)&&!/^(localhost|127\.)/.test(location.hostname)?'https://thecollectorpulls.github.io/':location.origin+location.pathname.replace(/index\.html$/,''))+'#trade='+b64u(await zip(JSON.stringify(payload))); }
 async function openTradeShare(){ $('tnName').value=state._name||''; $('trMsg').textContent=''; $('trSh').hidden=false; }
 $('trGo').onclick=async()=>{ state._name=$('tnName').value.trim().slice(0,30); save(); const url=await makeTradeLink(); const txt=`${state._name?state._name+'\'s':'My'} trade binder: what I need and what I have to trade`;
  try{ if(native&&Capacitor.Plugins.Share){ await Capacitor.Plugins.Share.share({title:'Trade binder',text:txt,url}); return; } if(navigator.share){ await navigator.share({title:'Trade binder',text:txt,url}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
