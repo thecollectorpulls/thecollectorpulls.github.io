@@ -362,6 +362,19 @@ label.chk input{width:20px;height:20px;margin:0;accent-color:#7dffb0}
 
 <!-- ============ ACCOUNT SHEET ============ -->
 <style>
+.sheet .box.qabox{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;max-width:560px;border-radius:0;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+@media(min-width:600px){.sheet .box.qabox{height:min(820px,92dvh);border-radius:24px}}
+.qahead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.qahead h3{white-space:nowrap;margin:0}.qahead .link{margin:0;width:auto;flex:0 0 auto;padding:8px 0}
+#qaIn{width:100%;flex:0 0 auto;min-height:150px;height:28dvh;max-height:40dvh;resize:none;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:14px;font:inherit;font-size:22px;line-height:1.45;letter-spacing:.02em;margin-bottom:8px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+#qaIn:focus{outline:none;border-color:rgba(255,255,255,.4)}
+.qacount{font-size:13px;color:var(--mute);margin:2px 2px 8px;min-height:16px}.qacount b{color:var(--ink)}
+.qachips{flex:1 1 auto;min-height:40px;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;padding:2px 0 8px}
+.qachips span{font-size:14px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(125,255,176,.14);color:#7dffb0;border:1px solid rgba(125,255,176,.35);white-space:nowrap}
+.qachips span.x{background:rgba(255,211,107,.12);color:#ffd36b;border-color:rgba(255,211,107,.35)}
+.qachips span.h{background:transparent;color:var(--mute);border-color:var(--line)}
+.qachips span.m{background:rgba(255,90,90,.12);color:#ff8a8a;border-color:rgba(255,90,90,.4);text-decoration:line-through}
+.qachips small{font-weight:600;opacity:.8;margin-left:4px}
+.qafoot{flex:0 0 auto;border-top:1px solid var(--line);padding-top:10px}
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
 .sheet .box{width:100%;max-width:440px;background:#131319;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:22px 20px calc(24px + var(--safe-b))}
 @media(min-width:600px){.sheet{align-items:center}.sheet .box{border-radius:24px}}
@@ -424,15 +437,17 @@ label.chk input{width:20px;height:20px;margin:0;accent-color:#7dffb0}
  </div>
 </div>
 <div class="sheet" id="qaSh" hidden>
- <div class="box" role="dialog" aria-labelledby="qaT">
-  <h3 id="qaT">Quick add</h3>
-  <p>Type the card numbers you pulled, separated by spaces. Ranges work too, like 10-15.</p>
+ <div class="box qabox" role="dialog" aria-labelledby="qaT">
+  <div class="qahead"><h3 id="qaT">Quick add</h3><button class="link" id="qaClose">Close</button></div>
   <select id="qaSec" class="fsel" aria-label="Which cards"></select>
-  <input id="qaIn" placeholder="e.g. 4 17 88 102" autocomplete="off" inputmode="text" aria-label="Card numbers">
-  <label class="chk"><input type="checkbox" id="qaX" checked> Already have it? Count it as an extra</label>
-  <div class="msg" id="qaMsg"></div>
-  <button class="btn pri" id="qaGo">Add cards</button>
-  <button class="link" id="qaClose">Close</button>
+  <textarea id="qaIn" placeholder="Type or say the card numbers&#10;e.g. 4 17 88 102 or 10-15" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" aria-label="Card numbers"></textarea>
+  <div class="qacount" id="qaCount"></div>
+  <div class="qachips" id="qaChips" aria-live="polite"></div>
+  <div class="qafoot">
+   <label class="chk"><input type="checkbox" id="qaX" checked> Already have it? Count it as an extra</label>
+   <div class="msg" id="qaMsg"></div>
+   <button class="btn pri" id="qaGo">Add cards</button>
+  </div>
  </div>
 </div>
 <div class="sheet" id="plSh" hidden>
@@ -1183,7 +1198,9 @@ function removeCustom(id){ if(state._custom&&state._custom[id]){ state._custom[i
 
 /* ---------- quick add ---------- */
 const norm=n=>String(n).toLowerCase().replace(/^#/,'').replace(/^0+(?=\d)/,'').replace(/·\d+$/,'');
-function parseNums(txt){ const out=[]; for(const t of txt.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean)){ const m=t.match(/^#?(\d+)\s*-\s*(\d+)$/); if(m&&+m[2]>=+m[1]&&+m[2]-+m[1]<400){ for(let i=+m[1];i<=+m[2];i++) out.push(String(i)); } else out.push(t.replace(/^#/,'')); } return out; }
+const NUMW={zero:0,one:1,two:2,three:3,four:4,for:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20};
+function parseNums(txt){ const out=[]; txt=String(txt).replace(/(\d)\s*(?:to|through|thru)\s*(\d)/gi,'$1-$2');
+ for(let t of txt.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean)){ t=t.replace(/[.?!:]+$/,''); if(!t||/^(and|&|number|numbers|card|cards|no\.?)$/i.test(t)) continue; if(NUMW[t.toLowerCase()]!=null) t=String(NUMW[t.toLowerCase()]); const m=t.match(/^#?(\d+)\s*-\s*(\d+)$/); if(m&&+m[2]>=+m[1]&&+m[2]-+m[1]<400){ for(let i=+m[1];i<=+m[2];i++) out.push(String(i)); } else out.push(t.replace(/^#/,'')); } return out; }
 function secOptions(sel){ const secs=data[cur].secs; const base=secs.filter(s=>s.cat==='base'); let h=`<option value="__base">${SETS[cur].tcg?'Main set':'Base set'}</option>`; for(const s of secs) if(s.cat!=='base') h+=`<option value="${esc(s.h)}">${esc(nice(s.h))}</option>`; sel.innerHTML=h; }
 function applyNums(txt,secName,asExtra,dry){ const secs=data[cur].secs.filter(s=>secName==='__base'?s.cat==='base':s.h===secName); const cards=secs.flatMap(s=>s.cards); const o=st(cur).cards; const added=[],extra=[],miss=[],keys=[];
  for(const t of parseNums(txt)){ const c=cards.find(x=>norm(x.n)===norm(t))||cards.find(x=>norm(x.n).split(' ')[0]===norm(t)); if(!c){ miss.push(t); continue; }
@@ -1191,8 +1208,15 @@ function applyNums(txt,secName,asExtra,dry){ const secs=data[cur].secs.filter(s=
   if(o[c.k]){ if(asExtra){ o[c.k]++; extra.push(c.n); keys.push(c.k); } else keys.push(c.k); } else { o[c.k]=1; added.push(c.n); keys.push(c.k); } }
  if(!dry&&(added.length||extra.length)) save(); return {added,extra,miss,keys}; }
 const sumMsg=r=>[r.added.length?`Added ${r.added.length}`:'',r.extra.length?`${r.extra.length} extra${r.extra.length>1?'s':''}`:'',r.miss.length?`Not found: ${r.miss.slice(0,8).join(', ')}${r.miss.length>8?'…':''}`:''].filter(Boolean).join(' · ')||'Nothing added';
-$('qaBtn').onclick=()=>{ secOptions($('qaSec')); $('qaSec').value=tab==='base'||tab==='par'?'__base':(data[cur].secs.find(s=>s.cat===tab)||{}).h||'__base'; $('qaIn').value=''; $('qaMsg').textContent=''; $('qaSh').hidden=false; setTimeout(()=>$('qaIn').focus(),80); };
-$('qaGo').onclick=()=>{ const r=applyNums($('qaIn').value,$('qaSec').value,$('qaX').checked); $('qaMsg').textContent=sumMsg(r); if(r.added.length||r.extra.length){ navigator.vibrate?.(15); renderSet(true); $('qaIn').value=''; if(!r.miss.length){ $('qaSh').hidden=true; toast(sumMsg(r)); } } };
+function qaPreview(){ const txt=$('qaIn').value, sec=$('qaSec').value, asX=$('qaX').checked; const secs=data[cur].secs.filter(s=>sec==='__base'?s.cat==='base':s.h===sec); const cards=secs.flatMap(s=>s.cards); const o=st(cur).cards; const seen={}; let n=0,m=0,nw=0,xt=0; const chips=[];
+ for(const t of parseNums(txt)){ const c=cards.find(x=>norm(x.n)===norm(t))||cards.find(x=>norm(x.n).split(' ')[0]===norm(t)); if(!c){ m++; chips.push(`<span class="m">${esc(t)}</span>`); continue; } n++; const had=(o[c.k]||0)+(seen[c.k]||0); seen[c.k]=(seen[c.k]||0)+1;
+  if(!had){ nw++; chips.push(`<span>#${esc(c.n)}</span>`); } else if(asX){ xt++; chips.push(`<span class="x">#${esc(c.n)}<small>+1</small></span>`); } else chips.push(`<span class="h">#${esc(c.n)}<small>have</small></span>`); }
+ $('qaChips').innerHTML=chips.join(''); $('qaCount').innerHTML=n||m?[`<b>${n}</b> card${n===1?'':'s'}`,nw?`${nw} new`:'',xt?`${xt} extra${xt>1?'s':''}`:'',m?`<span style="color:#ff8a8a">${m} not found</span>`:''].filter(Boolean).join(' · '):'Green = new · Gold = extra · Red = not in this set';
+ $('qaGo').textContent=nw+xt?`Add ${nw+xt} card${nw+xt===1?'':'s'}`:'Add cards'; $('qaChips').scrollTop=$('qaChips').scrollHeight; }
+$('qaIn').addEventListener('input',()=>{ qaPreview(); const t=$('qaIn'); t.scrollTop=t.scrollHeight; });
+$('qaSec').addEventListener('change',qaPreview); $('qaX').addEventListener('change',qaPreview);
+$('qaBtn').onclick=()=>{ secOptions($('qaSec')); $('qaSec').value=tab==='base'||tab==='par'?'__base':(data[cur].secs.find(s=>s.cat===tab)||{}).h||'__base'; $('qaIn').value=''; $('qaMsg').textContent=''; $('qaSh').hidden=false; qaPreview(); setTimeout(()=>$('qaIn').focus(),80); };
+$('qaGo').onclick=()=>{ const r=applyNums($('qaIn').value,$('qaSec').value,$('qaX').checked); $('qaMsg').textContent=sumMsg(r); if(r.added.length||r.extra.length){ navigator.vibrate?.(15); renderSet(true); header(); $('qaIn').value=r.miss.join(' '); qaPreview(); if(!r.miss.length){ $('qaSh').hidden=true; toast(sumMsg(r)); } } };
 $('qaClose').onclick=()=>$('qaSh').hidden=true;
 
 /* ---------- chase list + grades (per card extras) ---------- */
